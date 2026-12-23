@@ -1,0 +1,61 @@
+---
+/** Section: the founding year and the faces of the whole team, each linking to that person's phone and e-mail. */
+import Heading from '../atoms/Heading.astro';
+import Photo from '../atoms/Photo.astro';
+import Prose from '../atoms/Prose.astro';
+import Section from '../atoms/Section.astro';
+import { getTeam } from '../../lib/keystatic';
+import { renderMarkdown } from '../../lib/markdown';
+
+interface Props {
+  since?: string;
+  heading?: string;
+  body?: string;
+  teamHeading?: string;
+}
+
+const { since, heading, body, teamHeading } = Astro.props;
+const team = await getTeam();
+const initials = (name: string) => name.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
+const cell = 'relative block aspect-square bg-white outline-offset-0 transition-opacity hover:opacity-80 focus-visible:z-10';
+---
+
+<Section tone="inverse">
+  <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-5">
+      {since && (
+        <p class="font-serif font-medium">
+          <span class="block text-2xl text-brand-200 lg:text-3xl">Sinds</span>
+          <span class="-ml-[0.03em] mt-3 block lg:mt-5 text-[clamp(6.5rem,4rem+11vw,13rem)] leading-[0.85] tracking-[-0.04em] [font-variant-numeric:lining-nums]">
+            <span class="sr-only">{since}</span>
+            <span aria-hidden="true" class="rise-digits block">{[...since].map((digit) => <span><span>{digit}</span></span>)}</span>
+          </span>
+        </p>
+      )}
+      {heading && <Heading size="lg" tone="inverse" class="mt-8 lg:mt-12">{heading}</Heading>}
+      <Prose html={renderMarkdown(body)} tone="inverse" class="mt-4 max-w-lg" />
+    </div>
+    <div class="self-end lg:col-span-6 lg:col-start-7">
+      {teamHeading && <Heading as="h3" size="md" tone="inverse" class="mb-5">{teamHeading}</Heading>}
+      <ul class="settle-in grid grid-cols-6 gap-1 sm:gap-1.5">
+        {team.map(({ slug, entry }) => (
+          <li>
+            <a href={`/team/#${slug}`} class={cell}>
+              {entry.photo ? (
+                <Photo src={entry.photo} alt={entry.name} widths={[100, 200, 300]} sizes="(min-width: 1024px) 7rem, 16vw" class="size-full" />
+              ) : (
+                <span class="grid size-full place-items-center bg-brand-100 font-serif text-xl text-brand-800">
+                  <span aria-hidden="true">{initials(entry.name)}</span>
+                  <span class="sr-only">{entry.name}</span>
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/team/" class="grid aspect-square place-items-center border border-white/60 text-center p-0.5 text-xs font-semibold leading-tight transition-colors hover:bg-white hover:text-brand-900 sm:text-base">Heel het team</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</Section>

@@ -1,8 +1,10 @@
 // @ts-check
 import fs from 'node:fs';
-import { defineConfig, envField } from 'astro/config';
+import { fileURLToPath } from 'node:url';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
+import cloudflare from '@astrojs/cloudflare';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -16,6 +18,11 @@ try {
   // no .env file
 }
 const copilotEnabled = ['true', '1'].includes(process.env.ENABLE_AI_COPILOT ?? '');
+
+// The live site runs on Cloudflare Workers (docs/DEPLOY_CLOUDFLARE.md). Workers have no
+// disk, and two modes save content to disk: the dev server (Keystatic in local mode) and
+// staging with the Copilot. Those two run on Node.
+const runsOnNode = process.argv[2] === 'dev' || copilotEnabled;
 
 // Public origin of the deployment, e.g. https://client.com. Used for canonical
 // URLs, the sitemap, robots.txt, llms.txt and JSON-LD.
@@ -49,13 +56,11 @@ const cmsGateRoute = () => ({
   },
 });
 
-// Content pages built from src/content/pages/*.json and src/content/posts/*.mdoc.
+// Content pages built from src/content/pages/*.json and src/content/aanbod/*.json.
 const CONTENT_ROUTES = new Set([
   'src/pages/index.astro',
   'src/pages/[...slug].astro',
-  'src/pages/blog/index.astro',
-  'src/pages/blog/[slug].astro',
-  'src/pages/blog/category/[category].astro',
+  'src/pages/aanbod/[slug].astro',
 ]);
 
 /**
@@ -113,15 +118,6 @@ function loadNoindexPaths() {
       paths.add(slug === 'home' ? '/' : `/${slug}`);
     }
   }
-  // Blog posts: frontmatter `noindex: true` (drafts are never built on production).
-  const postsDir = new URL('./src/content/posts/', import.meta.url);
-  if (fs.existsSync(postsDir)) {
-    for (const file of fs.readdirSync(postsDir)) {
-      if (!file.endsWith('.mdoc')) continue;
-      const frontmatter = fs.readFileSync(new URL(file, postsDir), 'utf8').split(/^---$/m)[1] ?? '';
-      if (/^noindex:\s*true\s*$/m.test(frontmatter)) paths.add(`/blog/${file.replace(/\.mdoc$/, '')}`);
-    }
-  }
   return paths;
 }
 const noindexPaths = loadNoindexPaths();
@@ -132,12 +128,43 @@ export default defineConfig({
   // Prerender everything by default. Routes that need a server
   // (/api/*, /keystatic) opt out with `export const prerender = false`.
   output: 'static',
-  adapter: node({
-    mode: 'standalone',
-    // Serve the security headers from dist/_headers.json for prerendered pages.
-    staticHeaders: true,
-  }),
+  adapter: runsOnNode
+    ? node({
+        mode: 'standalone',
+        // Serve the security headers from dist/_headers.json for prerendered pages.
+        staticHeaders: true,
+      })
+    : cloudflare({
+        // Pages are built from the JSON files in src/content, which takes node:fs.
+        prerenderEnvironment: 'node',
+        // Resize photos during the build, so no paid image service is needed.
+        imageService: 'compile',
+      }),
+  // Nothing uses sessions. Off means no storage to create on Cloudflare.
+  session: false,
   redirects: loadRedirects(),
+  // Downloaded at build time and served from this site, so visitors never contact Google.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Newsreader',
+      cssVariable: '--font-newsreader',
+      weights: ['400 600'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'serif'],
+      options: { experimental: { variableAxis: { opsz: [['6', '72']] } } },
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Libre Franklin',
+      cssVariable: '--font-libre-franklin',
+      weights: ['400 700'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['Arial', 'sans-serif'],
+    },
+  ],
   integrations: [
     react(),
     keystatic(),
@@ -182,9 +209,22 @@ export default defineConfig({
       CMS_PATH: envField.string({ context: 'server', access: 'secret', optional: true }),
       PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
       TURNSTILE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Contact form delivery through Microsoft 365 (see docs/CONTACT_FORM.md)
+      MS_TENANT_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      MS_CLIENT_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      MS_CLIENT_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_TO_EMAIL: envField.string({ context: 'server', access: 'secret', default: 'raadgevers@delorijn.nl' }),
     },
   },
   vite: {
     plugins: [tailwindcss()],
+    resolve: {
+      alias: {
+        '#edge-rate-limit': fileURLToPath(
+          new URL(`./src/lib/security/edge-rate-limit.${runsOnNode ? 'node' : 'cloudflare'}.ts`, import.meta.url)
+        ),
+      },
+    },
   },
 });

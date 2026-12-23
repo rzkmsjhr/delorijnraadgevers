@@ -1,0 +1,58 @@
+{
+  "title": "Ons kantoor in Heteren | De Lorijn raadgevers",
+  "description": "De Lorijn raadgevers werkt vanuit een modern, duurzaam kantoor in Heteren, in het knooppunt Arnhem-Nijmegen.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Ons kantoor in Heteren",
+        "intro": "Een modern, duurzaam en comfortabel kantoor. Hier ontvangen we opdrachtgevers, werken we samen aan complexe vraagstukken en bieden we ruimte aan ontmoeting.",
+        "parent": {
+          "label": "Over ons",
+          "href": "/over-ons/"
+        },
+        "photo": {
+          "src": "src/assets/images/kantoor/kantoor-heteren.jpg",
+          "alt": "Het kantoor van De Lorijn raadgevers in Heteren"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Een kantoor dat meebeweegt",
+        "anchor": "",
+        "body": "Jonge collega’s leren hier in de praktijk. Ervaren adviseurs delen hun kennis. Opdrachtgevers schuiven aan voor overleg, studiesessies of netwerkbijeenkomsten.\n\nDe ruimtes zijn ingericht op hybride werken: open plekken voor overleg, aparte ruimtes om te telefoneren en te videovergaderen, en stilteruimtes voor concentratie."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Waarom Heteren",
+        "anchor": "",
+        "body": "Voor De Lorijn raadgevers was het belangrijk om in het hart van Gelderland aanwezig te blijven. Zo kwam het groeiende bedrijf in Heteren uit. Het kantoor ligt in het knooppunt Arnhem-Nijmegen en is per auto en met het openbaar vervoer bereikbaar."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Ook werken in Heteren?",
+        "anchor": "",
+        "body": "We hebben ruimte voor nieuwe collega’s. Ben je taxateur, jurist of vastgoedspecialist? Dan maken we graag kennis met je.\n\n[Bekijk de vacatures](/werkenbij/)"
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

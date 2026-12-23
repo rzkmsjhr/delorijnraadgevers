@@ -1,0 +1,52 @@
+---
+/**
+ * Molecule: a labelled form field with room for its error message.
+ * `data-error` holds the id of the error text. src/scripts/contact-form.ts adds that id
+ * to aria-describedby only while the field is invalid.
+ */
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  required?: boolean;
+  hint?: string;
+  error?: string;
+  autocomplete?: string;
+  maxlength?: number;
+  options?: string[];
+  class?: string;
+}
+
+const { id, name, label, type = 'text', required = false, hint, error, autocomplete, maxlength, options = [], class: className } = Astro.props;
+
+const control =
+  'block w-full rounded-sm border border-neutral-500 bg-white px-3.5 py-3 text-base text-neutral-900 hover:border-brand-600 aria-invalid:border-danger-700 aria-invalid:border-2';
+const shared = {
+  id,
+  name,
+  required,
+  maxlength,
+  autocomplete: autocomplete as any,
+  'aria-describedby': hint ? `${id}-hint` : undefined,
+  'data-error': error ? `${id}-error` : undefined,
+};
+---
+
+<div class={className}>
+  <label for={id} class="mb-1.5 block font-semibold text-neutral-900">
+    {label}{!required && <span class="font-normal text-neutral-500"> (niet verplicht)</span>}
+  </label>
+  {hint && <p id={`${id}-hint`} class="mb-1.5 text-sm text-neutral-600">{hint}</p>}
+  {type === 'textarea' ? (
+    <textarea {...shared} rows="5" class={control}></textarea>
+  ) : type === 'select' ? (
+    <select {...shared} class={control}>
+      <option value="">Kies een onderwerp</option>
+      {options.map((option) => <option value={option}>{option}</option>)}
+    </select>
+  ) : (
+    <input {...shared} type={type} class={control} />
+  )}
+  {error && <p id={`${id}-error`} hidden class="mt-1.5 text-sm font-semibold text-danger-700">{error}</p>}
+</div>

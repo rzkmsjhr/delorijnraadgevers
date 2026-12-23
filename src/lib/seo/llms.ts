@@ -3,14 +3,13 @@
  * page JSON, so AI assistants and answer engines get a clean, link-rich summary of
  * the site (GEO). Pages marked noindex are left out.
  */
-import { getAllPages, getSiteSettings } from '../keystatic';
-import { getAllPosts, postMarkdown } from '../blog';
+import { getAllPages, getListings, getServices, getSiteSettings } from '../keystatic';
 import { absoluteUrl } from '../site';
 
 type Value = Record<string, unknown>;
 
 const HEADING_KEYS = ['heading', 'title'];
-const TEXT_KEYS = ['subtitle', 'description', 'body'];
+const TEXT_KEYS = ['subtitle', 'intro', 'description', 'body'];
 const ITEM_TITLE_KEYS = ['title', 'name', 'client', 'label', 'question'];
 const ITEM_SKIP_KEYS = new Set(['link', 'ctaLink', 'href', 'isPopular', 'ctaLabel']);
 
@@ -51,9 +50,12 @@ export function sectionToMarkdown(section: { discriminant: string; value: Value 
   return lines.join('\n').trim();
 }
 
-/** Published posts that search engines may index (drafts never reach production builds). */
-async function indexablePosts() {
-  return (await getAllPosts()).filter((p) => !p.draft && !p.noindex);
+/** The services live in settings, not in the page JSON, so they are added by hand. */
+async function serviceLines(site: URL | undefined): Promise<string[]> {
+  const services = await getServices();
+  return (services?.groups ?? []).flatMap((g) =>
+    g.items.map((i) => `- [${oneLine(i.title)}](${absoluteUrl(i.href, site)}): ${oneLine(i.summary)}`)
+  );
 }
 
 async function indexablePages() {
@@ -75,25 +77,27 @@ export async function buildLlmsTxt(site: URL | undefined): Promise<string> {
   const lines = [`# ${name}`, ''];
   if (summary) lines.push(`> ${oneLine(summary)}`, '');
   const contact = [
-    settings?.contactEmail && `Email: ${settings.contactEmail}`,
-    settings?.contactPhone && `Phone: ${settings.contactPhone}`,
-    settings?.location && `Location: ${settings.location}`,
+    settings?.contactEmail && `E-mail: ${settings.contactEmail}`,
+    settings?.contactPhone && `Telefoon: ${settings.contactPhone}`,
+    settings?.location && `Plaats: ${settings.location}`,
   ].filter(Boolean);
   if (contact.length) lines.push(contact.join(' · '), '');
 
-  lines.push('## Pages', '');
+  lines.push("## Pagina's", '');
   for (const { slug, entry } of pages) {
     const desc = entry.description ? `: ${oneLine(entry.description)}` : '';
     lines.push(`- [${oneLine(entry.title)}](${absoluteUrl(pagePath(slug), site)})${desc}`);
   }
-  const posts = await indexablePosts();
-  if (posts.length) {
-    lines.push('', '## Blog', '');
-    for (const post of posts) {
-      lines.push(`- [${oneLine(post.title)}](${absoluteUrl(post.url, site)}): ${oneLine(post.excerpt)}`);
+  const services = await serviceLines(site);
+  if (services.length) lines.push('', '## Diensten', '', ...services);
+  const listings = await getListings();
+  if (listings.length) {
+    lines.push('', '## Actueel aanbod', '');
+    for (const { slug, entry } of listings) {
+      lines.push(`- [${oneLine(entry.title)}](${absoluteUrl(`/aanbod/${slug}/`, site)}): ${oneLine(entry.summary)}`);
     }
   }
-  lines.push('', '## Optional', '', `- [Full page content](${absoluteUrl('/llms-full.txt', site)}): every page and post as markdown`);
+  lines.push('', '## Optional', '', `- [Volledige tekst](${absoluteUrl('/llms-full.txt', site)}): alle pagina's als markdown`);
   return lines.join('\n') + '\n';
 }
 
@@ -102,7 +106,7 @@ export async function buildLlmsFullTxt(site: URL | undefined): Promise<string> {
   const pages = await indexablePages();
   const name = settings?.agencyName || 'Website';
 
-  const out = [`# ${name}: full content`, ''];
+  const out = [`# ${name}: volledige tekst`, ''];
   if (settings?.siteDescription) out.push(`> ${oneLine(settings.siteDescription)}`, '');
   for (const { slug, entry } of pages) {
     out.push('---', '', `# ${oneLine(entry.title)}`, '', `URL: ${absoluteUrl(pagePath(slug), site)}`, '');
@@ -112,10 +116,11 @@ export async function buildLlmsFullTxt(site: URL | undefined): Promise<string> {
       if (md) out.push(md, '');
     }
   }
-  for (const post of await indexablePosts()) {
-    out.push('---', '', `# ${oneLine(post.title)}`, '', `URL: ${absoluteUrl(post.url, site)}`);
-    out.push(`Published: ${post.publishedAt}${post.author.name ? ` · ${post.author.name}` : ''} · ${post.categoryLabel}`, '');
-    out.push(post.excerpt, '', await postMarkdown(post), '');
+  out.push('---', '', '# Diensten', '', ...(await serviceLines(site)), '');
+  for (const { slug, entry } of await getListings()) {
+    out.push('---', '', `# ${oneLine(entry.title)}`, '', `URL: ${absoluteUrl(`/aanbod/${slug}/`, site)}`, '');
+    if (entry.status) out.push(`Status: ${entry.status}`, '');
+    out.push(entry.body, '');
   }
   return out.join('\n').trim() + '\n';
 }

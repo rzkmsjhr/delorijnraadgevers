@@ -1,5 +1,4 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
-import { blogSingleton, postsCollection } from './src/lib/cms/blog-schema';
 
 // Safe check for process.env in both browser and node environments
 const getEnvVar = (key: string): string => {
@@ -17,6 +16,30 @@ const storageMode = (getEnvVar('KEYSTATIC_STORAGE_KIND') as 'local' | 'github' |
 const repoOwner = getEnvVar('KEYSTATIC_REPO_OWNER');
 const repoName = getEnvVar('KEYSTATIC_REPO_NAME');
 const cloudProject = getEnvVar('KEYSTATIC_CLOUD_PROJECT');
+
+// Page photos are picked from the files already in the repo, so one photo can be used on several pages.
+const photoField = (label: string) =>
+  fields.object(
+    {
+      src: fields.pathReference({
+        label: 'Foto',
+        description: 'Kies een bestand uit src/assets/images.',
+        pattern: 'src/assets/images/{regio,kantoor}/*',
+      }),
+      alt: fields.text({
+        label: 'Beschrijving van de foto',
+        description: 'Voor bezoekers die de foto niet kunnen zien.',
+      }),
+    },
+    { label }
+  );
+
+const linkFields = {
+  label: fields.text({ label: 'Tekst' }),
+  href: fields.text({ label: 'Pad of URL' }),
+};
+
+const markdownHint = 'Lege regel = nieuwe alinea. Opsomming: begin de regel met "- ". Link: [tekst](/pad/). Tussenkop: "### ".';
 
 export default config({
   storage:
@@ -85,248 +108,199 @@ export default config({
         sections: fields.blocks(
           {
             hero: {
-              label: 'Hero Section',
+              label: 'Opening homepage',
               schema: fields.object({
-                kicker: fields.text({ label: 'Kicker / Eyebrow' }),
-                title: fields.text({ label: 'Headline', validation: { isRequired: true } }),
-                highlightWord: fields.text({ label: 'Accent Phrase' }),
-                subtitle: fields.text({ label: 'Subtitle', multiline: true }),
-                layout: fields.select({
-                  label: 'Layout Variant',
-                  options: [
-                    { label: 'Split Content (Text Left, Visual Right)', value: 'split-right' },
-                    { label: 'Split Content (Visual Left, Text Right)', value: 'split-left' },
-                    { label: 'Centered Hero', value: 'centered' },
-                    { label: 'Minimal Editorial', value: 'minimal' },
-                  ],
-                  defaultValue: 'split-right',
+                title: fields.text({ label: 'Titel (H1)', validation: { isRequired: true } }),
+                intro: fields.text({ label: 'Inleiding', multiline: true }),
+                ctaLabel: fields.text({ label: 'Tekst op de knop' }),
+                ctaHref: fields.text({ label: 'Link van de knop' }),
+                photo: photoField('Foto'),
+              }),
+            },
+            pageHeader: {
+              label: 'Paginatitel',
+              schema: fields.object({
+                title: fields.text({ label: 'Titel (H1)', validation: { isRequired: true } }),
+                intro: fields.text({ label: 'Inleiding', multiline: true }),
+                parent: fields.object(linkFields, {
+                  label: 'Bovenliggende pagina',
+                  description: 'Link terug, boven de titel. Leeg laten als die er niet is.',
                 }),
-                badgeText: fields.text({ label: 'Badge Text' }),
-                primaryCtaText: fields.text({ label: 'Primary CTA Text' }),
-                primaryCtaLink: fields.text({ label: 'Primary CTA Link' }),
-                secondaryCtaText: fields.text({ label: 'Secondary CTA Text' }),
-                secondaryCtaLink: fields.text({ label: 'Secondary CTA Link' }),
-                featuredMetricNumber: fields.text({ label: 'Key Metric Number (e.g. 99.4%)' }),
-                featuredMetricLabel: fields.text({ label: 'Key Metric Label' }),
+                photo: photoField('Foto (optioneel)'),
               }),
             },
             services: {
-              label: 'Services Section',
+              label: 'Diensten',
               schema: fields.object({
-                tagline: fields.text({ label: 'Section Tagline' }),
-                heading: fields.text({ label: 'Section Heading', validation: { isRequired: true } }),
-                description: fields.text({ label: 'Description', multiline: true }),
-                layout: fields.select({
-                  label: 'Layout Style',
-                  options: [
-                    { label: '3-Column Grid', value: 'grid-3' },
-                    { label: '2-Column Large Cards', value: 'grid-2' },
-                    { label: 'Stacked List with Deliverables', value: 'stacked' },
-                  ],
-                  defaultValue: 'grid-3',
-                }),
-                items: fields.array(
-                  fields.object({
-                    title: fields.text({ label: 'Service Title' }),
-                    summary: fields.text({ label: 'Summary', multiline: true }),
-                    tag: fields.text({ label: 'Category Tag' }),
-                    deliverables: fields.text({ label: 'Deliverables (comma-separated)' }),
-                  }),
-                  {
-                    label: 'Service Offerings',
-                    itemLabel: (props) => props.fields.title.value || 'Service Item',
-                  }
-                ),
-              }),
-            },
-            features: {
-              label: 'Features / Capabilities',
-              schema: fields.object({
-                tagline: fields.text({ label: 'Tagline' }),
-                heading: fields.text({ label: 'Heading' }),
-                description: fields.text({ label: 'Description', multiline: true }),
-                columns: fields.select({
-                  label: 'Columns',
-                  options: [
-                    { label: '2 Columns', value: '2' },
-                    { label: '3 Columns', value: '3' },
-                    { label: '4 Columns', value: '4' },
-                  ],
-                  defaultValue: '3',
-                }),
-                items: fields.array(
-                  fields.object({
-                    title: fields.text({ label: 'Title' }),
-                    description: fields.text({ label: 'Description', multiline: true }),
-                    badge: fields.text({ label: 'Optional Badge' }),
-                  }),
-                  {
-                    label: 'Features List',
-                    itemLabel: (props) => props.fields.title.value || 'Feature',
-                  }
-                ),
-              }),
-            },
-            stats: {
-              label: 'Stats / Key Metrics',
-              schema: fields.object({
-                heading: fields.text({ label: 'Section Heading' }),
-                subtitle: fields.text({ label: 'Subtitle', multiline: true }),
-                layout: fields.select({
-                  label: 'Style Variant',
-                  options: [
-                    { label: 'Dark Surface Contrast', value: 'dark' },
-                    { label: 'Bordered Clean Grid', value: 'bordered' },
-                    { label: 'Minimal Flow', value: 'clean' },
-                  ],
-                  defaultValue: 'bordered',
-                }),
-                items: fields.array(
-                  fields.object({
-                    value: fields.text({ label: 'Value (e.g. 4.2x)' }),
-                    label: fields.text({ label: 'Metric Name' }),
-                    detail: fields.text({ label: 'Context / Note' }),
-                  }),
-                  {
-                    label: 'Metrics',
-                    itemLabel: (props) => `${props.fields.value.value}: ${props.fields.label.value}`,
-                  }
-                ),
-              }),
-            },
-            caseStudies: {
-              label: 'Case Studies / Work',
-              schema: fields.object({
-                tagline: fields.text({ label: 'Tagline' }),
-                heading: fields.text({ label: 'Heading' }),
-                subtitle: fields.text({ label: 'Subtitle', multiline: true }),
-                items: fields.array(
-                  fields.object({
-                    client: fields.text({ label: 'Client Name' }),
-                    title: fields.text({ label: 'Project Headline' }),
-                    category: fields.text({ label: 'Category' }),
-                    outcome: fields.text({ label: 'Measurable Outcome' }),
-                    link: fields.text({ label: 'Link URL' }),
-                  }),
-                  {
-                    label: 'Projects',
-                    itemLabel: (props) => `${props.fields.client.value} - ${props.fields.title.value}`,
-                  }
-                ),
-              }),
-            },
-            testimonials: {
-              label: 'Testimonials',
-              schema: fields.object({
-                tagline: fields.text({ label: 'Tagline' }),
-                heading: fields.text({ label: 'Heading' }),
-                items: fields.array(
-                  fields.object({
-                    quote: fields.text({ label: 'Quote', multiline: true }),
-                    author: fields.text({ label: 'Author Name' }),
-                    role: fields.text({ label: 'Role' }),
-                    company: fields.text({ label: 'Company' }),
-                  }),
-                  {
-                    label: 'Client Quotes',
-                    itemLabel: (props) => `${props.fields.author.value} (${props.fields.company.value})`,
-                  }
-                ),
-              }),
-            },
-            pricing: {
-              label: 'Pricing & Packages',
-              schema: fields.object({
-                tagline: fields.text({ label: 'Tagline' }),
-                heading: fields.text({ label: 'Heading' }),
-                subtitle: fields.text({ label: 'Subtitle', multiline: true }),
-                layout: fields.select({
-                  label: 'Layout Style',
-                  options: [
-                    { label: 'Auto (Adapts to items count)', value: 'auto' },
-                    { label: '3-Column Inline Row', value: 'grid-3' },
-                    { label: 'Compact Inline Row', value: 'inline-compact' },
-                    { label: '2-Column Wide Cards', value: 'grid-2' },
-                  ],
-                  defaultValue: 'auto',
-                }),
-                items: fields.array(
-                  fields.object({
-                    name: fields.text({ label: 'Package Name' }),
-                    price: fields.text({ label: 'Price' }),
-                    period: fields.text({ label: 'Billing Period' }),
-                    description: fields.text({ label: 'Description', multiline: true }),
-                    isPopular: fields.checkbox({ label: 'Highlight as Featured' }),
-                    featuresList: fields.text({ label: 'Features (one per line)', multiline: true }),
-                    ctaLabel: fields.text({ label: 'CTA Button Text' }),
-                    ctaLink: fields.text({ label: 'CTA Link' }),
-                  }),
-                  {
-                    label: 'Plans',
-                    itemLabel: (props) => props.fields.name.value || 'Plan',
-                  }
-                ),
-              }),
-            },
-            ctaBanner: {
-              label: 'CTA Banner',
-              schema: fields.object({
-                heading: fields.text({ label: 'Headline' }),
-                subtitle: fields.text({ label: 'Supporting Pitch', multiline: true }),
-                primaryCtaText: fields.text({ label: 'Primary Button Text' }),
-                primaryCtaLink: fields.text({ label: 'Primary Button Link' }),
-                secondaryCtaText: fields.text({ label: 'Secondary Button Text' }),
-                secondaryCtaLink: fields.text({ label: 'Secondary Button Link' }),
-                position: fields.select({
-                  label: 'Style / Position',
-                  options: [
-                    { label: 'Dark High-Impact Panel', value: 'dark-panel' },
-                    { label: 'Centered Boxed', value: 'centered' },
-                    { label: 'Split Row', value: 'split' },
-                  ],
-                  defaultValue: 'dark-panel',
+                heading: fields.text({ label: 'Kop' }),
+                intro: fields.text({
+                  label: 'Inleiding',
+                  description: 'De diensten zelf staan bij Instellingen > Diensten.',
+                  multiline: true,
                 }),
               }),
             },
-            richText: {
-              label: 'Rich Text / Content Block',
+            clientGroups: {
+              label: 'Voor wie',
               schema: fields.object({
-                title: fields.text({ label: 'Block Title' }),
-                body: fields.text({ label: 'Body Content (Markdown or Text)', multiline: true }),
-                layoutWidth: fields.select({
-                  label: 'Container Width',
-                  options: [
-                    { label: 'Standard Prose (65ch)', value: 'prose' },
-                    { label: 'Wide Container', value: 'wide' },
-                    { label: 'Full Width', value: 'full' },
-                  ],
-                  defaultValue: 'prose',
+                heading: fields.text({ label: 'Kop' }),
+                intro: fields.text({ label: 'Inleiding', multiline: true }),
+                items: fields.array(
+                  fields.object({
+                    title: fields.text({ label: 'Opdrachtgever' }),
+                    text: fields.text({ label: 'Tekst', multiline: true }),
+                    links: fields.array(fields.object(linkFields), {
+                      label: 'Links naar diensten',
+                      itemLabel: (props) => props.fields.label.value || 'Link',
+                    }),
+                    photo: photoField('Foto'),
+                  }),
+                  { label: 'Opdrachtgevers', itemLabel: (props) => props.fields.title.value || 'Opdrachtgever' }
+                ),
+              }),
+            },
+            about: {
+              label: 'Sinds 1938 en het team',
+              schema: fields.object({
+                since: fields.text({ label: 'Jaartal' }),
+                heading: fields.text({ label: 'Kop' }),
+                body: fields.text({ label: 'Tekst', description: markdownHint, multiline: true }),
+                teamHeading: fields.text({ label: 'Kop boven de teamfoto\u2019s' }),
+              }),
+            },
+            certifications: {
+              label: 'Keurmerken en registers',
+              schema: fields.object({
+                heading: fields.text({ label: 'Kop' }),
+                intro: fields.text({
+                  label: 'Tekst',
+                  description: 'De logo\u2019s staan bij Instellingen > Keurmerken.',
+                  multiline: true,
                 }),
+              }),
+            },
+            listings: {
+              label: 'Actueel aanbod',
+              schema: fields.object({
+                heading: fields.text({ label: 'Kop' }),
+                intro: fields.text({ label: 'Inleiding', multiline: true }),
+              }),
+            },
+            jobs: {
+              label: 'Werken bij',
+              schema: fields.object({
+                heading: fields.text({ label: 'Kop' }),
+                intro: fields.text({
+                  label: 'Inleiding',
+                  description: 'De functies staan bij Instellingen > Vacatures.',
+                  multiline: true,
+                }),
+                link: fields.object(linkFields, { label: 'Link naar meer informatie' }),
+                photo: photoField('Foto (optioneel)'),
+              }),
+            },
+            contact: {
+              label: 'Contact met formulier',
+              schema: fields.object({
+                heading: fields.text({ label: 'Kop' }),
+                intro: fields.text({ label: 'Inleiding', multiline: true }),
+              }),
+            },
+            people: {
+              label: 'Contactpersonen',
+              schema: fields.object({
+                heading: fields.text({ label: 'Kop' }),
+                intro: fields.text({ label: 'Inleiding', multiline: true }),
+                members: fields.multiRelationship({
+                  label: 'Medewerkers',
+                  description: 'Leeg laten om het hele team te tonen.',
+                  collection: 'team',
+                }),
+              }),
+            },
+            text: {
+              label: 'Tekst',
+              schema: fields.object({
+                heading: fields.text({ label: 'Kop (H2)' }),
+                anchor: fields.text({
+                  label: 'Anker',
+                  description: 'Optioneel. Maakt een link als /pagina/#anker mogelijk.',
+                }),
+                body: fields.text({ label: 'Tekst', description: markdownHint, multiline: true }),
               }),
             },
           },
           {
-            label: 'Page Layout Sections (Drag to re-order)',
+            label: 'Secties',
+            description: 'De pagina bestaat uit deze blokken, van boven naar beneden.',
           }
         ),
       },
     }),
-    posts: postsCollection,
+    team: collection({
+      label: 'Team',
+      slugField: 'slug',
+      path: 'src/content/team/*',
+      format: { data: 'json' },
+      schema: {
+        slug: fields.slug({ name: { label: 'Naam in de link' } }),
+        name: fields.text({ label: 'Naam', validation: { isRequired: true } }),
+        formalName: fields.text({ label: 'Naam met titels', description: 'Bijvoorbeeld: ing. R. Vos RT' }),
+        phone: fields.text({ label: 'Telefoon' }),
+        email: fields.text({ label: 'E-mail' }),
+        linkedin: fields.url({ label: 'LinkedIn' }),
+        order: fields.integer({ label: 'Volgorde', defaultValue: 100 }),
+        photo: fields.image({
+          label: 'Portret',
+          description: 'Vierkant, minimaal 600 bij 600 pixels.',
+          directory: 'src/assets/images/team',
+          publicPath: '/src/assets/images/team/',
+        }),
+      },
+    }),
+    aanbod: collection({
+      label: 'Actueel aanbod',
+      slugField: 'slug',
+      path: 'src/content/aanbod/*',
+      format: { data: 'json' },
+      schema: {
+        slug: fields.slug({ name: { label: 'Naam in de link' } }),
+        title: fields.text({ label: 'Titel', validation: { isRequired: true } }),
+        status: fields.text({ label: 'Status', description: 'Bijvoorbeeld: Verkocht onder voorbehoud' }),
+        summary: fields.text({ label: 'Samenvatting', multiline: true }),
+        order: fields.integer({ label: 'Volgorde', defaultValue: 100 }),
+        photo: fields.image({
+          label: 'Foto',
+          directory: 'src/assets/images/aanbod',
+          publicPath: '/src/assets/images/aanbod/',
+        }),
+        photoAlt: fields.text({ label: 'Beschrijving van de foto' }),
+        facts: fields.array(
+          fields.object({ label: fields.text({ label: 'Kenmerk' }), value: fields.text({ label: 'Waarde' }) }),
+          { label: 'Kenmerken', itemLabel: (props) => props.fields.label.value || 'Kenmerk' }
+        ),
+        body: fields.text({ label: 'Tekst', description: markdownHint, multiline: true }),
+        contact: fields.relationship({ label: 'Contactpersoon', collection: 'team' }),
+      },
+    }),
   },
   singletons: {
     siteSettings: singleton({
-      label: 'Site & Agency Settings',
+      label: 'Bedrijfsgegevens',
       path: 'src/content/settings/site',
       format: { data: 'json' },
       schema: {
-        agencyName: fields.text({ label: 'Agency Name', defaultValue: 'Standard Agency' }),
-        tagline: fields.text({
-          label: 'Tagline',
-          defaultValue: 'Digital systems and bespoke product engineering.',
-        }),
-        contactEmail: fields.text({ label: 'Contact Email', defaultValue: 'hello@standardagency.dev' }),
-        contactPhone: fields.text({ label: 'Phone', defaultValue: '+1 (555) 234-5678' }),
-        location: fields.text({ label: 'Office Location', defaultValue: 'San Francisco & Remote' }),
+        agencyName: fields.text({ label: 'Naam', defaultValue: 'De Lorijn raadgevers' }),
+        tagline: fields.text({ label: 'Ondertitel' }),
+        contactEmail: fields.text({ label: 'E-mail', defaultValue: 'raadgevers@delorijn.nl' }),
+        contactPhone: fields.text({ label: 'Telefoon', defaultValue: '026-3037303' }),
+        location: fields.text({ label: 'Plaats', defaultValue: 'Heteren' }),
+        street: fields.text({ label: 'Straat en nummer' }),
+        postalCode: fields.text({ label: 'Postcode' }),
+        foundingYear: fields.text({ label: 'Opgericht in' }),
+        kvk: fields.text({ label: 'KvK-nummer' }),
+        vat: fields.text({ label: 'BTW-nummer' }),
+        logo: fields.text({ label: 'Logo voor zoekmachines', description: 'Pad in public, bijvoorbeeld /logo.png.' }),
         siteDescription: fields.text({
           label: 'Site Description',
           description: 'One or two sentences about the business. Used in llms.txt and Organization structured data.',
@@ -374,9 +348,8 @@ export default config({
         ),
       },
     }),
-    blog: blogSingleton,
     navigation: singleton({
-      label: 'Header & Footer Navigation',
+      label: 'Menu en voettekst',
       path: 'src/content/settings/navigation',
       format: { data: 'json' },
       schema: {
@@ -392,15 +365,68 @@ export default config({
         ),
         ctaButton: fields.object(
           {
-            label: fields.text({ label: 'CTA Label', defaultValue: 'Start a Project' }),
-            href: fields.text({ label: 'CTA URL', defaultValue: '#contact' }),
+            label: fields.text({ label: 'Tekst op de knop', defaultValue: 'Stel uw vraag' }),
+            href: fields.text({ label: 'Link van de knop', defaultValue: '/contact/' }),
           },
           { label: 'Header CTA Button' }
         ),
         footerNotice: fields.text({
           label: 'Footer Copyright & Notice',
-          defaultValue: '© 2026 Standard Agency Framework. Built for speed and craftsmanship.',
+          defaultValue: 'De Lorijn raadgevers',
         }),
+      },
+    }),
+    services: singleton({
+      label: 'Diensten',
+      path: 'src/content/settings/services',
+      format: { data: 'json' },
+      schema: {
+        groups: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Groep' }),
+            items: fields.array(
+              fields.object({
+                title: fields.text({ label: 'Dienst' }),
+                summary: fields.text({ label: 'Uitleg in een of twee zinnen', multiline: true }),
+                href: fields.text({ label: 'Link naar de pagina' }),
+              }),
+              { label: 'Diensten', itemLabel: (props) => props.fields.title.value || 'Dienst' }
+            ),
+          }),
+          { label: 'Groepen', itemLabel: (props) => props.fields.title.value || 'Groep' }
+        ),
+        extraIntro: fields.text({ label: 'Regel onder de diensten' }),
+        extra: fields.array(fields.object(linkFields), {
+          label: 'Overige expertise',
+          itemLabel: (props) => props.fields.label.value || 'Link',
+        }),
+      },
+    }),
+    certifications: singleton({
+      label: 'Keurmerken',
+      path: 'src/content/settings/certifications',
+      format: { data: 'json' },
+      schema: {
+        items: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Naam' }),
+            href: fields.url({ label: 'Website' }),
+            logo: fields.pathReference({ label: 'Logo', pattern: 'src/assets/images/keurmerken/*' }),
+          }),
+          { label: 'Keurmerken', itemLabel: (props) => props.fields.name.value || 'Keurmerk' }
+        ),
+      },
+    }),
+    vacancies: singleton({
+      label: 'Vacatures',
+      path: 'src/content/settings/vacancies',
+      format: { data: 'json' },
+      schema: {
+        items: fields.array(fields.text({ label: 'Functie' }), {
+          label: 'Functies',
+          itemLabel: (props) => props.value || 'Functie',
+        }),
+        note: fields.text({ label: 'Regel onder de functies', multiline: true }),
       },
     }),
   },

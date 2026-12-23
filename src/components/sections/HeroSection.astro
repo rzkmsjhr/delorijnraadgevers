@@ -1,120 +1,53 @@
 ---
-import Section from '../atoms/Section.astro';
-import Badge from '../atoms/Badge.astro';
-import Eyebrow from '../atoms/Eyebrow.astro';
-import Heading from '../atoms/Heading.astro';
-import Text from '../atoms/Text.astro';
+/**
+ * Section: homepage opening. What De Lorijn does and for whom, with the two ways to
+ * get in touch. From `lg` up the photo runs to the edge of the window behind a parcel cut.
+ * On load the headline rises word by word while the photo opens along that cut.
+ */
 import Button from '../atoms/Button.astro';
-import StatusDot from '../atoms/StatusDot.astro';
-import Card from '../molecules/Card.astro';
-import CtaGroup from '../molecules/CtaGroup.astro';
+import Container from '../atoms/Container.astro';
+import Heading from '../atoms/Heading.astro';
+import Photo from '../atoms/Photo.astro';
+import Text from '../atoms/Text.astro';
+import { telHref } from '../../lib/contact';
+import { getSiteSettings } from '../../lib/keystatic';
 
 interface Props {
-  kicker?: string;
   title: string;
-  highlightWord?: string;
-  subtitle?: string;
-  layout?: 'split-right' | 'split-left' | 'centered' | 'minimal';
-  badgeText?: string;
-  primaryCtaText?: string;
-  primaryCtaLink?: string;
-  secondaryCtaText?: string;
-  secondaryCtaLink?: string;
-  featuredMetricNumber?: string;
-  featuredMetricLabel?: string;
+  intro?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  photo?: { src: string | null; alt: string };
 }
 
-const {
-  kicker = 'Digital Product Studio',
-  title = 'Crafting resilient digital platforms for ambitious teams',
-  highlightWord,
-  subtitle = 'We engineer high-performance websites, custom web apps, and design systems with relentless focus on speed, clarity, and craftsmanship.',
-  layout = 'split-right',
-  badgeText,
-  primaryCtaText = 'Start a Conversation',
-  primaryCtaLink = '#contact',
-  secondaryCtaText = 'View Our Work',
-  secondaryCtaLink = '#work',
-  featuredMetricNumber = '99.8%',
-  featuredMetricLabel = 'Client retention & delivery accuracy',
-} = Astro.props;
+const { title, intro, ctaLabel, ctaHref, photo } = Astro.props;
+const phone = (await getSiteSettings())?.contactPhone;
 ---
 
-<Section spacing="xl" class="relative overflow-hidden">
-  {layout === 'centered' && (
-    <div class="max-w-3xl mx-auto text-center">
-      {badgeText && <Badge variant="status" class="mb-6">{badgeText}</Badge>}
-      {kicker && <Eyebrow class="mb-3">{kicker}</Eyebrow>}
-      <Heading as="h1" size="display" class="mb-6">
-        {title}
-        {highlightWord && <span class="block text-brand-600 mt-1">{highlightWord}</span>}
+<section class="relative bg-white lg:flex lg:min-h-[min(46rem,calc(100svh-5rem))] lg:items-center">
+  <Container class="relative py-9 sm:py-14 lg:py-16">
+    <div class="lg:w-[53%] lg:pr-10">
+      <Heading as="h1" size="display" class="rise-words">
+        {title.split(' ').map((word) => <><span><span>{word}</span></span>{' '}</>)}
       </Heading>
-      {subtitle && <Text size="lead" class="sm:text-xl mb-10 max-w-2xl mx-auto">{subtitle}</Text>}
-      <CtaGroup
-        align="center"
-        primaryText={primaryCtaText}
-        primaryHref={primaryCtaLink}
-        secondaryText={secondaryCtaText}
-        secondaryHref={secondaryCtaLink}
+      {intro && <Text size="lead" class="mt-5 max-w-xl lg:mt-7">{intro}</Text>}
+      <div class="mt-7 flex flex-wrap gap-3 lg:mt-9">
+        {ctaLabel && ctaHref && <Button href={ctaHref}>{ctaLabel}</Button>}
+        {phone && <Button href={telHref(phone)} variant="secondary">Bel {phone}</Button>}
+      </div>
+    </div>
+  </Container>
+  {photo?.src && (
+    <div class="parcel-start land-open h-56 overflow-clip sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[47%]">
+      {/* Taller than its frame, so there is photo left to show while it drifts. */}
+      <Photo
+        src={photo.src}
+        alt={photo.alt}
+        priority
+        widths={[640, 960, 1280, 1600, 2300]}
+        sizes="(min-width: 1024px) 80vw, 100vw"
+        class="land-drift -mt-[5%] block h-[112%] w-full object-[78%_50%]"
       />
     </div>
   )}
-
-  {layout === 'minimal' && (
-    <div class="max-w-4xl">
-      {kicker && <Eyebrow class="mb-4">{kicker}</Eyebrow>}
-      <Heading as="h1" size="2xl" class="mb-6">{title}</Heading>
-      {subtitle && <Text size="lead" class="max-w-2xl mb-8">{subtitle}</Text>}
-      {primaryCtaText && (
-        <Button href={primaryCtaLink} variant="link">{primaryCtaText} &rarr;</Button>
-      )}
-    </div>
-  )}
-
-  {(layout === 'split-right' || layout === 'split-left') && (
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <div class:list={['lg:col-span-7', layout === 'split-left' && 'lg:order-2']}>
-        {badgeText && <Badge variant="status" class="mb-6">{badgeText}</Badge>}
-        {kicker && <Eyebrow class="mb-3">{kicker}</Eyebrow>}
-        <Heading as="h1" size="display" class="mb-6">
-          {title}
-          {highlightWord && <span class="block text-brand-600 mt-1">{highlightWord}</span>}
-        </Heading>
-        {subtitle && <Text size="lead" class="sm:text-xl mb-8 max-w-xl">{subtitle}</Text>}
-        <CtaGroup
-          primaryText={primaryCtaText}
-          primaryHref={primaryCtaLink}
-          secondaryText={secondaryCtaText}
-          secondaryHref={secondaryCtaLink}
-        />
-      </div>
-
-      <div class:list={['lg:col-span-5', layout === 'split-left' && 'lg:order-1']}>
-        <Card variant="inverse" padding="lg" radius="2xl" class="relative">
-          <div class="flex items-center justify-between pb-6 border-b border-neutral-800">
-            <span class="text-xs font-mono uppercase tracking-wider text-neutral-400">Project Engine</span>
-            <StatusDot ring class="w-2.5 h-2.5" />
-          </div>
-          <div class="my-8">
-            <p class="text-4xl sm:text-5xl font-black tracking-tight text-white">{featuredMetricNumber}</p>
-            <p class="text-sm font-medium text-neutral-300 mt-2">{featuredMetricLabel}</p>
-          </div>
-          <dl class="pt-6 border-t border-neutral-800/80 space-y-3 text-xs font-mono">
-            <div class="flex items-center justify-between">
-              <dt class="text-neutral-400">Architecture</dt>
-              <dd class="text-neutral-200 font-semibold">Astro + Keystatic</dd>
-            </div>
-            <div class="flex items-center justify-between">
-              <dt class="text-neutral-400">AI Layer</dt>
-              <dd class="text-success-400 font-semibold">Gemini 2.5 Active</dd>
-            </div>
-            <div class="flex items-center justify-between">
-              <dt class="text-neutral-400">Deployment</dt>
-              <dd class="text-neutral-200 font-semibold">Edge / Node / Static</dd>
-            </div>
-          </dl>
-        </Card>
-      </div>
-    </div>
-  )}
-</Section>
+</section>

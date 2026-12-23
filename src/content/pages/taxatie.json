@@ -1,0 +1,71 @@
+{
+  "title": "Taxaties van grond en vastgoed | De Lorijn raadgevers",
+  "description": "Taxatie van grond, woningen, bedrijfsruimte en agrarische bedrijven, door gecertificeerde taxateurs. Voor verkoop, financiering, onteigening, successie en meer.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Taxaties",
+        "intro": "Het kan nodig zijn om de waarde van grond, een woning, bedrijfsruimte, agrarisch bedrijf of een andere onroerende zaak te bepalen. Onze adviseurs hebben de juridische en technische kennis om een correcte taxatie voor u op te stellen.",
+        "parent": {
+          "label": "Diensten",
+          "href": "/diensten/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/binnenstad.jpg",
+          "alt": "Daken van een binnenstad met bouwkranen"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Waarvoor taxeren wij?",
+        "anchor": "",
+        "body": "Het doel van de taxatie bepaalt welke methodiek wij toepassen. Wij taxeren onder meer voor:\n\n- aankoop en verkoop in de particuliere markt\n- aankoop voor bijvoorbeeld woningbouw of de aanleg van infrastructuur\n- onteigening\n- inbrengwaarden voor de grondexploitatie op basis van de Omgevingswet\n- financiering\n- herwaardering voor de (bedrijfs)balans\n- fiscale taxaties\n- waardevermindering door nadeelcompensatie of schade\n- verzekeringen\n- boedelscheiding\n- bedrijfsoverdracht\n- inbreng in of beëindiging van een maatschap of vennootschap\n- successie"
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "In het buitengebied, in de stad en daartussen",
+        "anchor": "",
+        "body": "Wij taxeren landelijk vastgoed, bedrijfsmatig vastgoed, mkb-vastgoed en woningen. Onze taxateurs zijn gecertificeerd in de verschillende vakgebieden. Ons werkgebied strekt zich uit over vrijwel heel Nederland."
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Uw contactpersonen",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "harmen-bijsterbosch",
+          "erwin-wellner",
+          "jolande-de-vries",
+          "gert-jan-versteeg",
+          "jaap-menkveld",
+          "lisa-van-dulmen",
+          "harm-vister",
+          "marie-anne-boer",
+          "marijn-nobre-henriques",
+          "maarten-nijeboer",
+          "sjenk-verweij",
+          "annick-van-houten"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

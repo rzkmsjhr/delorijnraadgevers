@@ -1,0 +1,59 @@
+{
+  "title": "Beheer- en pachtzaken | De Lorijn raadgevers",
+  "description": "Beheer van landelijk en stedelijk vastgoed: pacht- en huurcontracten, administratie, inning, onderhoud en advies over exploitatie.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Beheer- en pachtzaken",
+        "intro": "Wij regelen pachtzaken, beheren uw onroerend goed en geven degelijk advies over onderhoud en exploitatie. Voor landelijk én stedelijk vastgoed.",
+        "parent": {
+          "label": "Diensten",
+          "href": "/diensten/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/natuurgebied.jpg",
+          "alt": "Water en herfstbomen in een natuurgebied"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Beheer is maatwerk",
+        "anchor": "",
+        "body": "Bijvoorbeeld duurzaam beheer van agrarische gebieden, of tijdelijk beheer van grond die bestemd is voor woningbouw of bedrijven. U kiest wat u aan ons overlaat:\n\n- pacht- en financiële administratie\n- opstellen van pacht- en huurcontracten\n- innen van huur- en pachtgelden\n- advies over pacht- en huurprocedures\n- fiscale en juridische aspecten\n- tijdelijke verhuur\n- beheerswerkzaamheden aan gronden en opstallen\n- eigen exploitatie voor de opdrachtgever\n- begeleiden van aankopen en verkopen binnen de portefeuille\n- taxaties van verkoop-, executie- en huurwaarde\n- vaststellen of taxeren van pachtsommen en huurprijzen"
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Uw contactpersonen",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "fons-hendrix",
+          "gert-jan-versteeg",
+          "harm-vister",
+          "marie-anne-boer",
+          "marijn-nobre-henriques",
+          "maarten-nijeboer",
+          "sjenk-verweij",
+          "annick-van-houten"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

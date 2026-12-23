@@ -1,0 +1,41 @@
+{
+  "title": "Diensten | De Lorijn raadgevers",
+  "description": "Alle diensten van De Lorijn raadgevers: taxaties, makelaardij, grondverwerving, beheer, nadeelcompensatie, onteigening, juridisch advies, grondbeleid en locatieontwikkeling.",
+  "seo": {
+    "schemaType": "CollectionPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Onze diensten",
+        "intro": "Van taxaties tot grootschalige grondverwerving en van juridisch aankoopadvies tot planschade-risicoanalyses. Wij adviseren over alle aspecten van onroerend goed, van landbouwgrond tot stedelijke ontwikkeling.",
+        "parent": {
+          "label": "",
+          "href": ""
+        },
+        "photo": {
+          "src": null,
+          "alt": ""
+        }
+      }
+    },
+    {
+      "discriminant": "services",
+      "value": {
+        "heading": "Kies uw onderwerp",
+        "intro": ""
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

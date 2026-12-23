@@ -42,7 +42,7 @@ To avoid merge conflicts between 30 developers and client CMS content editors, a
 ### Branch Responsibilities:
 - **`production` (or `master`)**:
   - Contains only reviewed, signed-off code and approved client content.
-  - Linked to live production hosting (Cloudflare Pages, Vercel, or Netlify).
+  - Linked to live production hosting (Cloudflare Workers, see `docs/DEPLOY_CLOUDFLARE.md`).
   - `ENABLE_AI_COPILOT="false"` (AI Bar and CMS links are hidden from live visitors).
 - **`staging`**:
   - Connected to the client staging deployment (e.g., `staging.clientdomain.com`).

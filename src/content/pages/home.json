@@ -1,192 +1,139 @@
 {
-  "title": "Standard Agency — Digital Systems & Product Engineering",
-  "description": "Production-grade web architecture, design systems, and modular Keystatic CMS solutions engineered for ambitious teams.",
+  "title": "De Lorijn raadgevers | Advies over grond en vastgoed",
+  "description": "Rentmeesters, taxateurs, juristen en makelaars in Heteren. Advies over grond en vastgoed voor (semi) overheden, bedrijven en particulieren, sinds 1938.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
   "sections": [
     {
       "discriminant": "hero",
       "value": {
-        "kicker": "Digital Product Studio",
-        "title": "Crafting resilient digital platforms for ambitious teams",
-        "highlightWord": "with precision & speed.",
-        "subtitle": "We engineer high-performance web architecture, custom design systems, and Git-backed Keystatic CMS workflows with zero bloated dependencies.",
-        "layout": "split-right",
-        "badgeText": "Agency Standard v1.0",
-        "primaryCtaText": "Start a Project",
-        "primaryCtaLink": "#contact",
-        "secondaryCtaText": "View Client Work",
-        "secondaryCtaLink": "#work",
-        "featuredMetricNumber": "99.8%",
-        "featuredMetricLabel": "On-time delivery and Core Web Vitals score"
-      }
-    },
-    {
-      "discriminant": "stats",
-      "value": {
-        "heading": "Engineered for speed, built for reliability",
-        "subtitle": "Every framework decision is measured against real performance benchmarks.",
-        "layout": "dark",
-        "items": [
-          {
-            "value": "< 0.6s",
-            "label": "Largest Contentful Paint",
-            "detail": "Measured on real mobile devices"
-          },
-          {
-            "value": "0",
-            "label": "External Database Overhead",
-            "detail": "Git-backed Keystatic architecture"
-          },
-          {
-            "value": "100%",
-            "label": "Type Safety",
-            "detail": "End-to-end TypeScript integration"
-          },
-          {
-            "value": "14 Days",
-            "label": "Standard Sprint Turnaround",
-            "detail": "From architecture spec to production"
-          }
-        ]
+        "title": "Advies over grond en vastgoed, voor overheden, bedrijven en particulieren",
+        "intro": "Onze rentmeesters, taxateurs, juristen en makelaars helpen u bij onder meer taxaties, grondaankoop, onteigening en juridische vragen. In de stad en in het buitengebied.",
+        "ctaLabel": "Stel uw vraag",
+        "ctaHref": "#contact",
+        "photo": {
+          "src": "src/assets/images/regio/natuurgebied.jpg",
+          "alt": "Herfstboom aan het water in een natuurgebied"
+        }
       }
     },
     {
       "discriminant": "services",
       "value": {
-        "tagline": "Core Offerings",
-        "heading": "Specialized web engineering for scaling businesses",
-        "description": "We replace complex legacy CMS monoliths with lightweight, high-converting Astro and Keystatic architectures.",
-        "layout": "grid-3",
+        "heading": "Waar kunnen wij u bij helpen?",
+        "intro": "Kies het onderwerp dat bij uw vraag past. Twijfelt u? Bel ons, dan zoeken we samen uit wie u het beste kan helpen."
+      }
+    },
+    {
+      "discriminant": "clientGroups",
+      "value": {
+        "heading": "Voor wie wij werken",
+        "intro": "Wij werken bewust voor drie soorten opdrachtgevers. Zo houden wij een onafhankelijke, actuele en open blik.",
         "items": [
           {
-            "title": "Astro & Static Architecture",
-            "summary": "Lightweight, ultra-fast sites with island hydration, partial prerendering, and optimal SEO scoring.",
-            "tag": "Core Web",
-            "deliverables": "Astro 7, Island hydration, 100/100 Lighthouse target"
+            "title": "(Semi) overheden",
+            "text": "Van een nota grondbeleid tot de aankoop van grond voor een nieuwe weg, dijk of woonwijk. Wij kunnen de hele projectorganisatie voor de grondverwerving inrichten.",
+            "links": [
+              {
+                "label": "Grondverwerving",
+                "href": "/grondverwerving-onteigening/"
+              },
+              {
+                "label": "Grondbeleid",
+                "href": "/locatieontwikkeling-en-grondexploitatie/#grondbeleid"
+              }
+            ],
+            "photo": {
+              "src": "src/assets/images/regio/woningbouw.jpg",
+              "alt": "Nieuwe woningen in aanbouw achter een bloemrijk veld"
+            }
           },
           {
-            "title": "Keystatic CMS Standardization",
-            "summary": "Structured block-based content management that lives directly inside your Git repository without DB overhead.",
-            "tag": "Content Ops",
-            "deliverables": "Custom Keystatic schema, visual block builder, GitHub sync"
+            "title": "Bedrijven",
+            "text": "Een taxatie voor de financiering, de balans of een bedrijfsoverdracht. Of tijdelijke versterking met een ervaren project- of interim-manager vastgoed.",
+            "links": [
+              {
+                "label": "Taxaties",
+                "href": "/taxatie/"
+              },
+              {
+                "label": "Interim-management",
+                "href": "/project-en-interim-management-vastgoed/"
+              }
+            ],
+            "photo": {
+              "src": "src/assets/images/regio/zonnepark.jpg",
+              "alt": "Zonnepark langs een snelweg, van bovenaf gezien"
+            }
           },
           {
-            "title": "Gemini AI Copilot Automation",
-            "summary": "AI workflows that allow your marketing team to prompt layout adjustments, new pages, and content updates safely.",
-            "tag": "AI Workflows",
-            "deliverables": "Google Gemini 2.5 SDK, CLI assistant, prompt API endpoint"
+            "title": "Particulieren",
+            "text": "U koopt of verkoopt een huis of grond in het buitengebied, verdeelt een erfenis of krijgt te maken met onteigening of schade door een plan van de overheid.",
+            "links": [
+              {
+                "label": "Makelaardij",
+                "href": "/makelaardij/"
+              },
+              {
+                "label": "Nadeelcompensatie",
+                "href": "/planschade-en-nadeelcompensatie/"
+              }
+            ],
+            "photo": {
+              "src": "src/assets/images/regio/binnenstad.jpg",
+              "alt": "Daken van woningen in een binnenstad"
+            }
           }
         ]
       }
     },
     {
-      "discriminant": "caseStudies",
+      "discriminant": "about",
       "value": {
-        "tagline": "Proven Delivery",
-        "heading": "Selected client outcomes",
-        "subtitle": "Tangible business results delivered through standardized web architecture.",
-        "items": [
-          {
-            "client": "Veloce Fleet Logistics",
-            "title": "Global fleet telemetry portal and client tracking interface",
-            "category": "Web Application",
-            "outcome": "Reduced dispatch latency by 44% with zero downtime across 12 countries",
-            "link": "#"
-          },
-          {
-            "client": "Nordic FinTech Group",
-            "title": "Institutional compliance portal and multi-region marketing hub",
-            "category": "Financial Infrastructure",
-            "outcome": "Migrated from monolithic WordPress to Astro, cutting page weight by 82%",
-            "link": "#"
-          },
-          {
-            "client": "Kroma Private Equity",
-            "title": "Portfolio performance analytics and real-time reporting dashboard",
-            "category": "Design System",
-            "outcome": "Adopted by 12 portfolio companies in under 90 days with uniform brand parity",
-            "link": "#"
-          },
-          {
-            "client": "Aether Health Systems",
-            "title": "Secure patient portal and provider communication engine",
-            "category": "Healthcare IT",
-            "outcome": "Accelerated load times by 65% while maintaining strict HIPAA compliance protocols",
-            "link": "#"
-          }
-        ]
+        "since": "1938",
+        "heading": "Begonnen in het Land van Maas en Waal",
+        "body": "Ons kantoor begon met taxaties voor belastingdoeleinden en ruilverkaveling. Van een eenmanszaak groeide het uit tot een team van taxateurs, adviseurs, juristen, makelaars en gisspecialisten.\n\nWe behandelen niet alleen uw vraag, maar kijken ook of dit wel de juiste vraag is. Waar bent u nu echt mee geholpen? Eerlijk en kwalitatief goed advies is waar wij voor staan.\n\n[Lees meer over ons kantoor](/over-ons/)",
+        "teamHeading": "Uw vraag komt bij een van deze 17 mensen terecht"
       }
     },
     {
-      "discriminant": "testimonials",
+      "discriminant": "certifications",
       "value": {
-        "tagline": "Client Trust",
-        "heading": "What engineering and product leaders say",
-        "items": [
-          {
-            "quote": "Standard Agency delivered our entire marketing platform and Keystatic CMS in two sprints. Our content editors publish daily without touching Git or contacting an engineer.",
-            "author": "Elena Rostova",
-            "role": "VP of Product",
-            "company": "Veloce Logistics"
-          },
-          {
-            "quote": "The cleanest TypeScript and Astro codebase we have seen from an external partner. The Gemini prompt tools made post-launch copy and layout iteration almost instantaneous.",
-            "author": "Marcus Lindqvist",
-            "role": "Chief Technology Officer",
-            "company": "Nordic FinTech"
-          }
-        ]
+        "heading": "Gecertificeerd en aangesloten bij",
+        "intro": "Onze deskundigen zijn gecertificeerd bij VastgoedCert en het NRVT, lid van NVR, NVM en RICS, en aangesloten bij Register DOBS en het LRGD."
       }
     },
     {
-      "discriminant": "pricing",
+      "discriminant": "listings",
       "value": {
-        "tagline": "Predictable Engagements",
-        "heading": "Transparent scopes with zero surprise hourly fees",
-        "subtitle": "Choose between focused two-week sprints, full-scale platform engineering, or inline micro-scopes.",
-        "items": [
-          {
-            "name": "Sprint Framework",
-            "price": "$6,500",
-            "period": "/ two-week sprint",
-            "description": "Fast-track marketing site launch, landing page system, and Keystatic CMS setup.",
-            "isPopular": false,
-            "featuresList": "Full Astro 7 architecture\nCustom Keystatic block builder\nGemini copilot integration\nCore Web Vitals guarantee\n2-week turnaround",
-            "ctaLabel": "Book a Sprint",
-            "ctaLink": "#contact"
-          },
-          {
-            "name": "Full Platform Build",
-            "price": "$18,000",
-            "period": "/ fixed engagement",
-            "description": "Comprehensive digital platform with bespoke UI design system, content modeling, and AI workflows.",
-            "isPopular": true,
-            "featuresList": "Dedicated lead engineer & designer\nComplete bespoke UI & layout system\nAdvanced Keystatic workflows\nCustom Gemini AI prompt workflows\n30-day post-launch warranty",
-            "ctaLabel": "Start Platform Engagement",
-            "ctaLink": "#contact"
-          },
-          {
-            "name": "Enterprise Retainer",
-            "price": "$12,000",
-            "period": "/ month",
-            "description": "Ongoing dedicated engineering team for continuous architecture iteration, security, and scaling.",
-            "isPopular": false,
-            "featuresList": "Dedicated engineering squad\nPriority 4-hour SLA response\nContinuous performance audits\nAdvanced multi-region edge deployment\nCustom AI copilot training",
-            "ctaLabel": "Secure Retainer",
-            "ctaLink": "#contact"
-          }
-        ]
+        "heading": "Actueel aanbod",
+        "intro": "Landelijk vastgoed dat wij verkopen of zoeken voor onze opdrachtgevers."
       }
     },
     {
-      "discriminant": "ctaBanner",
+      "discriminant": "jobs",
       "value": {
-        "heading": "Wawan ganteng punya mazada 2",
-        "subtitle": "Get in touch with our engineering team for an architecture walkthrough, or launch the Keystatic Admin to start editing content right now.",
-        "primaryCtaText": "Schedule Technical Review",
-        "primaryCtaLink": "#contact",
-        "secondaryCtaText": "Explore Keystatic Admin",
-        "secondaryCtaLink": "/keystatic",
-        "position": "dark-panel"
+        "heading": "Werken bij De Lorijn",
+        "intro": "Junioren werken hier samen met senioren en kiezen daarna met hun mentor een specialisatie. Wij zoeken op dit moment:",
+        "link": {
+          "label": "Lees meer over werken bij De Lorijn",
+          "href": "/werkenbij/"
+        },
+        "photo": {
+          "src": "src/assets/images/kantoor/kantoor-heteren.jpg",
+          "alt": "Het kantoor van De Lorijn raadgevers in Heteren"
+        }
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
       }
     }
   ]

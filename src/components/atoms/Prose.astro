@@ -1,6 +1,6 @@
 ---
 /**
- * Atom: typography for long-form HTML that comes from the CMS (blog posts).
+ * Atom: typography for long-form HTML that comes from the CMS (see src/lib/markdown.ts).
  * The HTML is generated and can't carry utility classes, so this uses the
  * @tailwindcss/typography plugin (`prose`) with our token colors (`prose-tokens`,
  * defined in src/styles/global.css).
@@ -15,22 +15,21 @@ import { cn, cva, type VariantProps } from '../../lib/cn';
 export const proseVariants = cva(
   [
     'prose prose-tokens max-w-none',
-    // Headings: the site's heavier, tighter weight, and room under the sticky header for #anchors.
-    'prose-headings:scroll-mt-28 prose-headings:tracking-tight prose-h2:font-extrabold',
+    // Headings: the serif from the Heading atom.
+    'prose-headings:font-serif prose-headings:font-medium prose-h4:font-sans prose-h4:font-semibold',
     // Links: brand underline that darkens on hover.
     'prose-a:font-semibold prose-a:decoration-brand-300 prose-a:underline-offset-4 hover:prose-a:decoration-brand-600',
     // Inline code as a quiet pill instead of the plugin's backticks.
     'prose-code:before:content-none prose-code:after:content-none prose-code:font-medium',
     '[&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-neutral-100 [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5',
-    'prose-pre:rounded-xl prose-img:rounded-xl prose-img:border prose-img:border-neutral-200',
-    'prose-blockquote:font-medium prose-blockquote:border-l-4',
+    'prose-li:break-inside-avoid prose-li:my-1.5 first:prose-p:mt-0',
   ],
   {
     variants: {
-      size: { base: 'prose-base', lg: 'prose-lg' },
+      size: { base: 'prose-base sm:text-[1.0625rem]', lg: 'prose-lg' },
       tone: { default: '', inverse: 'prose-invert' },
     },
-    defaultVariants: { size: 'lg', tone: 'default' },
+    defaultVariants: { size: 'base', tone: 'default' },
   },
 );
 

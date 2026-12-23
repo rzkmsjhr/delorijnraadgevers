@@ -1,29 +1,33 @@
 {
   "links": [
     {
-      "label": "Services",
-      "href": "/#services"
+      "label": "Diensten",
+      "href": "/diensten/"
     },
     {
-      "label": "Work",
-      "href": "/#work"
+      "label": "Actueel aanbod",
+      "href": "/aanbod/"
     },
     {
-      "label": "Blog",
-      "href": "/blog/"
+      "label": "Over ons",
+      "href": "/over-ons/"
     },
     {
-      "label": "Pricing",
-      "href": "/#pricing"
+      "label": "Team",
+      "href": "/team/"
+    },
+    {
+      "label": "Werken bij",
+      "href": "/werkenbij/"
     },
     {
       "label": "Contact",
-      "href": "/#contact"
+      "href": "/contact/"
     }
   ],
   "ctaButton": {
-    "label": "Start a Project",
-    "href": "/#contact"
+    "label": "Stel uw vraag",
+    "href": "/contact/"
   },
-  "footerNotice": "© 2026 Standard Agency Framework. Built for speed and craftsmanship."
+  "footerNotice": "De Lorijn raadgevers. Alle rechten voorbehouden."
 }

@@ -6,14 +6,16 @@ export const reader = createReader(process.cwd(), keystaticConfig);
 export type PageSection = {
   discriminant:
     | 'hero'
+    | 'pageHeader'
     | 'services'
-    | 'features'
-    | 'stats'
-    | 'caseStudies'
-    | 'testimonials'
-    | 'pricing'
-    | 'ctaBanner'
-    | 'richText';
+    | 'clientGroups'
+    | 'about'
+    | 'certifications'
+    | 'listings'
+    | 'jobs'
+    | 'contact'
+    | 'people'
+    | 'text';
   value: Record<string, any>;
 };
 
@@ -54,14 +56,33 @@ export async function getSiteSettings() {
   }
 }
 
-export async function getBlogSettings() {
-  try {
-    return await reader.singletons.blog.read();
-  } catch (error) {
-    console.error('Error reading blog settings:', error);
-    return null;
-  }
+/** The services, grouped. Shared by the services section, the contact form and the mobile menu. */
+export async function getServices() {
+  return reader.singletons.services.read();
 }
+
+export async function getCertifications() {
+  return (await reader.singletons.certifications.read())?.items ?? [];
+}
+
+export async function getVacancies() {
+  return reader.singletons.vacancies.read();
+}
+
+const byOrder = <T extends { entry: { order: number | null } }>(a: T, b: T) => (a.entry.order ?? 100) - (b.entry.order ?? 100);
+
+/** Team members in display order. Pass slugs to get only those people. */
+export async function getTeam(slugs?: readonly string[]) {
+  const team = (await reader.collections.team.all()).sort(byOrder);
+  return slugs?.length ? team.filter(({ slug }) => slugs.includes(slug)) : team;
+}
+
+export async function getListings() {
+  return (await reader.collections.aanbod.all()).sort(byOrder);
+}
+
+export type TeamMember = Awaited<ReturnType<typeof getTeam>>[number];
+export type Listing = Awaited<ReturnType<typeof getListings>>[number];
 
 export async function getNavigation() {
   try {

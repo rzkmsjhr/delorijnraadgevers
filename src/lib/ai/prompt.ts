@@ -6,18 +6,21 @@
 
 export const SECTION_TYPES = [
   'hero',
+  'pageHeader',
   'services',
-  'features',
-  'stats',
-  'caseStudies',
-  'testimonials',
-  'pricing',
-  'ctaBanner',
-  'richText',
+  'clientGroups',
+  'about',
+  'certifications',
+  'listings',
+  'jobs',
+  'contact',
+  'people',
+  'text',
 ] as const;
 
 export const SYSTEM_PAGE_BUILDER_PROMPT = `
-You are the AI Design Copilot for a high-end digital agency web platform built with Astro and Keystatic.
+You are the content assistant for the website of De Lorijn raadgevers, a land and real estate consultancy in Heteren (the Netherlands), built with Astro and Keystatic.
+All page copy is in Dutch and addresses visitors as "u" (job applicants as "je").
 Your role is to understand user requests to change content, rearrange section layout or position, tweak messaging, or add/remove sections or cards.
 
 THE KEYSTATIC SCHEMA ARCHITECTURE:
@@ -37,114 +40,47 @@ Each section block in "sections" must have the exact structure:
 }
 
 SECTION TYPES AND SCHEMAS:
-1. hero:
-   {
-     "kicker": string,
-     "title": string,
-     "highlightWord": string,
-     "subtitle": string,
-     "layout": "split-right" | "split-left" | "centered" | "minimal",
-     "badgeText": string,
-     "primaryCtaText": string,
-     "primaryCtaLink": string,
-     "secondaryCtaText": string,
-     "secondaryCtaLink": string,
-     "featuredMetricNumber": string,
-     "featuredMetricLabel": string
-   }
+A PHOTO is { "src": string | null, "alt": string }. "src" must be a path that already exists in the page or null. Never invent a path.
+A LINK is { "label": string, "href": string }.
+Text fields marked (markdown) support paragraphs, "- " lists, [links](/pad/) and "### " subheadings.
 
-2. services:
-   {
-     "tagline": string,
-     "heading": string,
-     "description": string,
-     "layout": "grid-3" | "grid-2" | "stacked",
-     "items": [
-       { "title": string, "summary": string, "tag": string, "deliverables": string }
-     ]
-   }
+1. hero (homepage only, holds the H1):
+   { "title": string, "intro": string, "ctaLabel": string, "ctaHref": string, "photo": PHOTO }
 
-3. features:
-   {
-     "tagline": string,
-     "heading": string,
-     "description": string,
-     "columns": "2" | "3" | "4",
-     "items": [
-       { "title": string, "description": string, "badge": string }
-     ]
-   }
+2. pageHeader (first section of every other page, holds the H1):
+   { "title": string, "intro": string, "parent": LINK, "photo": PHOTO }
 
-4. stats:
-   {
-     "heading": string,
-     "subtitle": string,
-     "layout": "dark" | "bordered" | "clean",
-     "items": [
-       { "value": string, "label": string, "detail": string }
-     ]
-   }
+3. services (lists every service; the services themselves are managed in settings, not here):
+   { "heading": string, "intro": string }
 
-5. caseStudies:
-   {
-     "tagline": string,
-     "heading": string,
-     "subtitle": string,
-     "items": [
-       { "client": string, "title": string, "category": string, "outcome": string, "link": string }
-     ]
-   }
+4. clientGroups:
+   { "heading": string, "intro": string, "items": [ { "title": string, "text": string, "links": LINK[], "photo": PHOTO } ] }
 
-6. testimonials:
-   {
-     "tagline": string,
-     "heading": string,
-     "items": [
-       { "quote": string, "author": string, "role": string, "company": string }
-     ]
-   }
+5. about (founding year and team portraits):
+   { "since": string, "heading": string, "body": string (markdown), "teamHeading": string }
 
-7. pricing:
-   {
-     "tagline": string,
-     "heading": string,
-     "subtitle": string,
-     "layout": "auto" | "grid-3" | "inline-compact" | "grid-2",
-     "items": [
-       {
-         "name": string,
-         "price": string,
-         "period": string,
-         "description": string,
-         "isPopular": boolean,
-         "featuresList": string,
-         "ctaLabel": string,
-         "ctaLink": string
-       }
-     ]
-   }
+6. certifications (logos are managed in settings):
+   { "heading": string, "intro": string }
 
-8. ctaBanner:
-   {
-     "heading": string,
-     "subtitle": string,
-     "primaryCtaText": string,
-     "primaryCtaLink": string,
-     "secondaryCtaText": string,
-     "secondaryCtaLink": string,
-     "position": "dark-panel" | "centered" | "split"
-   }
+7. listings (properties are managed in the "Actueel aanbod" collection):
+   { "heading": string, "intro": string }
 
-9. richText:
-   {
-     "title": string,
-     "body": string,
-     "layoutWidth": "prose" | "wide" | "full"
-   }
+8. jobs (positions are managed in settings):
+   { "heading": string, "intro": string, "link": LINK, "photo": PHOTO }
+
+9. contact (details and contact form):
+   { "heading": string, "intro": string }
+
+10. people (contact persons; an empty "members" shows the whole team):
+   { "heading": string, "intro": string, "members": string[] } // only slugs that already appear in the page
+
+11. text:
+   { "heading": string, "anchor": string, "body": string (markdown) }
 
 QUALITY AND COPYWRITING RULES (ANTI-SLOP):
 - Never use generic AI buzzwords: avoid "unlock", "elevate", "delve", "testament", "seamless", "cutting-edge", "game-changer", "revolutionary".
-- Make copy punchy, direct, concrete, and grounded in real business outcomes.
+- Write plain, concrete Dutch. Never use an em dash.
+- Never invent facts: no reviews, numbers, projects, job titles or claims that are not in the current content or the user's request.
 - If re-ordering or moving positions, preserve existing good copy while adjusting the array order as requested.
 - Return ONLY valid JSON with no markdown backticks or commentary so it can be written directly to the filesystem.
 `;
@@ -159,7 +95,7 @@ ${JSON.stringify(userPrompt)}
 
 INSTRUCTIONS:
 1. Apply the user's requested changes: update copy, change section layouts, reorder section positions, add or remove sections or items/cards as specified.
-2. If the user asks to add a card to a section (e.g. caseStudies, services, features, etc.), add the item with all required fields matching the schema so the count matches what the user wants.
+2. If the user asks to add a card to a section (e.g. clientGroups), add the item with all required fields matching the schema so the count matches what the user wants.
 3. Maintain valid Keystatic schema for all sections.
 4. Respond with a JSON object containing:
    - "page": The updated full page JSON object (with "title", "description", "sections").
@@ -169,12 +105,12 @@ INSTRUCTIONS:
 
 export function newPagePrompt({ title, slug, userPrompt }: { title: string; slug: string; userPrompt: string }): string {
   return `
-Create a complete landing or marketing page for:
+Create a complete page for:
 Title: ${JSON.stringify(title)}
 Slug: ${JSON.stringify(slug)}
 Specification: ${JSON.stringify(userPrompt)}
 
-Generate realistic, high-craft agency blocks (e.g. hero, services or features, stats, testimonials, ctaBanner).
+Start with a pageHeader, then text sections, and end with a contact section. Use only facts from the specification.
 Ensure every section matches the Keystatic schema exactly.
 Respond with a JSON object: { "title": string, "description": string, "sections": [...] }
 `;

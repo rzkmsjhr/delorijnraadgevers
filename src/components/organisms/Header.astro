@@ -1,66 +1,91 @@
 ---
-import { getNavigation, getSiteSettings } from '../../lib/keystatic';
+/**
+ * Organism: site header. The phone number stays in reach at every width. Below `lg`
+ * the menu moves into a modal <dialog> behind a button that says "Menu".
+ */
+import { getNavigation, getServices, getSiteSettings } from '../../lib/keystatic';
 import { isAiCopilotEnabled } from '../../lib/ai/env';
+import { mailHref, telHref } from '../../lib/contact';
 import { cmsEntryPath, cmsMode } from '../../lib/security/cms';
-import Button from '../atoms/Button.astro';
-import StatusDot from '../atoms/StatusDot.astro';
+import Button, { buttonVariants } from '../atoms/Button.astro';
 import Container from '../atoms/Container.astro';
-import Brand from '../molecules/Brand.astro';
+import Heading from '../atoms/Heading.astro';
+import Logo from '../atoms/Logo.astro';
+import { cn } from '../../lib/cn';
 
-const navigation = await getNavigation();
-const siteSettings = await getSiteSettings();
+const [navigation, settings, services] = await Promise.all([getNavigation(), getSiteSettings(), getServices()]);
 // CMS links show only on Copilot-enabled deployments, and only when the CMS is reachable.
-const showCmsBadge = isAiCopilotEnabled() && cmsMode() !== 'disabled';
-const cmsHref = cmsEntryPath();
+const showCmsLink = isAiCopilotEnabled() && cmsMode() !== 'disabled';
 
-const agencyName = siteSettings?.agencyName || 'Standard Agency';
-const navLinks = navigation?.links || [
-  { label: 'Services', href: '/#services' },
-  { label: 'Work', href: '/#work' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'Contact', href: '/#contact' },
-];
-
-const ctaButton = navigation?.ctaButton || {
-  label: 'Start Project',
-  href: '/#contact',
-};
+const links = navigation?.links ?? [];
+const cta = navigation?.ctaButton;
+const phone = settings?.contactPhone ?? '';
+const email = settings?.contactEmail ?? '';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (href: string) => (href === path ? 'page' : undefined);
+const serviceLinks = services?.groups.flatMap((g) => g.items) ?? [];
 ---
 
-<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-neutral-200/80">
-  <Container>
-    <div class="flex items-center justify-between h-16 sm:h-20">
-      <div class="flex items-center gap-8">
-        <Brand name={agencyName} href="/" />
+<header class="[view-transition-name:site-header] sticky top-0 z-40 border-b border-neutral-200 bg-white">
+  <Container class="flex h-16 items-center justify-between gap-3 lg:h-20">
+    <a href="/" class="flex min-h-11 shrink-0 items-center"><Logo /></a>
 
-        <nav aria-label="Main" class="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <a
-              href={link.href}
-              class="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </div>
+    <nav aria-label="Hoofdmenu" class="hidden items-center gap-6 lg:flex xl:gap-8">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={current(link.href)}
+          class="inline-flex min-h-11 items-center font-medium text-neutral-800 underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:decoration-brand-300 aria-[current=page]:text-brand-700 aria-[current=page]:decoration-brand-600"
+        >{link.label}</a>
+      ))}
+    </nav>
 
-      <div class="flex items-center gap-3">
-        {showCmsBadge && (
-          <a
-            href={cmsHref}
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-semibold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 border border-neutral-300 transition-colors"
-            title="Open Keystatic Visual CMS"
-          >
-            <StatusDot size="sm" />
-            Keystatic CMS
-          </a>
-        )}
-
-        <Button href={ctaButton.href} size="sm" class="hidden sm:inline-flex">
-          {ctaButton.label}
-        </Button>
-      </div>
+    <div class="flex items-center gap-2">
+      {showCmsLink && <a href={cmsEntryPath()} class={cn(buttonVariants({ variant: 'link' }), 'hidden xl:inline-flex')}>CMS</a>}
+      <a href={telHref(phone)} class={cn(buttonVariants({ variant: 'link' }), 'hidden whitespace-nowrap px-2 xl:inline-flex')}>{phone}</a>
+      {cta && <Button href={cta.href} size="sm" class="hidden lg:inline-flex">{cta.label}</Button>}
+      <Button href={telHref(phone)} size="sm" class="lg:hidden">Bel ons</Button>
+      <Button id="menu-open" variant="secondary" size="sm" class="lg:hidden" aria-haspopup="dialog" aria-controls="menu">Menu</Button>
     </div>
   </Container>
 </header>
+
+<dialog id="menu" aria-label="Menu" class="m-0 ml-auto h-dvh max-h-none w-[min(24rem,100vw)] max-w-none overscroll-contain bg-white p-0 text-neutral-800 backdrop:bg-brand-950/60">
+  <div class="flex min-h-full flex-col px-5 pb-8">
+    <div class="flex h-16 shrink-0 items-center justify-between">
+      <Heading as="p" size="md">Menu</Heading>
+      <Button id="menu-close" variant="secondary" size="sm">Sluiten</Button>
+    </div>
+    <nav aria-label="Mobiel menu">
+      <ul class="border-t border-neutral-200">
+        {links.map((link) => (
+          <li class="border-b border-neutral-200">
+            <a href={link.href} aria-current={current(link.href)} class="flex min-h-13 items-center text-lg font-semibold text-brand-900 aria-[current=page]:text-brand-600 aria-[current=page]:underline">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+      <Heading as="p" size="sm" class="mt-7">Direct naar een dienst</Heading>
+      <ul class="mt-1">
+        {serviceLinks.map((service) => <li><a href={service.href} class="flex min-h-11 items-center text-neutral-700 underline decoration-neutral-300 underline-offset-4">{service.title}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mt-8 grid gap-3">
+      <Button href={telHref(phone)} block>Bel {phone}</Button>
+      <Button href={mailHref(email)} variant="secondary" block>Mail ons</Button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#menu');
+  const close = () => menu?.close();
+
+  document.querySelector('#menu-open')?.addEventListener('click', () => menu?.showModal());
+  document.querySelector('#menu-close')?.addEventListener('click', close);
+  // Escape is built into showModal(). A click on the dialog element itself is a click on the backdrop.
+  menu?.addEventListener('click', (event) => {
+    if (event.target === menu || (event.target as Element).closest('a')) close();
+  });
+  // Rotating or widening past the breakpoint would leave a modal open with no button for it.
+  matchMedia('(min-width: 64rem)').addEventListener('change', close);
+</script>

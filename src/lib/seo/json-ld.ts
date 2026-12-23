@@ -50,6 +50,8 @@ export interface OrganizationInput {
   email?: string;
   telephone?: string;
   description?: string;
+  foundingDate?: string;
+  address?: { street: string; postalCode: string; city: string; country: string };
   sameAs?: string[];
 }
 
@@ -87,6 +89,16 @@ export function organizationNode(input: OrganizationInput): Organization {
     ...(input.logo && { logo: input.logo }),
     ...(input.email && { email: input.email }),
     ...(input.telephone && { telephone: input.telephone }),
+    ...(input.foundingDate && { foundingDate: input.foundingDate }),
+    ...(input.address && {
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: input.address.street,
+        postalCode: input.address.postalCode,
+        addressLocality: input.address.city,
+        addressCountry: input.address.country,
+      },
+    }),
     ...(input.sameAs?.length && { sameAs: input.sameAs }),
   };
 }

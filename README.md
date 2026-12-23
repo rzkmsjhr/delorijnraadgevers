@@ -1,8 +1,15 @@
-# Agency Standardization Framework: Astro + Keystatic + AI Copilot
+# De Lorijn raadgevers
 
-A production-grade, standardized digital agency framework built with **Astro 7**, **Keystatic CMS**, **Tailwind CSS v4**, and an **AI Copilot** powered by Google Gemini or Anthropic Claude.
+The website of De Lorijn raadgevers, a land and real estate consultancy in Heteren. Built with **Astro 7**, **Keystatic CMS** and **Tailwind CSS v4** on the agency's standard starter, including its optional **AI Copilot** for editors.
 
-Engineered for rapid client delivery, zero database maintenance, drag-and-drop CMS management, and instant prompt-driven content and layout adaptation.
+| Content | Where | In Keystatic |
+|---|---|---|
+| Pages | `src/content/pages/*.json` | Pages |
+| Listings | `src/content/aanbod/*.json` | Actueel aanbod |
+| People | `src/content/team/*.json` | Team |
+| Services, certifications, vacancies, contact details, menu | `src/content/settings/*.json` | Diensten, Keurmerken, Vacatures, Bedrijfsgegevens, Menu en voettekst |
+
+Before launch, connect the contact form: [`docs/CONTACT_FORM.md`](docs/CONTACT_FORM.md).
 
 ---
 
@@ -11,7 +18,7 @@ Engineered for rapid client delivery, zero database maintenance, drag-and-drop C
 | Guide | Description |
 |---|---|
 | [**AGENCY_STANDARDS.md**](docs/AGENCY_STANDARDS.md) | SOP for 30+ developers: Git branching, staging vs. production, client handoff, and multi-page rules. |
-| [**START_FROM_SCRATCH.md**](docs/START_FROM_SCRATCH.md) | How to wipe the demo and build a new client project from scratch (`npm run reset:blank`). |
+| [**START_FROM_SCRATCH.md**](docs/START_FROM_SCRATCH.md) | How to wipe the demo and build a new client project from scratch. |
 | [**GEMINI_PROMPTING_GUIDE.md**](docs/GEMINI_PROMPTING_GUIDE.md) | Comprehensive prompt reference, section schemas, and sample prompts for layouts and copywriting. |
 | [**DESIGN.md**](DESIGN.md) | Design standard: tokens, type scale, atomic component structure, heading and accessibility rules. |
 | [**docs/SEO.md**](docs/SEO.md) | SEO and GEO setup: sitemap, robots, JSON-LD, llms.txt, redirects, GA4 + CookieYes consent, Search Console. |
@@ -29,12 +36,12 @@ The default package manager is **npm** (`package-lock.json` is the committed loc
 | Command | Purpose | Example / Notes |
 |---|---|---|
 | `npm run dev` | Starts local Astro dev server with hot reload | Runs on `http://localhost:4321` |
-| `npm run build` | Builds the production bundle | Content pages are prerendered to static HTML; only `/api/*` and `/keystatic` run on the `@astrojs/node` server |
+| `npm run build` | Builds the production bundle | Content pages are prerendered to static HTML; only `/api/*` and `/keystatic` run in a Cloudflare Worker |
 | `npm run check` | Type checks the project (`astro check`) | Run before every pull request; CI runs it with the build |
 | `npm run hooks:install` | Turns on the gitleaks pre-commit secret scan | Once per clone; needs gitleaks installed (`docs/SECURITY.md`) |
-| `npm run preview` | Previews the compiled production build locally | Tests the production build before deployment |
+| `npm run preview` | Previews the compiled production build locally | Runs the build in Cloudflare's own runtime |
+| `npm run deploy` | Checks the settings, builds and deploys to Cloudflare | Steps in `docs/DEPLOY_CLOUDFLARE.md` |
 | `npm run make:section <name>` | **Scaffolds a new modular section** | Generates component + prints Keystatic, renderer & AI schemas |
-| `npm run reset:blank` | **Wipes demo & resets to blank canvas** | Prepares clean boilerplate for a new client project |
 | `npm run ai:prompt "<prompt>"` | Prompts the AI provider to modify content & layouts | `npm run ai:prompt "Move stats above services"` |
 | `npm run ai:status` | Validates the AI provider's key & model | Checks `.env` key and displays current active model |
 | `npm run ai:list` | Lists all pages and their active sections | Quick terminal overview of content structure |

@@ -14,31 +14,40 @@
   --color-white: #fff;
   --color-black: #000;
 
-  /* Neutral: text, surfaces, borders (default: Tailwind slate) */
-  --color-neutral-50: oklch(98.4% 0.003 247.858);
-  --color-neutral-100: oklch(96.8% 0.007 247.896);
-  --color-neutral-200: oklch(92.9% 0.013 255.508);
-  --color-neutral-300: oklch(86.9% 0.022 252.894);
-  --color-neutral-400: oklch(70.4% 0.04 256.788);
-  --color-neutral-500: oklch(55.4% 0.046 257.417);
-  --color-neutral-600: oklch(44.6% 0.043 257.281);
-  --color-neutral-700: oklch(37.2% 0.044 257.287);
-  --color-neutral-800: oklch(27.9% 0.041 260.031);
-  --color-neutral-900: oklch(20.8% 0.042 265.755);
-  --color-neutral-950: oklch(12.9% 0.042 264.695);
+  /* Neutral: cool greys on the hue of the brand blue. Text, surfaces, borders. */
+  --color-neutral-50: #f4f7fa;
+  --color-neutral-100: #eaeff4;
+  --color-neutral-200: #d9e1e9;
+  --color-neutral-300: #c0cbd6;
+  --color-neutral-400: #8593a1;
+  --color-neutral-500: #5b6875;
+  --color-neutral-600: #47535f;
+  --color-neutral-700: #36414c;
+  --color-neutral-800: #252f39;
+  --color-neutral-900: #17202a;
+  --color-neutral-950: #0d141b;
 
-  /* Brand: accents, highlights, featured states (default: Tailwind indigo) */
-  --color-brand-50: oklch(96.2% 0.018 272.314);
-  --color-brand-100: oklch(93% 0.034 272.788);
-  --color-brand-200: oklch(87% 0.065 274.039);
-  --color-brand-300: oklch(78.5% 0.115 274.713);
-  --color-brand-400: oklch(67.3% 0.182 276.935);
-  --color-brand-500: oklch(58.5% 0.233 277.117);
-  --color-brand-600: oklch(51.1% 0.262 276.966);
-  --color-brand-700: oklch(45.7% 0.24 277.023);
-  --color-brand-800: oklch(39.8% 0.195 277.366);
-  --color-brand-900: oklch(35.9% 0.144 278.697);
-  --color-brand-950: oklch(25.7% 0.09 281.288);
+  /* Brand: the blue of the De Lorijn wordmark (600). Headings, links, dark sections. */
+  --color-brand-50: #f0f5fa;
+  --color-brand-100: #dfeaf4;
+  --color-brand-200: #bdd3e7;
+  --color-brand-300: #8fb5d6;
+  --color-brand-400: #5a90bf;
+  --color-brand-500: #2f71aa;
+  --color-brand-600: #185996;
+  --color-brand-700: #144a7d;
+  --color-brand-800: #103c66;
+  --color-brand-900: #0c2f53;
+  --color-brand-950: #081f38;
+
+  /*
+   * Action: the orange-red of the logo, for buttons only. The logo colour itself
+   * (#e7411e) reaches 4.06:1 under white text, so buttons use the shade just below it.
+   */
+  --color-action-500: #e7411e;
+  --color-action-600: #d43a18;
+  --color-action-700: #b32f12;
+  --color-action-800: #8f260f;
 
   /* Status colors */
   --color-success-50: oklch(97.9% 0.021 166.113);
@@ -75,31 +84,320 @@
   --color-danger-900: oklch(41% 0.159 10.272);
   --color-danger-950: oklch(27.1% 0.105 12.094);
 
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Typography. The --font-newsreader / --font-libre-franklin variables come from Astro's font API (astro.config.mjs). */
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-libre-franklin), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   :root {
     color-scheme: light;
+    /* Horizontal run of the slanted "parcel" edge used on photos (see DESIGN.md, Motif). */
+    --parcel: clamp(1.25rem, 5vw, 5rem);
+    accent-color: var(--color-brand-600);
+  }
+
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    @apply font-sans antialiased text-neutral-800 bg-white selection:bg-neutral-900 selection:text-white;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply font-sans antialiased text-neutral-700 bg-white selection:bg-brand-600 selection:text-white;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [type='checkbox'],
+  [type='radio'],
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+
+  /* Dark surfaces set data-surface="dark", so the focus ring keeps its contrast there. */
+  [data-surface='dark'] :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  [data-surface='light'] :focus-visible {
+    outline-color: var(--color-brand-600);
   }
 }
 
 /*
- * Long-form CMS text (blog posts): @tailwindcss/typography's `prose`, plus
+ * Parcel cuts: photos end in one slanted line, like the long plots between the dikes
+ * in the Betuwe. Only photos and the space next to them use these.
+ */
+@utility parcel-start {
+  clip-path: polygon(var(--parcel) 0, 100% 0, 100% 100%, 0 100%);
+}
+@utility parcel-end {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--parcel)) 100%, 0 100%);
+}
+@utility parcel-both {
+  clip-path: polygon(var(--parcel) 0, 100% 0, calc(100% - var(--parcel)) 100%, 0 100%);
+}
+
+/*
+ * Motion (DESIGN.md, Motion). Two gestures: land opens along the parcel line, and large
+ * type rises from its baseline. Each effect is only declared for visitors who accept
+ * motion, and scroll effects only where the browser runs them natively. Everywhere else
+ * the page is simply in its final state.
+ * Scroll effects use separate animation-* properties: next to the `animation` shorthand,
+ * the CSS minifier folds the timeline into it, and browsers then drop the whole rule.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 240ms;
+}
+
+@keyframes open-from-right {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, calc(100% - var(--parcel)) 100%);
+  }
+}
+@keyframes open-from-left {
+  from {
+    clip-path: polygon(0 0, var(--parcel) 0, 0 100%, 0 100%);
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 var(--rise-from, 115%);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 10%;
+  }
+}
+
+/* Photo at the top of a page: opens once, when the page loads. */
+@utility land-open {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: open-from-right 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+/* Photo further down: opens while it scrolls into view. Combine with parcel-end or parcel-both. */
+@utility land-open-scroll {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation-name: open-from-left;
+      animation-timing-function: ease-out;
+      animation-fill-mode: backwards;
+      animation-timeline: view();
+      animation-range: entry 15% cover 38%;
+    }
+  }
+}
+
+/* Photo inside a clipped frame that moves slower than the page. */
+@utility land-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation-name: drift;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+/* Large type, one <span><span>word</span></span> per word. The outer span is the mask. */
+@utility rise-words {
+  & > span {
+    display: inline-block;
+    overflow: clip;
+    /* Room for descenders inside the mask, without changing the line height. */
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+  }
+  & > span > span {
+    display: inline-block;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: 0.36s;
+    }
+  }
+  & > span:nth-child(1) > span {
+    animation-delay: 0s;
+  }
+  & > span:nth-child(2) > span {
+    animation-delay: 0.045s;
+  }
+  & > span:nth-child(3) > span {
+    animation-delay: 0.09s;
+  }
+  & > span:nth-child(4) > span {
+    animation-delay: 0.135s;
+  }
+  & > span:nth-child(5) > span {
+    animation-delay: 0.18s;
+  }
+  & > span:nth-child(6) > span {
+    animation-delay: 0.225s;
+  }
+  & > span:nth-child(7) > span {
+    animation-delay: 0.27s;
+  }
+  & > span:nth-child(8) > span {
+    animation-delay: 0.315s;
+  }
+}
+
+/* The same rise for the digits of the founding year, tied to scrolling. */
+@utility rise-digits {
+  view-timeline: --digits;
+  /* The line box is shorter than the digits, so the masks need extra room and the digits a longer way to go. */
+  --rise-from: 160%;
+  white-space: nowrap;
+  & > span {
+    display: inline-block;
+    overflow: clip;
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+  }
+  & > span > span {
+    display: inline-block;
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        animation-name: rise;
+        animation-timing-function: ease-out;
+        animation-fill-mode: backwards;
+        animation-timeline: --digits;
+        animation-range: entry 20% cover 32%;
+      }
+    }
+  }
+  & > span:nth-child(2) > span {
+    animation-range: entry 35% cover 35%;
+  }
+  & > span:nth-child(3) > span {
+    animation-range: entry 50% cover 38%;
+  }
+  & > span:nth-child(4) > span {
+    animation-range: entry 65% cover 41%;
+  }
+}
+
+/* Portraits: come forward one by one, row by row. */
+@utility settle-in {
+  & > li {
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        animation-name: settle;
+        animation-timing-function: ease-out;
+        animation-fill-mode: backwards;
+        animation-timeline: view();
+        animation-range: entry 0% cover 14%;
+      }
+    }
+  }
+  & > li:nth-child(6n + 2) {
+    animation-range: entry 0% cover 17%;
+  }
+  & > li:nth-child(6n + 3) {
+    animation-range: entry 0% cover 20%;
+  }
+  & > li:nth-child(6n + 4) {
+    animation-range: entry 0% cover 23%;
+  }
+  & > li:nth-child(6n + 5) {
+    animation-range: entry 0% cover 26%;
+  }
+  & > li:nth-child(6n) {
+    animation-range: entry 0% cover 29%;
+  }
+}
+
+/* A row whose hover colour is drawn in along the parcel line. */
+@utility parcel-hover {
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-brand-50);
+    clip-path: polygon(0 0, 0 0, calc(-1 * var(--parcel)) 100%, 0 100%);
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  &:focus-within::before {
+    clip-path: polygon(0 0, calc(100% + var(--parcel)) 0, 100% 100%, 0 100%);
+  }
+  @media (hover: hover) {
+    &:hover::before {
+      clip-path: polygon(0 0, calc(100% + var(--parcel)) 0, 100% 100%, 0 100%);
+    }
+  }
+}
+
+/*
+ * Client groups: pointing at a photo or the text below it gives that plot more room.
+ * Photos carry data-plot-photo, texts data-plot-text, both with the same number.
+ */
+@utility plots {
+  @media (hover: hover) and (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    & [data-plot-photo] {
+      transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    &:has([data-plot-photo='1']:hover, [data-plot-text='1']:is(:hover, :focus-within)) [data-plot-photo='1'],
+    &:has([data-plot-photo='2']:hover, [data-plot-text='2']:is(:hover, :focus-within)) [data-plot-photo='2'],
+    &:has([data-plot-photo='3']:hover, [data-plot-text='3']:is(:hover, :focus-within)) [data-plot-photo='3'] {
+      flex-grow: 1.45;
+    }
+  }
+}
+
+/*
+ * Long-form CMS text: @tailwindcss/typography's `prose`, plus
  * `prose-tokens`, which points its colors at our tokens instead of the plugin's
- * built-in grey, so re-theming neutral/brand above re-themes posts too.
+ * built-in grey, so re-theming neutral/brand above re-themes long text too.
  * Use through the Prose atom: <Prose html={html} />.
  */
 @utility prose-tokens {
   --tw-prose-body: var(--color-neutral-700);
-  --tw-prose-headings: var(--color-neutral-900);
+  --tw-prose-headings: var(--color-brand-900);
   --tw-prose-lead: var(--color-neutral-600);
   --tw-prose-links: var(--color-brand-700);
   --tw-prose-bold: var(--color-neutral-900);

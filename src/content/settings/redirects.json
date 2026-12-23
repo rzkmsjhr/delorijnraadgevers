@@ -1,8 +1,18 @@
 {
   "rules": [
     {
-      "from": "/old-contact",
-      "to": "/contact",
+      "from": "/vacature",
+      "to": "/werkenbij/",
+      "permanent": true
+    },
+    {
+      "from": "/meeloopdag",
+      "to": "/werkenbij/#meelopen",
+      "permanent": true
+    },
+    {
+      "from": "/category/aanbod",
+      "to": "/aanbod/",
       "permanent": true
     }
   ]

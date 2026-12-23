@@ -1,0 +1,25 @@
+---
+/** Section: contact persons for a subject, or the whole team when no members are chosen. */
+import Section from '../atoms/Section.astro';
+import PersonCard from '../molecules/PersonCard.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import { getTeam } from '../../lib/keystatic';
+import { cn } from '../../lib/cn';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  members?: string[];
+}
+
+const { heading, intro, members = [] } = Astro.props;
+const team = await getTeam(members);
+const all = members.length === 0;
+---
+
+<Section tone={all ? 'default' : 'muted'}>
+  <SectionHeader heading={heading} description={intro} class="mb-8 lg:mb-12" />
+  <ul class={cn('grid gap-x-8 gap-y-8', all ? 'sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-12' : 'md:grid-cols-2 lg:grid-cols-3')}>
+    {team.map((member) => <li><PersonCard member={member} layout={all ? 'full' : 'compact'} /></li>)}
+  </ul>
+</Section>

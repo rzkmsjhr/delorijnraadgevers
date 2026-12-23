@@ -1,0 +1,61 @@
+{
+  "title": "Nadeelcompensatie en planschade | De Lorijn raadgevers",
+  "description": "Schade door een besluit of project van de overheid? De Lorijn raadgevers bepaalt de omvang van de schade en de vergoeding.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Nadeelcompensatie en planschade",
+        "intro": "Bij nieuwe projecten van de overheid lopen omliggende woningen, gronden en bedrijven het risico op schade. Wij brengen die schade in beeld.",
+        "parent": {
+          "label": "Diensten",
+          "href": "/diensten/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/zonnepark.jpg",
+          "alt": "Zonnepark langs een snelweg, van bovenaf gezien"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Wat is nadeelcompensatie?",
+        "anchor": "",
+        "body": "Door een besluit van de overheid kunnen objecten in waarde dalen of kan een bedrijf inkomsten verliezen. Nadeelcompensatie is een tegemoetkoming in die schade.\n\nDe regeling staat in afdeling 15.1 van de Omgevingswet en vervangt de planschaderegeling uit de Wro."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Wanneer krijgt u ermee te maken?",
+        "anchor": "",
+        "body": "Ook als de overheid rechtmatig handelt, kan de schade aanzienlijk zijn. Het bepalen van de omvang en de vergoeding vraagt om specialistische kennis. Die hebben wij in huis."
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Uw contactpersonen",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "harmen-bijsterbosch",
+          "jolande-de-vries"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

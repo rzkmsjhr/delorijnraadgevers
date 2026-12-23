@@ -4,9 +4,9 @@ The components follow atomic design. The rules (levels, import direction, invent
 
 | Folder | Level | Imports from |
 |---|---|---|
-| `atoms/` | Primitives (Button, Heading, Text, Badge, Section…) | atoms |
-| `molecules/` | Small compositions (Card, SectionHeader, CtaGroup…) | atoms |
+| `atoms/` | Primitives (Button, Heading, Text, Photo, Section…) | atoms |
+| `molecules/` | Small compositions (SectionHeader, FormField, PersonCard…) | atoms, `src/lib` |
 | `organisms/` | Site chrome (Header, Footer, AiAssistantBar) | atoms, molecules, `src/lib` |
-| `sections/` | Keystatic page blocks | atoms, molecules |
+| `sections/` | Keystatic page blocks | atoms, molecules, `src/lib` |
 
 `SectionRenderer.astro` maps Keystatic block discriminants to `sections/`. Run `npm run make:section <name>` to add a section.

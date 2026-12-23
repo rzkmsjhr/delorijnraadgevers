@@ -51,58 +51,31 @@ if (fs.existsSync(componentPath)) {
 // Generate boilerplate Astro component
 const componentTemplate = `---
 // Built from atoms and molecules. See DESIGN.md and src/components/README.md.
-// Use token colors only (neutral-*, brand-*, success-*, warning-*, danger-*).
+// Use token colors only (neutral-*, brand-*, action-* for buttons).
 import Section from '../atoms/Section.astro';
 import Heading from '../atoms/Heading.astro';
 import Text from '../atoms/Text.astro';
-import Card from '../molecules/Card.astro';
 import SectionHeader from '../molecules/SectionHeader.astro';
 
 interface Props {
-  badge?: string;
-  title?: string;
-  subtitle?: string;
-  items?: Array<{
-    title: string;
-    description: string;
-  }>;
+  heading?: string;
+  intro?: string;
+  items?: Array<{ title: string; text: string }>;
 }
 
-const {
-  badge = '${humanLabel}',
-  title = 'Engineered for Performance and Craft',
-  subtitle = 'Discover how our team crafts bespoke solutions tailored to modern digital demands.',
-  items = [
-    {
-      title: 'First Key Capability',
-      description: 'Clear, high-impact description explaining the exact value delivered to the client.',
-    },
-    {
-      title: 'Second Key Capability',
-      description: 'Concrete details and deliverables without unnecessary agency buzzwords.',
-    },
-    {
-      title: 'Third Key Capability',
-      description: 'Scalable architecture ready for enterprise deployment.',
-    },
-  ],
-} = Astro.props;
+const { heading, intro, items = [] } = Astro.props;
 ---
 
 <Section>
-  <SectionHeader eyebrow={badge} heading={title} description={subtitle} />
-
-  {items && items.length > 0 && (
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {items.map((item, index) => (
-        <Card variant="muted" padding="sm" radius="2xl" interactive>
-          <span class="text-xs font-mono font-bold text-brand-500 mb-3 block">0{index + 1}</span>
-          <Heading as="h3" size="sm" class="mb-2">{item.title}</Heading>
-          <Text size="sm">{item.description}</Text>
-        </Card>
-      ))}
-    </div>
-  )}
+  <SectionHeader heading={heading} description={intro} class="mb-8 lg:mb-12" />
+  <ul class="border-t border-neutral-300">
+    {items.map((item) => (
+      <li class="border-b border-neutral-300 py-5 lg:grid lg:grid-cols-12 lg:gap-8">
+        <Heading as="h3" size="md" class="lg:col-span-4">{item.title}</Heading>
+        <Text class="mt-1 lg:col-span-7 lg:mt-0">{item.text}</Text>
+      </li>
+    ))}
+  </ul>
 </Section>
 `;
 
@@ -116,15 +89,14 @@ console.log(`
 \x1b[1m1. Add block schema to keystatic.config.ts (inside sections: fields.blocks):\x1b[0m
 --------------------------------------------------------------------------------
 ${camelName}: {
-  label: '${humanLabel} Section',
+  label: '${humanLabel}',
   schema: fields.object({
-    badge: fields.text({ label: 'Badge', defaultValue: '${humanLabel}' }),
-    title: fields.text({ label: 'Title', defaultValue: '${humanLabel} Overview' }),
-    subtitle: fields.text({ label: 'Subtitle', multiline: true }),
+    heading: fields.text({ label: 'Kop' }),
+    intro: fields.text({ label: 'Inleiding', multiline: true }),
     items: fields.array(
       fields.object({
-        title: fields.text({ label: 'Title' }),
-        description: fields.text({ label: 'Description', multiline: true }),
+        title: fields.text({ label: 'Titel' }),
+        text: fields.text({ label: 'Tekst', multiline: true }),
       }),
       {
         label: 'Items',
@@ -138,11 +110,10 @@ ${camelName}: {
 --------------------------------------------------------------------------------
 import ${pascalName}Section from './sections/${pascalName}Section.astro';
 
-// Inside switch(section.discriminant):
-case '${camelName}':
-  return <${pascalName}Section {...section.value} />;
+// Inside the sections map:
+${camelName}: ${pascalName}Section,
 
-\x1b[1m3. Add to src/lib/ai/prompt.ts (SECTION_TYPES + SYSTEM_PAGE_BUILDER_PROMPT, shared by Gemini and Claude):\x1b[0m
+\x1b[1m3. Add the block to the PageSection type in src/lib/keystatic.ts, and to src/lib/ai/prompt.ts (SECTION_TYPES + SYSTEM_PAGE_BUILDER_PROMPT, shared by Gemini and Claude):\x1b[0m
 --------------------------------------------------------------------------------
-- ${camelName}: { badge?, title, subtitle?, items: [{ title, description }] }
+- ${camelName}: { heading, intro, items: [{ title, text }] }
 `);

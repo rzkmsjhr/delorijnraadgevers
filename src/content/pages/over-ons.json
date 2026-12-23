@@ -1,0 +1,81 @@
+{
+  "title": "Over ons | De Lorijn raadgevers",
+  "description": "De Lorijn raadgevers bestaat sinds 1938. Taxateurs, rentmeesters, juristen, makelaars en gisspecialisten in één kantoor in Heteren.",
+  "seo": {
+    "schemaType": "AboutPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Raadgevers sinds 1938",
+        "intro": "Onze mensen zijn niet zomaar adviseurs, het zijn echte raadgevers. Professioneel, integer en zeer deskundig, met gedegen kennis van taxatie, juridische aspecten en vastgoedbeheer.",
+        "parent": {
+          "label": "",
+          "href": ""
+        },
+        "photo": {
+          "src": "src/assets/images/kantoor/kantoor-heteren.jpg",
+          "alt": "Het kantoor van De Lorijn raadgevers in Heteren"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Van eenmanszaak tot team",
+        "anchor": "",
+        "body": "Ons kantoor, dat ooit begon met taxaties voor belastingdoeleinden en ruilverkaveling, is ontstaan in het Land van Maas en Waal. Van een eenmanszaak is het bedrijf inmiddels flink uitgegroeid. Met niet alleen taxateurs, maar ook adviseurs, juristen, makelaars en gisspecialisten.\n\nOnze kracht zit in onze diepgang en veelzijdigheid."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Is dit de juiste vraag?",
+        "anchor": "",
+        "body": "We behandelen niet alleen uw vraag, maar kijken ook of dit eigenlijk wel de juiste vraag is. Waar bent u, als onze klant, nu echt mee geholpen? Eerlijk en kwalitatief goed advies is waar wij voor staan."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Voor overheden, bedrijven en particulieren",
+        "anchor": "",
+        "body": "Het is onze bewuste keuze om zowel voor (semi) overheden als voor bedrijven en particulieren te werken. Door deze verscheidenheid aan opdrachtgevers behouden wij een onafhankelijke, actuele en open blik."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Welkom in Heteren",
+        "anchor": "",
+        "body": "U bent welkom op ons kantoor in Heteren. Centraal in Nederland en goed bereikbaar. Maar natuurlijk komen wij ook graag naar u toe.\n\n[Bekijk ons kantoor](/heteren/)"
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Het team",
+        "intro": "",
+        "members": []
+      }
+    },
+    {
+      "discriminant": "certifications",
+      "value": {
+        "heading": "Gecertificeerd en aangesloten bij",
+        "intro": "Onze deskundigen zijn gecertificeerd bij VastgoedCert en het NRVT, lid van NVR, NVM en RICS, en aangesloten bij Register DOBS en het LRGD."
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

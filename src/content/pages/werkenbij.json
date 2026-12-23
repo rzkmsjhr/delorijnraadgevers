@@ -1,0 +1,81 @@
+{
+  "title": "Werken bij De Lorijn raadgevers | Vacatures en meelopen",
+  "description": "Vacatures voor taxateurs en juristen, plekken voor studenten en de mogelijkheid om een dag mee te lopen bij De Lorijn raadgevers in Heteren.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Werken bij De Lorijn",
+        "intro": "Sta je aan het begin van je carrière of zoek je een nieuwe uitdaging? Van junior tot senior: ontdek de mogelijkheden in landelijk en bedrijfsmatig vastgoed, taxaties, juridische diensten en rentmeesterschap.",
+        "parent": {
+          "label": "",
+          "href": ""
+        },
+        "photo": {
+          "src": "src/assets/images/kantoor/kantoor-heteren.jpg",
+          "alt": "Het kantoor van De Lorijn raadgevers in Heteren"
+        }
+      }
+    },
+    {
+      "discriminant": "jobs",
+      "value": {
+        "heading": "Vacatures op dit moment",
+        "intro": "Solliciteren doe je per mail. Stuur een bericht naar raadgevers@delorijn.nl of bel ons.",
+        "link": {
+          "label": "",
+          "href": ""
+        },
+        "photo": {
+          "src": null,
+          "alt": ""
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Ruimte om je te ontwikkelen",
+        "anchor": "",
+        "body": "Ons team bestaat uit ervaren senior deskundigen die worden ondersteund door junior deskundigen. Iedereen heeft een eigen specialisatie en voor verschillende opdrachten werken we in teams samen.\n\nAls junior werk je samen met onze senioren en ervaar je de verschillende vakgebieden. Pas daarna kies je samen met je mentor een specialisatie, met de opleidingen en cursussen die daarbij passen."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Waar we aan werken",
+        "anchor": "",
+        "body": "Een greep uit onze projecten:\n\n- Adviseren over de aankoop van een groot industrieel complex midden in de stad, voor een gemeentelijke opdrachtgever, om binnenstedelijke woningbouw mogelijk te maken.\n- Taxeren van leegstaand vastgoed op basis van herontwikkeling naar wonen, met tijdelijke opvang voor vluchtelingen.\n- Zaakbegeleiders leveren die agrarische bedrijven helpen bij stikstofoplossingen.\n- Grond verwerven voor dijkverbeteringen, natuurontwikkeling en Natura 2000.\n- Gronden en woningen verwerven voor de verdubbeling van een spoorlijn.\n- Oplossingen vinden voor het opheffen van onbewaakte spoorwegovergangen.\n- Taxeren van de inbrengwaarde van gronden en opstallen voor nieuwe woningen en bedrijventerreinen.\n- Beheren van gronden en gebouwen van kerkgenootschappen, stichtingen en families."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Studenten en meelopen",
+        "anchor": "meelopen",
+        "body": "Studenten kunnen bij ons terecht voor een stage, een afstudeeronderzoek of werk naast de studie, in landelijk vastgoed en gebiedsontwikkeling.\n\nWil je een dagje meelopen? Kies in het formulier hieronder het onderwerp ‘Werken bij of meelopen’. Een open sollicitatie is ook altijd welkom."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Een duurzaam kantoor",
+        "anchor": "",
+        "body": "We werken met digitale oplossingen, rijden elektrisch en zitten in een duurzaam gebouw in Heteren, bereikbaar per auto en met het openbaar vervoer.\n\n[Bekijk ons kantoor](/heteren/)"
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Laat van je horen",
+        "intro": "Stel je vraag of meld je aan om een dag mee te lopen. Bellen of mailen kan ook."
+      }
+    }
+  ]
+}

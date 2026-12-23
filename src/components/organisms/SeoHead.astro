@@ -46,11 +46,11 @@ export interface SeoProps {
 
 type Props = SeoProps;
 
-const { title, description, image, noindex = false, schemaType = 'WebPage', faqs = [], breadcrumbs, language = 'en', article } =
+const { title, description, image, noindex = false, schemaType = 'WebPage', faqs = [], breadcrumbs, language = 'nl', article } =
   Astro.props;
 
 const settings = await getSiteSettings();
-const siteName = settings?.agencyName || 'Standard Agency';
+const siteName = settings?.agencyName || 'De Lorijn raadgevers';
 const site = Astro.site;
 const canonical = absoluteUrl(Astro.url.pathname, site);
 const home = absoluteUrl('/', site);
@@ -70,6 +70,12 @@ const jsonLd = graph([
     description: settings?.siteDescription || undefined,
     email: settings?.contactEmail || undefined,
     telephone: settings?.contactPhone || undefined,
+    logo: settings?.logo ? absoluteUrl(settings.logo, site) : undefined,
+    foundingDate: settings?.foundingYear || undefined,
+    address:
+      settings?.street && settings.postalCode && settings.location
+        ? { street: settings.street, postalCode: settings.postalCode, city: settings.location, country: 'NL' }
+        : undefined,
     sameAs: (settings?.socialProfiles ?? []).filter((u): u is string => !!u),
   }),
   websiteNode({ url: home, name: siteName, language }),

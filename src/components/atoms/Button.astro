@@ -1,55 +1,49 @@
 ---
 /**
- * Atom: a call-to-action link styled as a button.
+ * Atom: a button. Renders an <a> with `href`, otherwise a <button>.
+ * Round ends are reserved for things you press; nothing else on the site is round.
  *
  * Variants:
- *  - primary        dark fill, for light backgrounds (the default)
- *  - secondary      outlined, for light backgrounds
- *  - inverse        white fill, for dark backgrounds
- *  - inverse-muted  dark outlined, for dark backgrounds
- *  - brand          brand fill, for featured or highlighted cards
- *  - link           text link with an underline, no box
+ *  - primary    orange-red fill: the one main action of a section
+ *  - secondary  blue outline, for light backgrounds
+ *  - inverse    white outline, for dark backgrounds
+ *  - link       underlined text, no box
  */
 import type { HTMLAttributes } from 'astro/types';
 import { cn, cva, type VariantProps } from '../../lib/cn';
 
 // Exported so it sits next to buttonVariants: Astro hoists exports out of the frontmatter.
-export const boxed: ('primary' | 'secondary' | 'inverse' | 'inverse-muted' | 'brand')[] = ['primary', 'secondary', 'inverse', 'inverse-muted', 'brand'];
+export const boxed: ('primary' | 'secondary' | 'inverse')[] = ['primary', 'secondary', 'inverse'];
 
-export const buttonVariants = cva('items-center justify-center transition-colors', {
+export const buttonVariants = cva('inline-flex items-center justify-center text-center transition-colors', {
   variants: {
     variant: {
-      primary: 'text-white bg-neutral-900 hover:bg-neutral-800 shadow-xs',
-      secondary: 'text-neutral-700 hover:text-neutral-900 bg-white hover:bg-neutral-50 border border-neutral-300',
-      inverse: 'text-neutral-900 bg-white hover:bg-neutral-100',
-      'inverse-muted': 'text-neutral-300 hover:text-white bg-neutral-800 hover:bg-neutral-700 border border-neutral-700',
-      brand: 'text-white bg-brand-600 hover:bg-brand-500 shadow-xs',
-      link: 'text-sm font-bold text-neutral-900 underline underline-offset-4 hover:text-brand-600',
+      primary: 'text-white bg-action-600 hover:bg-action-700 active:bg-action-800 aria-disabled:bg-neutral-500',
+      secondary: 'text-brand-700 bg-white border border-brand-600 hover:bg-brand-50 active:bg-brand-100',
+      inverse: 'text-white border border-white/70 hover:bg-white hover:text-brand-900 active:bg-brand-100',
+      link: 'min-h-11 font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700 active:text-brand-900',
     },
     size: { sm: '', md: '' },
-    block: {
-      true: 'flex w-full text-center',
-      false: 'inline-flex',
-    },
+    block: { true: 'w-full', false: '' },
   },
   // Size only applies to boxed buttons; a link keeps the surrounding text rhythm.
   compoundVariants: [
-    { variant: boxed, class: 'font-semibold rounded-lg' },
-    { variant: boxed, size: 'sm', class: 'px-4 py-2 text-xs sm:text-sm' },
-    { variant: boxed, size: 'md', class: 'px-6 py-3.5 text-sm' },
+    { variant: boxed, class: 'rounded-full font-semibold whitespace-nowrap' },
+    { variant: boxed, size: 'sm', class: 'min-h-11 px-4 text-[0.9375rem]' },
+    { variant: boxed, size: 'md', class: 'min-h-13 px-7 text-base' },
   ],
   defaultVariants: { variant: 'primary', size: 'md', block: false },
 });
 
-export type ButtonVariant = NonNullable<VariantProps<typeof buttonVariants>['variant']>;
+type Shared = VariantProps<typeof buttonVariants> & { class?: string };
+type Props = Shared &
+  (({ href: string } & Omit<HTMLAttributes<'a'>, 'class'>) | ({ href?: undefined } & Omit<HTMLAttributes<'button'>, 'class'>));
 
-interface Props extends Omit<HTMLAttributes<'a'>, 'href'>, VariantProps<typeof buttonVariants> {
-  href: string;
-}
-
-const { href, variant, size, block, class: className, ...rest } = Astro.props;
+const { href, variant, size, block, type = 'button', class: className, ...rest } = Astro.props as Shared & {
+  href?: string;
+  type?: 'button' | 'submit';
+} & Record<string, unknown>;
+const classes = cn(buttonVariants({ variant, size, block }), className);
 ---
 
-<a href={href} class={cn(buttonVariants({ variant, size, block }), className)} {...rest}>
-  <slot />
-</a>
+{href ? <a href={href} class={classes} {...rest}><slot /></a> : <button type={type} class={classes} {...rest}><slot /></button>}

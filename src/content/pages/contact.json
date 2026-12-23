@@ -1,13 +1,41 @@
 {
-  "slug": "contact",
-  "title": "Contact",
-  "description": "Contact",
+  "title": "Contact | De Lorijn raadgevers",
+  "description": "Stel uw vraag aan De Lorijn raadgevers. Bel 026-3037303, mail raadgevers@delorijn.nl of kom langs op Komkleiland 27 in Heteren.",
+  "seo": {
+    "schemaType": "ContactPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
   "sections": [
     {
-      "discriminant": "hero",
+      "discriminant": "pageHeader",
       "value": {
         "title": "Contact",
-        "layout": "split-right"
+        "intro": "Bel, mail of gebruik het formulier. U bent ook welkom op ons kantoor in Heteren, en wij komen graag naar u toe.",
+        "parent": {
+          "label": "",
+          "href": ""
+        },
+        "photo": {
+          "src": null,
+          "alt": ""
+        }
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat."
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Of bel rechtstreeks",
+        "intro": "Weet u al wie u wilt spreken?",
+        "members": []
       }
     }
   ]

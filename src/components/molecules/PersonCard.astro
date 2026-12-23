@@ -1,0 +1,45 @@
+---
+/**
+ * Molecule: a team member with direct phone and e-mail.
+ * compact = small portrait beside the text (contact persons on a service page),
+ * full = large portrait above the text from `sm` up (the team page).
+ */
+import Heading from '../atoms/Heading.astro';
+import Photo from '../atoms/Photo.astro';
+import Text from '../atoms/Text.astro';
+import { cn } from '../../lib/cn';
+import { mailHref, telHref } from '../../lib/contact';
+import type { TeamMember } from '../../lib/keystatic';
+
+interface Props {
+  member: TeamMember;
+  layout?: 'compact' | 'full';
+}
+
+const { member, layout = 'compact' } = Astro.props;
+const { name, formalName, phone, email, linkedin, photo } = member.entry;
+const firstName = name.split(' ')[0];
+const initials = name.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
+const full = layout === 'full';
+const frame = cn('aspect-square w-24 shrink-0 bg-neutral-100', full && 'sm:w-full');
+const link = 'inline-flex min-h-11 items-center underline decoration-brand-200 underline-offset-4 hover:decoration-brand-700';
+---
+
+<article id={member.slug} class={cn('flex gap-4', full && 'sm:flex-col sm:gap-4')}>
+  {photo ? (
+    <Photo src={photo} alt={`Portret van ${name}`} widths={[200, 400, 600]} sizes={full ? '(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 6rem' : '6rem'} class={frame} />
+  ) : (
+    <div class={cn(frame, 'grid place-items-center bg-brand-100')} aria-hidden="true">
+      <Heading as="span" size="lg" class="text-brand-700">{initials}</Heading>
+    </div>
+  )}
+  <div class="min-w-0">
+    <Heading as="h3" size="sm">{name}</Heading>
+    <Text size="sm" tone="subtle">{formalName}</Text>
+    <div class="mt-1 flex flex-col items-start text-[0.9375rem] font-medium text-brand-700">
+      {phone && <a href={telHref(phone)} class={link}>{phone}</a>}
+      {email && <a href={mailHref(email)} class={cn(link, '[overflow-wrap:anywhere]')}>{email}</a>}
+      {linkedin && <a href={linkedin} rel="noopener" class={link}>LinkedIn<span class="sr-only"> van {firstName}</span></a>}
+    </div>
+  </div>
+</article>

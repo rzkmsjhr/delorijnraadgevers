@@ -1,10 +1,16 @@
 {
-  "agencyName": "Standard Agency",
-  "tagline": "Digital systems and bespoke product engineering.",
-  "contactEmail": "hello@standardagency.dev",
-  "contactPhone": "+1 (555) 234-5678",
-  "location": "San Francisco & Remote",
-  "siteDescription": "Standard Agency builds fast, Git-backed marketing sites and web platforms with Astro and Keystatic CMS.",
-  "defaultOgImage": "",
+  "agencyName": "De Lorijn raadgevers",
+  "tagline": "Advies over grond en vastgoed",
+  "contactEmail": "raadgevers@delorijn.nl",
+  "contactPhone": "026-3037303",
+  "location": "Heteren",
+  "street": "Komkleiland 27",
+  "postalCode": "6666 ME",
+  "foundingYear": "1938",
+  "kvk": "10041605",
+  "vat": "NL8024.20.898.B01",
+  "logo": "/logo-de-lorijn-raadgevers.png",
+  "siteDescription": "De Lorijn raadgevers in Heteren adviseert (semi) overheden, bedrijven en particulieren over landelijk en stedelijk vastgoed: taxaties, grondverwerving, onteigening, beheer, makelaardij en juridisch advies.",
+  "defaultOgImage": "/og-de-lorijn.jpg",
   "socialProfiles": []
 }

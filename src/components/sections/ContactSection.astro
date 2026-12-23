@@ -1,0 +1,87 @@
+---
+/**
+ * Section: contact details beside the contact form.
+ * Behaviour: src/scripts/contact-form.ts. Delivery: src/pages/api/contact.ts.
+ */
+import Button from '../atoms/Button.astro';
+import Heading from '../atoms/Heading.astro';
+import Section from '../atoms/Section.astro';
+import Text from '../atoms/Text.astro';
+import Turnstile from '../atoms/Turnstile.astro';
+import ContactDetails from '../molecules/ContactDetails.astro';
+import FormField from '../molecules/FormField.astro';
+import SectionHeader from '../molecules/SectionHeader.astro';
+import { mailHref, telHref } from '../../lib/contact';
+import { getServices, getSiteSettings } from '../../lib/keystatic';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+}
+
+const { heading, intro } = Astro.props;
+const [services, settings] = await Promise.all([getServices(), getSiteSettings()]);
+const phone = settings?.contactPhone ?? '';
+const email = settings?.contactEmail ?? '';
+const subjects = [
+  ...(services?.groups.flatMap((g) => g.items.map((i) => i.title)) ?? []),
+  'Actueel aanbod',
+  'Werken bij of meelopen',
+  'Iets anders',
+];
+const inlineLink = 'font-semibold text-brand-700 underline underline-offset-4';
+---
+
+<Section id="contact" tone="inverse">
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-5">
+      <SectionHeader heading={heading} description={intro} tone="inverse" class="mb-8 lg:mb-12" />
+      <ContactDetails />
+    </div>
+
+    <div data-surface="light" class="-mx-4 bg-white px-4 py-8 text-neutral-700 sm:mx-0 sm:p-10 lg:col-span-6 lg:col-start-7">
+      <noscript>
+        <p class="mb-6">Voor dit formulier is JavaScript nodig. Mail ons op {email} of bel {phone}.</p>
+      </noscript>
+      <form id="contact-form" action="/api/contact" method="post" data-email={email} class="grid gap-5 sm:grid-cols-2">
+        <FormField id="contact-name" name="name" label="Naam" required autocomplete="name" maxlength={120} error="Vul uw naam in." class="sm:col-span-2" />
+        <FormField id="contact-email" name="email" type="email" label="E-mailadres" required autocomplete="email" maxlength={200} error="Vul een e-mailadres in, bijvoorbeeld naam@voorbeeld.nl." />
+        <FormField id="contact-phone" name="phone" type="tel" label="Telefoon" autocomplete="tel" maxlength={40} />
+        <FormField id="contact-subject" name="subject" type="select" label="Onderwerp" required options={subjects} error="Kies een onderwerp. Weet u het niet zeker, kies dan Iets anders." class="sm:col-span-2" />
+        <FormField id="contact-message" name="message" type="textarea" label="Uw vraag" required maxlength={5000} error="Schrijf kort waar uw vraag over gaat." class="sm:col-span-2" />
+        {/* Honeypot: people never see or reach this field, form bots fill it in. */}
+        <div class="hidden" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <Turnstile class="sm:col-span-2" />
+        <div class="sm:col-span-2">
+          <Button type="submit" class="w-full sm:w-auto">Verstuur uw vraag</Button>
+          <Text size="sm" class="mt-4">
+            Wij gebruiken uw gegevens om uw vraag te beantwoorden. Lees onze <a href="/privacyverklaring/" class={inlineLink}>privacyverklaring</a>.
+          </Text>
+        </div>
+      </form>
+
+      {/* The one live region of the form. Everything it says is also visible in the form itself. */}
+      <p id="contact-status" role="status" class="sr-only"></p>
+
+      <div id="contact-failed" hidden class="mt-4 border border-danger-700 bg-danger-50 p-5">
+        <p class="font-semibold text-danger-800">Uw bericht is niet verstuurd</p>
+        <p id="contact-failed-reason" class="mt-1"></p>
+        <p class="mt-3">
+          Bel <a href={telHref(phone)} class={inlineLink}>{phone}</a> of <a id="contact-mail" href={mailHref(email)} class={inlineLink}>stuur uw vraag per mail</a>. Wat u heeft ingevuld, staat dan al in de mail.
+        </p>
+      </div>
+
+      <div id="contact-sent" hidden tabindex="-1">
+        <Heading as="h3" size="lg">Bedankt, uw vraag is verstuurd</Heading>
+        <Text class="mt-3">Een van onze raadgevers neemt contact met u op. Heeft u haast? Bel dan <a href={telHref(phone)} class={inlineLink}>{phone}</a>.</Text>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import '../../scripts/contact-form';
+</script>

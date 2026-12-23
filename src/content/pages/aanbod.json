@@ -1,0 +1,59 @@
+{
+  "title": "Actueel aanbod landelijk vastgoed | De Lorijn raadgevers",
+  "description": "Landelijk vastgoed dat De Lorijn raadgevers verkoopt of zoekt voor opdrachtgevers.",
+  "seo": {
+    "schemaType": "CollectionPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Actueel aanbod",
+        "intro": "Landelijk vastgoed dat wij verkopen of zoeken voor onze opdrachtgevers.",
+        "parent": {
+          "label": "",
+          "href": ""
+        },
+        "photo": {
+          "src": null,
+          "alt": ""
+        }
+      }
+    },
+    {
+      "discriminant": "listings",
+      "value": {
+        "heading": "Nu bij De Lorijn",
+        "intro": ""
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Vragen over ons aanbod?",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "fons-hendrix",
+          "erwin-wellner",
+          "gert-jan-versteeg",
+          "jaap-menkveld",
+          "harm-vister",
+          "marijn-nobre-henriques",
+          "maarten-nijeboer",
+          "sjenk-verweij",
+          "annick-van-houten"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+---
+/** Section: title of every page except the homepage, with an optional photo and a link to the page above it. */
+import Container from '../atoms/Container.astro';
+import Heading from '../atoms/Heading.astro';
+import Photo from '../atoms/Photo.astro';
+import Text from '../atoms/Text.astro';
+import { buttonVariants } from '../atoms/Button.astro';
+import { cn } from '../../lib/cn';
+
+interface Props {
+  title: string;
+  intro?: string;
+  parent?: { label: string; href: string };
+  photo?: { src: string | null; alt: string };
+}
+
+const { title, intro, parent, photo } = Astro.props;
+const hasPhoto = !!photo?.src;
+---
+
+<section class={cn('relative bg-brand-50', hasPhoto && 'lg:flex lg:min-h-[27rem] lg:items-center')}>
+  <Container class="relative py-9 sm:py-12 lg:py-16">
+    <div class={hasPhoto ? 'lg:w-[56%] lg:pr-10' : 'max-w-3xl'}>
+      {parent?.label && parent.href && (
+        <nav aria-label="Kruimelpad" class="mb-1">
+          <a href={parent.href} class={buttonVariants({ variant: 'link' })}>{parent.label}</a>
+        </nav>
+      )}
+      <Heading as="h1" size="2xl">{title}</Heading>
+      {intro && <Text size="lead" class="mt-4 max-w-2xl">{intro}</Text>}
+    </div>
+  </Container>
+  {hasPhoto && (
+    <Photo
+      src={photo!.src}
+      alt={photo!.alt}
+      priority
+      widths={[640, 960, 1280, 1920]}
+      sizes="(min-width: 1024px) 45vw, 100vw"
+      class="parcel-start land-open block h-48 w-full sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[42%]"
+    />
+  )}
+</section>

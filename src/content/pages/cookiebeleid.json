@@ -1,0 +1,35 @@
+{
+  "title": "Cookiebeleid | De Lorijn raadgevers",
+  "description": "Welke cookies de website van De Lorijn raadgevers gebruikt.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Cookiebeleid",
+        "intro": "Deze website plaatst geen cookies voor statistieken of marketing.",
+        "parent": {
+          "label": "",
+          "href": ""
+        },
+        "photo": {
+          "src": null,
+          "alt": ""
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "",
+        "anchor": "",
+        "body": "Cookies zijn kleine bestandjes die een website op uw computer of telefoon opslaat.\n\nVoor statistieken en marketing plaatst deze website geen cookies. Daarom ziet u geen cookiemelding. Gaan we later wel statistieken bijhouden, dan vragen we eerst uw toestemming en passen we deze pagina aan.\n\nIn onze [privacyverklaring](/privacyverklaring/) leest u hoe wij omgaan met uw persoonsgegevens."
+      }
+    }
+  ]
+}

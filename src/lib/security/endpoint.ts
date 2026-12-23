@@ -12,6 +12,7 @@
  *
  * Every other HTTP method gets a 405 with an Allow header.
  */
+import { withinEdgeLimit } from '#edge-rate-limit';
 import type { APIContext, APIRoute } from 'astro';
 import { z } from 'astro/zod';
 import { HttpError, assertSameOrigin, clientIp, json, readJsonBody } from './http';
@@ -50,6 +51,9 @@ export function defineJsonEndpoint<S extends z.ZodObject>(options: EndpointOptio
       const limit = rateLimit(`${name}:${ip}`, options.rateLimit);
       if (!limit.ok) {
         throw new HttpError(429, 'Too many requests. Please slow down.', { 'Retry-After': String(limit.retryAfter) });
+      }
+      if (!(await withinEdgeLimit(`${name}:${ip}`))) {
+        throw new HttpError(429, 'Too many requests. Please slow down.', { 'Retry-After': '60' });
       }
 
       const raw = await readJsonBody(ctx.request, maxBytes);

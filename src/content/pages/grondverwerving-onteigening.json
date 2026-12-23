@@ -1,0 +1,87 @@
+{
+  "title": "Grondverwerving en onteigening | De Lorijn raadgevers",
+  "description": "Aankoop van gronden en gebouwen voor woningbouw, infrastructuur, natuur en dijken, en begeleiding van overheden en particulieren bij onteigening.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Grondverwerving en onteigening",
+        "intro": "Wij kopen gronden en gebouwen aan voor woningbouw, bedrijventerreinen, dorps- en stadsvernieuwing, wegen en spoorlijnen. Ook bij landinrichting, natuurontwikkeling, rivierverbreding en dijkverbetering.",
+        "parent": {
+          "label": "Diensten",
+          "href": "/diensten/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/waal-nijmegen.jpg",
+          "alt": "Luchtfoto van de Waal met schepen, bruggen en de stad Nijmegen"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Grondverwerving voor grote projecten",
+        "anchor": "grondverwerving",
+        "body": "Bij grote projecten gaat het vaak om een verscheidenheid aan gronden. Wij kunnen voor u een volledige projectorganisatie voor de grondverwerving inrichten. Daarmee nemen we u veel werk uit handen."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Een zorgvuldige aanpak",
+        "anchor": "",
+        "body": "De aankoop van grond roept vaak veel emoties op bij eigenaren en gebruikers. Het is de kunst om de diverse belangen samen te brengen.\n\nDoor onze taxatiekennis kunnen wij de onderhandelingen begeleiden én de waarde of de schadeloosstelling bepalen."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Onteigening",
+        "anchor": "onteigening",
+        "body": "Als aankoop niet lukt, kan de overheid onteigening inzetten. Dat is zeer ingrijpend en vraagt om zorgvuldigheid.\n\nWij begeleiden zowel overheden als particulieren bij een onteigening. Totdat er overeenstemming is bereikt, of totdat de onteigening onherroepelijk is uitgesproken."
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Juridische procedures",
+        "anchor": "",
+        "body": "Voor overheden kunnen wij de procedure zelf begeleiden, zowel het administratieve als het gerechtelijke deel. Sinds de Omgevingswet op 1 januari 2024 inging, is de procedure gewijzigd."
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Uw contactpersonen",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "fons-hendrix",
+          "harmen-bijsterbosch",
+          "erwin-wellner",
+          "jolande-de-vries",
+          "gert-jan-versteeg",
+          "jaap-menkveld",
+          "riko-vos",
+          "harm-vister",
+          "marijn-nobre-henriques",
+          "maarten-nijeboer",
+          "sjenk-verweij",
+          "annick-van-houten"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

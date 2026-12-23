@@ -29,7 +29,7 @@ What the starter does for search engines and AI answer engines, and what to conf
 | `/robots.txt` | `src/pages/robots.txt.ts` | Production allows everything except the CMS and the API, and links the sitemap. Every other environment disallows everything. |
 | `/llms.txt` | `src/lib/seo/llms.ts` | Site summary, contact details, and a link to every indexable page ([llmstxt.org](https://llmstxt.org)). |
 | `/llms-full.txt` | same | Every indexable page's content as markdown, for AI answer engines (GEO). |
-| Redirects | Keystatic → Settings → Redirects | Real 301/302s served by the Node server. Applied on the next build. |
+| Redirects | Keystatic → Settings → Redirects | Real 301/302s, served by Cloudflare. Applied on the next build. |
 
 ### JSON-LD safety
 

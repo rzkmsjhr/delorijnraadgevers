@@ -1,0 +1,75 @@
+{
+  "groups": [
+    {
+      "title": "Waarde, aankoop en bezit",
+      "items": [
+        {
+          "title": "Taxaties",
+          "summary": "Wat is uw grond, woning, bedrijfsruimte of agrarisch bedrijf waard? Wij taxeren onder meer voor verkoop, financiering, de balans, een erfenis of een bedrijfsoverdracht.",
+          "href": "/taxatie/"
+        },
+        {
+          "title": "Makelaardij en vastgoed",
+          "summary": "Begeleiding bij de aankoop en verkoop van landelijk vastgoed, van woning tot landbouwgrond.",
+          "href": "/makelaardij/"
+        },
+        {
+          "title": "Beheer- en pachtzaken",
+          "summary": "Wij beheren uw grond en gebouwen, regelen pacht- en huurcontracten en innen de pacht en huur.",
+          "href": "/beheer-en-pachtzaken/"
+        }
+      ]
+    },
+    {
+      "title": "Grond voor nieuwe plannen",
+      "items": [
+        {
+          "title": "Grondverwerving",
+          "summary": "Grond en gebouwen aankopen voor bijvoorbeeld woningbouw, wegen, natuur of dijkverbetering. Wij onderhandelen met eigenaren en gebruikers.",
+          "href": "/grondverwerving-onteigening/"
+        },
+        {
+          "title": "Grondbeleid",
+          "summary": "Voor overheden: nota’s over grondbeleid, uitgifte, grondprijzen en de verkoop van restgroen.",
+          "href": "/locatieontwikkeling-en-grondexploitatie/#grondbeleid"
+        },
+        {
+          "title": "Locatieontwikkeling",
+          "summary": "Een nieuwe functie voor een erf, perceel of gebied. Wij helpen met het plan, de vergunningen en de afspraken met de gemeente.",
+          "href": "/locatieontwikkeling-en-grondexploitatie/"
+        }
+      ]
+    },
+    {
+      "title": "Rechten en schade",
+      "items": [
+        {
+          "title": "Onteigening",
+          "summary": "Begeleiding van overheden en particulieren, tot er overeenstemming is of de onteigening onherroepelijk is uitgesproken.",
+          "href": "/grondverwerving-onteigening/#onteigening"
+        },
+        {
+          "title": "Nadeelcompensatie",
+          "summary": "Daalt uw vastgoed in waarde of uw inkomen door een besluit van de overheid? Wij bepalen de schade en de vergoeding.",
+          "href": "/planschade-en-nadeelcompensatie/"
+        },
+        {
+          "title": "Juridisch advies",
+          "summary": "Onze juristen kennen bestuursrecht en privaatrecht, en voeren als het nodig is de procedure voor u.",
+          "href": "/juridische-dienstverlening/"
+        }
+      ]
+    }
+  ],
+  "extraIntro": "Wij helpen ook met",
+  "extra": [
+    {
+      "label": "Project- en interim-management",
+      "href": "/project-en-interim-management-vastgoed/"
+    },
+    {
+      "label": "Kaarten en overzicht met GIS",
+      "href": "/gis/"
+    }
+  ]
+}

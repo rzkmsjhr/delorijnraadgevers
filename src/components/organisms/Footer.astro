@@ -1,77 +1,48 @@
 ---
-import { getNavigation, getSiteSettings } from '../../lib/keystatic';
-import { isAiCopilotEnabled } from '../../lib/ai/env';
-import { cmsEntryPath, cmsMode } from '../../lib/security/cms';
+/** Organism: footer. White, so the logo keeps its own colours. */
+import { getNavigation, getServices, getSiteSettings } from '../../lib/keystatic';
+import { mailHref, telHref } from '../../lib/contact';
 import Container from '../atoms/Container.astro';
-import Brand from '../molecules/Brand.astro';
+import Heading from '../atoms/Heading.astro';
+import Logo from '../atoms/Logo.astro';
 
-const navigation = await getNavigation();
-// CMS links show only on Copilot-enabled deployments, and only when the CMS is reachable.
-const showCmsLink = isAiCopilotEnabled() && cmsMode() !== 'disabled';
-const cmsHref = cmsEntryPath();
-const siteSettings = await getSiteSettings();
-
-const agencyName = siteSettings?.agencyName || 'Standard Agency';
-const tagline = siteSettings?.tagline || 'Digital systems and bespoke product engineering.';
-const contactEmail = siteSettings?.contactEmail || 'hello@standardagency.dev';
-const location = siteSettings?.location || 'San Francisco & Remote';
-const footerNotice =
-  navigation?.footerNotice ||
-  `© ${new Date().getFullYear()} ${agencyName}. Built with Astro, Keystatic & Gemini.`;
+const [navigation, s, services] = await Promise.all([getNavigation(), getSiteSettings(), getServices()]);
+const serviceLinks = [...(services?.groups.flatMap((g) => g.items.map((i) => ({ label: i.title, href: i.href }))) ?? []), ...(services?.extra ?? [])];
+const link = 'inline-flex min-h-11 items-center underline decoration-transparent underline-offset-4 hover:decoration-current';
 ---
 
-<footer class="bg-neutral-900 text-neutral-300 py-16 border-t border-neutral-800">
+<footer class="bg-white pb-8 pt-12 lg:pt-20">
   <Container>
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-neutral-800">
-      <div class="md:col-span-6">
-        <div class="mb-4">
-          <Brand name={agencyName} size="sm" tone="inverse" />
-        </div>
-        <p class="text-sm text-neutral-400 max-w-sm leading-relaxed mb-6">
-          {tagline}
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <a href="/" class="inline-block"><Logo class="w-44 sm:w-52" /></a>
+        <address class="mt-6 not-italic leading-relaxed">
+          {s?.street}<br />{s?.postalCode} {s?.location}
+        </address>
+        <p class="mt-1 flex flex-col items-start font-semibold text-brand-700">
+          {s && <a href={telHref(s.contactPhone)} class={link}>{s.contactPhone}</a>}
+          {s && <a href={mailHref(s.contactEmail)} class={link}>{s.contactEmail}</a>}
         </p>
-        <div class="space-y-1 text-xs text-neutral-400 font-mono">
-          <p>Location: <span class="text-neutral-300">{location}</span></p>
-          <p>Inquiries: <a href={`mailto:${contactEmail}`} class="text-brand-400 hover:underline">{contactEmail}</a></p>
-        </div>
       </div>
-
-      <nav aria-label="Footer" class="md:col-span-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4 font-bold">Navigation</p>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href="/#services" class="hover:text-white transition-colors">Services</a></li>
-          <li><a href="/#work" class="hover:text-white transition-colors">Client Work</a></li>
-          <li><a href="/blog/" class="hover:text-white transition-colors">Blog</a></li>
-          <li><a href="/#pricing" class="hover:text-white transition-colors">Pricing & Scope</a></li>
-          <li><a href="/#contact" class="hover:text-white transition-colors">Contact</a></li>
+      <nav aria-label="Diensten" class="lg:col-span-6">
+        <Heading as="p" size="sm">Diensten</Heading>
+        <ul class="mt-1 columns-1 gap-8 min-[26rem]:columns-2">
+          {serviceLinks.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}
         </ul>
       </nav>
-
-      <div class="md:col-span-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4 font-bold">Platform Architecture</p>
-        <ul class="space-y-2 text-xs font-mono text-neutral-400">
-          <li>&bull; Astro 7 Static / SSR</li>
-          <li>&bull; Keystatic Git CMS</li>
-          <li>&bull; Tailwind CSS v4</li>
-          <li>&bull; Google Gemini 2.5 SDK</li>
-          {showCmsLink && (
-            <li class="pt-2">
-              <a href={cmsHref} class="text-success-400 hover:underline font-semibold">
-                &rarr; Open CMS Admin
-              </a>
-            </li>
-          )}
+      <nav aria-label="Voettekst" class="lg:col-span-2">
+        <Heading as="p" size="sm">De Lorijn</Heading>
+        <ul class="mt-1 columns-2 gap-8 lg:columns-1">
+          {navigation?.links.filter((l) => l.href !== '/diensten/').map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}
         </ul>
-      </div>
+      </nav>
     </div>
-
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
-      <p>{footerNotice}</p>
-      <div class="flex items-center gap-4">
-        <span>Git-Backed CMS</span>
-        <span>&bull;</span>
-        <span>Gemini AI Copilot Ready</span>
-      </div>
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 border-t border-neutral-300 pt-4 text-sm text-neutral-600">
+      <p class="py-2">© {new Date().getFullYear()} {navigation?.footerNotice}</p>
+      <p class="py-2">KvK {s?.kvk}</p>
+      <p class="py-2">BTW {s?.vat}</p>
+      <a href="/privacyverklaring/" class={link}>Privacyverklaring</a>
+      <a href="/cookiebeleid/" class={link}>Cookiebeleid</a>
     </div>
   </Container>
 </footer>

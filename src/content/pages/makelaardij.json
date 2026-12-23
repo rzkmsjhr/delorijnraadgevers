@@ -1,0 +1,67 @@
+{
+  "title": "Makelaardij en landelijk vastgoed | De Lorijn raadgevers",
+  "description": "Gespecialiseerd advies bij de aankoop en verkoop van landelijk vastgoed. Rentmeesters en makelaars met ervaring in de agrarische makelaardij.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Makelaardij en landelijk vastgoed",
+        "intro": "Gespecialiseerd advies bij de aankoop en verkoop van landelijk vastgoed.",
+        "parent": {
+          "label": "Diensten",
+          "href": "/diensten/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/natuurgebied.jpg",
+          "alt": "Water en herfstbomen in een natuurgebied"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Landelijk wonen, of juist verkopen",
+        "anchor": "",
+        "body": "Wilt u landelijk wonen? Of juist uw woning verkopen? Wij werken voor iedereen die met (landelijk) vastgoed te maken krijgt.\n\nOnze ervaring in de agrarische makelaardij staat borg voor kwaliteit en goede begeleiding. Onze rentmeesters staan u met hun kennis terzijde en beantwoorden al uw vragen over de aankoop of verkoop."
+      }
+    },
+    {
+      "discriminant": "listings",
+      "value": {
+        "heading": "Actueel aanbod",
+        "intro": "Landelijk vastgoed dat wij verkopen of zoeken voor onze opdrachtgevers."
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Uw contactpersonen",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "fons-hendrix",
+          "erwin-wellner",
+          "gert-jan-versteeg",
+          "jaap-menkveld",
+          "harm-vister",
+          "marijn-nobre-henriques",
+          "maarten-nijeboer",
+          "sjenk-verweij",
+          "annick-van-houten"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

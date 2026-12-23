@@ -1,7 +1,7 @@
 # AI Coding Agent Instructions & Architecture Guide
 
 ## Project Overview
-This repository is an agency standard starter for client websites using **Astro 7 (static output, Node adapter for on-demand routes)**, **Keystatic CMS (Git-backed)**, **Tailwind CSS v4**, and an **AI Copilot** (Google Gemini or Anthropic Claude, chosen with `AI_PROVIDER`).
+This repository is the website of De Lorijn raadgevers (land and real estate consultancy, Heteren, NL), built on the agency's standard starter: **Astro 7 (static output, Cloudflare Workers for on-demand routes, Node for dev and Copilot staging)**, **Keystatic CMS (Git-backed)**, **Tailwind CSS v4**, and an **AI Copilot** (Google Gemini or Anthropic Claude, chosen with `AI_PROVIDER`).
 
 ---
 
@@ -10,12 +10,12 @@ Default package manager is **npm**; `package-lock.json` is the only committed lo
 
 ```bash
 npm run dev                    # Start local development server (port 4321)
-npm run build                  # Production build verification (@astrojs/node)
+npm run build                  # Production build verification (@astrojs/cloudflare)
 npm run check                  # Type check (astro check); CI runs it with the build
 npm run hooks:install          # Turn on the gitleaks pre-commit secret scan (once per clone)
-npm run preview                # Preview production build locally
+npm run preview                # Preview production build locally (Cloudflare's runtime)
+npm run deploy                 # Check settings, build and deploy to Cloudflare (only when a developer asks)
 npm run make:section <name>    # Scaffold a new modular section component + print schema integrations
-npm run reset:blank            # Wipe agency demo content & reset to blank canvas
 npm run ai:prompt "<prompt>"   # Prompt the AI provider to reorder/modify content and layout
 npm run ai:status              # Verify the AI provider's key & active model
 npm run ai:list                # List all pages and their active sections
@@ -51,14 +51,18 @@ npm run ai:list                # List all pages and their active sections
    - `ENABLE_AI_COPILOT="true"` on staging and dev.
 
 6. **Rendering Mode (static by default)**:
-   - `astro.config.mjs` uses `output: 'static'` with the `@astrojs/node` adapter.
+   - `astro.config.mjs` uses `output: 'static'`. Production builds use the `@astrojs/cloudflare` adapter (`docs/DEPLOY_CLOUDFLARE.md`). `astro dev` and builds with the Copilot on use `@astrojs/node`, because they write files.
+   - Code that runs per request in production has no disk: no `node:fs` in `/api/contact`, the middleware or anything they need at runtime.
+   - A new secret must be declared in `cloudflare.config.ts` as well as in `env.schema`.
    - Content pages (`index.astro`, `[...slug].astro`) are prerendered at build time from `src/content/pages/*.json`. Content changes on production go live on the next build.
    - Only routes that must run per request opt out with `export const prerender = false` (`/api/*`, Keystatic's injected `/keystatic` and `/api/keystatic`). Do not add `prerender = false` to content pages.
    - When `ENABLE_AI_COPILOT="true"` at build time (staging), the content pages are switched to on-demand rendering automatically so Copilot/Keystatic edits show without a rebuild.
 
-7. **Blog** (full guide in `docs/BLOG.md`):
-   - Posts are `src/content/posts/<slug>.mdoc` (Keystatic collection `posts`, schema in `src/lib/cms/blog-schema.ts`). Read them only through `src/lib/blog.ts`, which applies the draft and sort rules.
-   - Drafts must never reach a production build, the sitemap, RSS, or llms.txt.
+7. **Client Content** (this site has no blog):
+   - Copy is Dutch. Address clients as "u" and applicants as "je". Never use an em dash.
+   - Use only facts from De Lorijn. Never invent reviews, numbers, projects, claims or job titles.
+   - Shared content lives once: services, certifications and vacancies in `src/content/settings/`, people in `src/content/team/`, listings in `src/content/aanbod/`. Read it through `src/lib/keystatic.ts`.
+   - The contact form sends through Microsoft 365 (`src/lib/mail.ts`, setup in `docs/CONTACT_FORM.md`).
 
 8. **Page Content Mutations**:
    - To change page structure or copy programmatically, edit `src/content/pages/<slug>.json` directly or use `npm run ai:prompt` (`scripts/ai-assistant.mjs`).
@@ -85,7 +89,7 @@ npm run ai:list                # List all pages and their active sections
    - Every JSON API route uses `defineJsonEndpoint()` from `src/lib/security/endpoint.ts` (origin check, rate limit, size cap, strict zod schema, optional Turnstile, generic errors). Never hand-roll `export const POST`.
    - Never build a filesystem path from request input without a strict schema (`slugSchema`).
    - Never return `error.message` or stack traces to clients. Throw `HttpError` with a safe message.
-   - Security headers and CSP come from `src/lib/security/headers.ts`, via the middleware (on-demand) and `_headers.json` (prerendered). Don't set them elsewhere. A new third-party script needs its hosts added there behind an env flag. Never add `'unsafe-inline'` or `'unsafe-eval'` to `script-src` for public pages.
+   - Security headers and CSP come from `src/lib/security/headers.ts`, via the middleware (on-demand) and `_headers` or `_headers.json` (prerendered). Don't set them elsewhere. A new third-party script needs its hosts added there behind an env flag. Never add `'unsafe-inline'` or `'unsafe-eval'` to `script-src` for public pages.
    - Keystatic stays at `/keystatic` behind the CMS gate (`src/lib/security/cms.ts`). Never link to `/keystatic` directly. Use `cmsEntryPath()`.
 
 12. **AI Providers**:

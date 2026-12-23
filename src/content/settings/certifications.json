@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "name": "NRVT, Register-Taxateur",
+      "href": "https://www.nrvt.nl/",
+      "logo": "src/assets/images/keurmerken/nrvt.png"
+    },
+    {
+      "name": "RICS",
+      "href": "https://www.rics.org/nl/",
+      "logo": "src/assets/images/keurmerken/rics.jpg"
+    },
+    {
+      "name": "VastgoedCert",
+      "href": "https://www.vastgoedcert.nl/",
+      "logo": "src/assets/images/keurmerken/vastgoedcert.jpg"
+    },
+    {
+      "name": "NVM",
+      "href": "https://www.nvm.nl/",
+      "logo": "src/assets/images/keurmerken/nvm.png"
+    },
+    {
+      "name": "NVR",
+      "href": "https://www.rentmeesternvr.nl/",
+      "logo": "src/assets/images/keurmerken/nvr.jpg"
+    },
+    {
+      "name": "Register DOBS",
+      "href": "https://www.registerdobs.nl/",
+      "logo": "src/assets/images/keurmerken/dobs.jpg"
+    },
+    {
+      "name": "LRGD",
+      "href": "https://www.lrgd.nl/",
+      "logo": "src/assets/images/keurmerken/lrgd.png"
+    }
+  ]
+}

@@ -11,7 +11,7 @@
  * Modes:
  *   open      dev server, or staging with no CMS_PATH. /keystatic works directly.
  *   gated     CMS_PATH is set. /keystatic works only after visiting CMS_PATH.
- *   disabled  production with no CMS_PATH, or production with local storage. Always 404.
+ *   disabled  production with no CMS_PATH, or local storage on production or Cloudflare. Always 404.
  *
  * The gate is obscurity plus a smaller attack surface, not authentication.
  * Authentication is Keystatic's GitHub (or Keystatic Cloud) login: only accounts with
@@ -19,6 +19,7 @@
  */
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { CMS_PATH } from 'astro:env/server';
+import { isAiCopilotEnabled } from '../ai/env';
 import { getSiteEnv } from '../site';
 
 export type CmsMode = 'open' | 'gated' | 'disabled';
@@ -50,9 +51,10 @@ export function cmsMode(): CmsMode {
   const env = getSiteEnv();
   if (env === 'development') return secret ? 'gated' : 'open';
 
-  if (env === 'production' && storageKind() === 'local') {
+  if (storageKind() === 'local' && (env === 'production' || !isAiCopilotEnabled())) {
     // Local storage writes to the server's disk: edits would never reach Git and
     // would vanish on the next deploy. Refuse rather than lose client work.
+    // Without the Copilot the build is for Cloudflare, which has no disk at all.
     return 'disabled';
   }
   if (secret) return 'gated';

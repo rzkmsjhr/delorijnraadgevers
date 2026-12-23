@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+# Cloudflare build output and local state
+.cloudflare/
 
 # dependencies
 node_modules/
@@ -24,6 +26,8 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+.dev.vars*
+.secrets*
 
 # package managers: npm is the default (package-lock.json is committed).
 # pnpm is allowed locally, but its lockfile is not committed.

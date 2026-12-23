@@ -1,0 +1,25 @@
+---
+/** Section: a heading on the left with running text on the right. Long lists of short items run in two columns. */
+import Heading from '../atoms/Heading.astro';
+import Prose from '../atoms/Prose.astro';
+import Section from '../atoms/Section.astro';
+import { renderMarkdown } from '../../lib/markdown';
+import { cn } from '../../lib/cn';
+
+interface Props {
+  heading?: string;
+  anchor?: string;
+  body?: string;
+}
+
+const { heading, anchor, body = '' } = Astro.props;
+const items = body.split('\n').filter((line) => line.startsWith('- '));
+const twoColumns = !!heading && items.length > 5 && items.every((item) => item.length < 90);
+---
+
+<Section id={anchor || undefined} spacing="md">
+  <div class={cn(heading && 'grid gap-4 lg:grid-cols-12 lg:gap-8')}>
+    {heading && <Heading size="lg" class="lg:col-span-4">{heading}</Heading>}
+    <Prose html={renderMarkdown(body)} class={cn('max-w-2xl', heading && 'lg:col-span-7 lg:col-start-6', twoColumns && 'max-w-3xl sm:prose-ul:columns-2 sm:prose-ul:gap-10 prose-li:mt-0 prose-li:mb-2 prose-li:break-inside-avoid')} />
+  </div>
+</Section>

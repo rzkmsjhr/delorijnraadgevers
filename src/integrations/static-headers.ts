@@ -3,8 +3,7 @@
  * prerendered HTML page into _headers.json. @astrojs/node serves them when
  * `staticHeaders: true` is set on the adapter.
  *
- * On other hosts, convert _headers.json to the host's format (Netlify/Cloudflare
- * `_headers`, `vercel.json` headers) or put the same headers on the reverse proxy.
+ * On Cloudflare the same headers go into the client folder's `_headers` file instead.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,13 +33,18 @@ function toPathname(file: string): string {
   return '/' + file.slice(0, -'.html'.length);
 }
 
+/** Longest line Cloudflare accepts in `_headers`. It ignores longer ones without failing the deploy. */
+const CLOUDFLARE_MAX_LINE = 2000;
+
 export default function staticSecurityHeaders(opts: { production: boolean; https: boolean }): AstroIntegration {
   let outDir: URL;
+  let onCloudflare = false;
   return {
     name: 'agency:static-security-headers',
     hooks: {
       'astro:config:done': ({ config }) => {
         outDir = config.outDir;
+        onCloudflare = config.adapter?.name === '@astrojs/cloudflare';
       },
       'astro:build:done': ({ dir, logger }) => {
         const clientDir = fileURLToPath(dir);
@@ -60,6 +64,17 @@ export default function staticSecurityHeaders(opts: { production: boolean; https
           https: opts.https,
           thirdParty: thirdPartyFromEnv(process.env),
         });
+
+        if (onCloudflare) {
+          const lines = Object.entries(values).map(([key, value]) => `  ${key}: ${value}`);
+          const tooLong = lines.find((line) => line.length > CLOUDFLARE_MAX_LINE);
+          if (tooLong) throw new Error(`Header too long for Cloudflare (${tooLong.length} characters): ${tooLong.slice(0, 60)}`);
+          // Appended: the adapter has already written the cache rule for /_astro/ here.
+          fs.appendFileSync(path.join(clientDir, '_headers'), `\n/*\n${lines.join('\n')}\n`);
+          logger.info(`Added security headers for ${files.length} prerendered pages to _headers`);
+          return;
+        }
+
         const headers = Object.entries(values).map(([key, value]) => ({ key, value }));
 
         const entries: HeaderEntry[] = files

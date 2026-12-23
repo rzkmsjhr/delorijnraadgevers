@@ -12,7 +12,7 @@ What the starter protects against, how each layer works, and what to configure p
 | `KEYSTATIC_STORAGE_KIND` | runtime | Must be `github` (or `cloud`) for any live CMS. `local` is refused on production. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | build | Cloudflare Turnstile widget key. |
 | `TURNSTILE_SECRET_KEY` | runtime (secret) | Turnstile server verification. When unset, verification is skipped (local dev). |
-| `TRUST_PROXY` | runtime | `true` only behind a reverse proxy or CDN, so rate limits use `X-Forwarded-For` / `CF-Connecting-IP`. |
+| `TRUST_PROXY` | runtime | `true` only for a Node server behind a reverse proxy or CDN, so rate limits use `X-Forwarded-For` / `CF-Connecting-IP`. Leave it unset on Cloudflare Workers. |
 | `SITE_URL` | build | Also the allowed origin for API requests (CSRF check). Must match the public URL. |
 
 > **Git Bash on Windows** rewrites env values that start with `/` into Windows paths. Write `CMS_PATH=studio-8f3k2q` without the slash there.
@@ -27,7 +27,7 @@ Keystatic's admin is hardcoded to `/keystatic` (UI) and `/api/keystatic` (API) a
 |---|---|---|
 | **open** | Dev server, or staging without `CMS_PATH` | `/keystatic` works directly. |
 | **gated** | `CMS_PATH` is set | Visiting `/<CMS_PATH>` sets an `HttpOnly`, `SameSite=Lax` cookie (12 h) and redirects to `/keystatic`. Without the cookie, `/keystatic` and `/api/keystatic/*` return **404**. |
-| **disabled** | Production without `CMS_PATH`, or production with `local` storage | Always 404. |
+| **disabled** | Production without `CMS_PATH`, or `local` storage on production or Cloudflare | Always 404. |
 
 **Turning on the CMS for a live site:**
 
@@ -83,7 +83,7 @@ export const { POST, ALL } = defineJsonEndpoint({
 
 In the form, add `<Turnstile />` (`src/components/atoms/Turnstile.astro`), send `turnstileToken: window.turnstile.getResponse()`, and call `window.turnstile.reset()` after each submit.
 
-**Limits:** the rate limiter is in memory, so it works per Node process. With several instances or a serverless host, replace it with a shared store (Redis, Upstash, Cloudflare KV) behind the same `rateLimit()` function.
+**Limits:** the rate limiter is in memory, so it works per Node process. On Cloudflare every Worker instance counts separately, so `defineJsonEndpoint()` also asks Cloudflare's rate limiter (`src/lib/security/edge-rate-limit.cloudflare.ts`, limit in `cloudflare.config.ts`). That one counts per Cloudflare location and is approximate.
 
 ---
 
@@ -112,12 +112,12 @@ The **CMS** gets a minimal CSP (`frame-ancestors 'none'; base-uri 'self'; object
 
 | Response | Mechanism |
 |---|---|
-| Prerendered pages (production content) | At build time, `src/integrations/static-headers.ts` hashes the inline scripts and writes `dist/_headers.json`. `@astrojs/node` serves it (`staticHeaders: true`). |
+| Prerendered pages (production content) | At build time, `src/integrations/static-headers.ts` hashes the inline scripts and writes them to the `_headers` file that Cloudflare applies. The build stops if a line is over Cloudflare's limit of 2,000 characters. Builds for Node get `dist/_headers.json`, which `@astrojs/node` serves (`staticHeaders: true`). |
 | Rendered on request (API, CMS, staging pages, dev) | `src/middleware.ts`. HTML pages are hashed per response. There's no CSP in dev because Vite injects HMR scripts. |
 
 **Adding a third-party script** (chat widget, map, pixel): add its hosts in `src/lib/security/headers.ts` behind an env flag, as GA and CookieYes are. Inline snippets are hashed automatically. Check the browser console for CSP violations after deploying.
 
-**Other hosts:** on Netlify, Vercel, or Cloudflare, or behind Nginx, convert `dist/_headers.json` to that platform's header config, or set the same headers on the proxy.
+**Other hosts:** on Netlify or Vercel, or behind Nginx, convert `dist/_headers.json` to that platform's header config, or set the same headers on the proxy.
 
 **Verify:** run [securityheaders.com](https://securityheaders.com) on the deployed URL (target: A). Then open DevTools → Console on home, an inner page, and with the cookie banner open: there should be no CSP violations.
 

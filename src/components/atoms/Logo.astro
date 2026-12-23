@@ -1,0 +1,13 @@
+---
+/** Atom: the De Lorijn logo, unaltered and in its own three colours. Only use it on white. */
+import { Image } from 'astro:assets';
+import logo from '../../assets/images/merk/logo-de-lorijn-raadgevers.png';
+import { cn } from '../../lib/cn';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<Image src={logo} alt="De Lorijn raadgevers" width={300} height={85} loading="eager" format="png" class={cn('h-auto w-32 sm:w-37', className)} />

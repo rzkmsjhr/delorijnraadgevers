@@ -1,9 +1,8 @@
 /**
  * Fixed-window, in-memory rate limiter.
  *
- * It's good enough for a single Node process (this starter's deployment model).
- * With several instances or a serverless host, each instance counts separately,
- * so swap in a shared store (Redis, Upstash, Cloudflare KV) behind the same interface.
+ * Enough for a single Node process. On Cloudflare each Worker instance counts separately,
+ * so defineJsonEndpoint() also asks Cloudflare's shared limiter (edge-rate-limit.cloudflare.ts).
  */
 
 export interface RateLimitRule {

@@ -1,10 +1,10 @@
 ---
 /**
- * Atom: the outer shell of every page section. It sets the background tone,
- * the vertical rhythm, and the bottom divider, and wraps its content in a Container.
+ * Atom: the outer shell of every page section. It sets the background tone and the
+ * vertical rhythm, and wraps its content in a Container (`width="bleed"` skips that).
  *
- * Tones:    default (white) · muted (neutral-50) · inverse (neutral-900)
- * Spacing:  md (py-16) · lg (py-20, the default) · xl (py-20 lg:py-28)
+ * Tones:    default (white) · muted (brand-50) · inverse (brand-900, sets data-surface="dark")
+ * Spacing:  none · md (text blocks) · lg (default) · xl (the sections that carry a page)
  */
 import Container from './Container.astro';
 import { cn, cva, type VariantProps } from '../../lib/cn';
@@ -13,34 +13,28 @@ export const sectionVariants = cva('', {
   variants: {
     tone: {
       default: 'bg-white',
-      muted: 'bg-neutral-50',
-      inverse: 'bg-neutral-900 text-white',
+      muted: 'bg-brand-50',
+      inverse: 'bg-brand-900 text-white',
     },
     spacing: {
-      md: 'py-16',
-      lg: 'py-20',
-      xl: 'py-20 lg:py-28',
+      none: '',
+      md: 'py-8 lg:py-12',
+      lg: 'py-14 lg:py-24',
+      xl: 'py-16 lg:py-32',
     },
-    divider: { true: 'border-b', false: '' },
   },
-  compoundVariants: [
-    { tone: ['default', 'muted'], divider: true, class: 'border-neutral-200/80' },
-    { tone: 'inverse', divider: true, class: 'border-neutral-800' },
-  ],
-  defaultVariants: { tone: 'default', spacing: 'lg', divider: true },
+  defaultVariants: { tone: 'default', spacing: 'lg' },
 });
 
 interface Props extends VariantProps<typeof sectionVariants> {
   id?: string;
-  width?: 'prose' | 'wide' | 'page';
+  width?: 'prose' | 'wide' | 'page' | 'bleed';
   class?: string;
 }
 
-const { id, tone, spacing, divider, width = 'page', class: className } = Astro.props;
+const { id, tone, spacing, width = 'page', class: className } = Astro.props;
 ---
 
-<section id={id} class={cn(sectionVariants({ tone, spacing, divider }), className)}>
-  <Container width={width}>
-    <slot />
-  </Container>
+<section id={id} data-surface={tone === 'inverse' ? 'dark' : undefined} class={cn(sectionVariants({ tone, spacing }), className)}>
+  {width === 'bleed' ? <slot /> : <Container width={width}><slot /></Container>}
 </section>

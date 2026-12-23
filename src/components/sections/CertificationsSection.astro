@@ -1,0 +1,37 @@
+---
+/** Section: certifications and registers, each named in text and linked to its own site. Logos: Keurmerken in Keystatic. */
+import { Image } from 'astro:assets';
+import Section from '../atoms/Section.astro';
+import Text from '../atoms/Text.astro';
+import Heading from '../atoms/Heading.astro';
+import { findImage } from '../../lib/images';
+import { getCertifications } from '../../lib/keystatic';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+}
+
+const { heading, intro } = Astro.props;
+const items = (await getCertifications()).map((item) => ({ ...item, image: findImage(item.logo) }));
+---
+
+<Section>
+  <div class="gap-8 lg:grid lg:grid-cols-12">
+    <Heading class="lg:col-span-5">{heading}</Heading>
+    {intro && <Text class="mt-3 max-w-2xl text-[1.0625rem] lg:col-span-6 lg:col-start-7 lg:mt-1">{intro}</Text>}
+  </div>
+  <ul class="mt-8 grid grid-cols-2 border-t border-neutral-300 sm:grid-cols-4 lg:mt-12 lg:grid-cols-7">
+    {items.map((item) => (
+      <li class="border-b border-neutral-300 lg:border-b-0">
+        <a href={item.href ?? undefined} rel="noopener" class="flex h-full flex-col gap-3 py-5 pr-4 font-semibold text-brand-700 underline decoration-transparent underline-offset-4 transition-colors hover:decoration-brand-700 lg:py-8">
+          <span class="flex h-24 items-center">
+            {/* The source files are small, so they are never shown larger than they are. */}
+            {item.image && <Image src={item.image} alt="" width={item.image.width} height={item.image.height} format="png" class="h-auto max-h-24 w-auto max-w-full" />}
+          </span>
+          {item.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>

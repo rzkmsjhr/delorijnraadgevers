@@ -16,7 +16,7 @@ When starting a new client project, here is what to keep (the engine) and what t
 
 | File / Folder | Action | Why |
 |---|---|---|
-| `astro.config.mjs` | **KEEP** | Contains the core plumbing: Node adapter, Keystatic integration, React, Tailwind v4. |
+| `astro.config.mjs` | **KEEP** | Contains the core plumbing: Cloudflare and Node adapters, Keystatic integration, React, Tailwind v4. |
 | `.env` & `.env.example` | **KEEP** | Gemini API key and model configuration. |
 | `src/lib/ai/` | **KEEP** | AI provider layer (Gemini and Claude) and the shared page-builder prompt. |
 | `src/lib/keystatic.ts` | **KEEP (or tweak)** | Provides type-safe reader helpers to fetch CMS content. |
@@ -32,18 +32,9 @@ When starting a new client project, here is what to keep (the engine) and what t
 
 ---
 
-## 2. Quick Reset via Command (Optional)
+## 2. Quick Reset via Command
 
-If you prefer a one-command automated reset, you can run:
-
-```bash
-npm run reset:blank
-```
-
-This clears the agency demo data and components, leaving you with:
-- A minimal `keystatic.config.ts` with a clean Page Builder.
-- A blank `home.json` ready for content.
-- A clean `src/pages/index.astro` and blank canvas layout.
+The `reset:blank` command was removed from this repository, because it would wipe De Lorijn's content. Run it in a fresh copy of the starter instead.
 
 ---
 

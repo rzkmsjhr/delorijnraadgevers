@@ -1,0 +1,42 @@
+{
+  "title": "Team | De Lorijn raadgevers",
+  "description": "Maak kennis met de 17 mensen van De Lorijn raadgevers en neem rechtstreeks contact met hen op.",
+  "seo": {
+    "schemaType": "AboutPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Ons team",
+        "intro": "Maak kennis met onze rentmeesters, makelaars, taxateurs, juridisch adviseurs en raadgevers bij gebiedsontwikkeling. U kunt iedereen rechtstreeks bellen of mailen.",
+        "parent": {
+          "label": "Over ons",
+          "href": "/over-ons/"
+        },
+        "photo": {
+          "src": null,
+          "alt": ""
+        }
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Alle medewerkers",
+        "intro": "",
+        "members": []
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

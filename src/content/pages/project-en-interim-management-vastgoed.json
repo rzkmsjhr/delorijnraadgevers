@@ -1,0 +1,53 @@
+{
+  "title": "Project- en interim-management vastgoed | De Lorijn raadgevers",
+  "description": "Een ervaren interim- of projectmanager vastgoed, voor korte of lange termijn, fulltime of parttime.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Project- en interim-management",
+        "intro": "Een interim- of projectmanager van De Lorijn is een ervaren en kundige kracht die heel gericht kan worden ingezet.",
+        "parent": {
+          "label": "Diensten",
+          "href": "/diensten/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/woningbouw.jpg",
+          "alt": "Nieuwe woningen in aanbouw achter een bloemrijk veld"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Zo lang als u ons nodig heeft",
+        "anchor": "",
+        "body": "Voor korte of lange termijn, fulltime of parttime, tijdelijk of terugkerend.\n\nWe beheren bijvoorbeeld al het vastgoed binnen een waterschap, waaronder de aan- en verkoop van grond. Ook verzorgen we het complete vastgoedmanagement bij een semi-overheidsorganisatie, inclusief de aansturing van de eigen vastgoedmedewerkers."
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Uw contactpersonen",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "erwin-wellner",
+          "jolande-de-vries"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

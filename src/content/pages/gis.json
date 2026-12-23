@@ -1,0 +1,53 @@
+{
+  "title": "GIS: kaarten en overzicht van uw vastgoed | De Lorijn raadgevers",
+  "description": "Met een Geografisch Informatie Systeem houden wij actueel overzicht van uw beheerportefeuille en maken wij kaarten en tekeningen.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "GIS",
+        "intro": "De Lorijn beschikt over een Geografisch Informatie Systeem (GIS), dat wij gebruiken voor het beheer van onroerend goed.",
+        "parent": {
+          "label": "Diensten",
+          "href": "/diensten/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/waal-nijmegen.jpg",
+          "alt": "Luchtfoto van de Waal met schepen, bruggen en de stad Nijmegen"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Altijd actuele informatie",
+        "anchor": "",
+        "body": "Met GIS werken wij altijd met de meest actuele informatie. U krijgt overzicht en inzicht in de beheerportefeuille. Ook kunnen wij alle mogelijke tekeningen opstellen."
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Uw contactpersonen",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "lisa-van-dulmen",
+          "riko-vos"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

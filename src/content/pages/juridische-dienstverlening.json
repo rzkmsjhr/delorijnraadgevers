@@ -1,0 +1,54 @@
+{
+  "title": "Juridisch advies over vastgoed | De Lorijn raadgevers",
+  "description": "Juristen die thuis zijn in bestuursrecht en privaatrecht. Advies op maat en procedures bij vastgoedvraagstukken in stad en buitengebied.",
+  "seo": {
+    "schemaType": "WebPage",
+    "ogImage": "",
+    "noindex": false,
+    "faqs": []
+  },
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "title": "Juridisch advies",
+        "intro": "Onze juristen weten de weg bij alle vastgoedvraagstukken. In steden en in het buitengebied.",
+        "parent": {
+          "label": "Diensten",
+          "href": "/diensten/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/binnenstad.jpg",
+          "alt": "Daken van een binnenstad met bouwkranen"
+        }
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "heading": "Bestuursrecht en privaatrecht",
+        "anchor": "",
+        "body": "Wij hebben uitgebreide rechtskundige kennis en zijn thuis in zowel bestuurs- als privaatrecht. Zo kunnen wij onze opdrachtgevers op maat adviseren.\n\nBovendien kunnen wij eventuele juridische procedures voor u voeren."
+      }
+    },
+    {
+      "discriminant": "people",
+      "value": {
+        "heading": "Uw contactpersonen",
+        "intro": "Bel of mail rechtstreeks met een van onze raadgevers.",
+        "members": [
+          "fons-hendrix",
+          "jolande-de-vries",
+          "lisa-van-dulmen"
+        ]
+      }
+    },
+    {
+      "discriminant": "contact",
+      "value": {
+        "heading": "Stel uw vraag",
+        "intro": "Vertel kort waar het om gaat. U kunt ook bellen of mailen, of langskomen op ons kantoor in Heteren."
+      }
+    }
+  ]
+}

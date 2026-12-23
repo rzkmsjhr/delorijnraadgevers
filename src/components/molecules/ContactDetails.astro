@@ -1,0 +1,31 @@
+---
+/** Molecule: phone, e-mail, address and directions. Used beside the contact form. */
+import { mailHref, routeHref, telHref } from '../../lib/contact';
+import { getSiteSettings } from '../../lib/keystatic';
+import { headingVariants } from '../atoms/Heading.astro';
+import { cn } from '../../lib/cn';
+
+const s = await getSiteSettings();
+const address = `${s?.street}, ${s?.postalCode} ${s?.location}`;
+const link = 'underline decoration-white/40 underline-offset-[6px] hover:decoration-white';
+---
+
+{s && (
+  <dl class="space-y-6 text-brand-100">
+    <div>
+      <dt>Bel ons</dt>
+      <dd><a href={telHref(s.contactPhone)} class={cn(headingVariants({ size: 'xl', tone: 'inverse' }), link)}>{s.contactPhone}</a></dd>
+    </div>
+    <div>
+      <dt>Mail ons</dt>
+      <dd><a href={mailHref(s.contactEmail)} class={cn(headingVariants({ size: 'md', tone: 'inverse' }), link)}>{s.contactEmail}</a></dd>
+    </div>
+    <div>
+      <dt>Kom langs</dt>
+      <dd class="text-white">
+        <address class="not-italic">{s.street}<br />{s.postalCode} {s.location}</address>
+        <a href={routeHref(address)} rel="noopener" class={cn('inline-flex min-h-11 items-center', link)}>Route in Google Maps</a>
+      </dd>
+    </div>
+  </dl>
+)}

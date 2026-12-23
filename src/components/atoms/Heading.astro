@@ -5,7 +5,7 @@
  * See DESIGN.md "Type scale" and "Heading rules".
  *
  * `as` takes any element, so heading styles work on non-headings too:
- *   <Heading as="span" size="xl">99.8%</Heading>   (looks like an H2, isn't one)
+ *   <Heading as="p" size="md">Komkleiland 27</Heading>
  * Other attributes are typed for the chosen element and passed through.
  */
 import type { HTMLTag, Polymorphic } from 'astro/types';
@@ -14,16 +14,16 @@ import { cn, cva, type VariantProps } from '../../lib/cn';
 export const headingVariants = cva('', {
   variants: {
     size: {
-      display: 'text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]',
-      '2xl': 'text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight',
-      xl: 'text-3xl sm:text-4xl font-extrabold tracking-tight',
-      lg: 'text-2xl sm:text-3xl font-extrabold tracking-tight',
-      md: 'text-xl font-bold',
-      sm: 'text-lg font-bold leading-snug',
-      xs: 'text-base font-bold',
+      display: 'font-serif font-medium text-[clamp(2.25rem,1.35rem+3.4vw,4.25rem)] leading-[1.04] tracking-[-0.022em]',
+      '2xl': 'font-serif font-medium text-[clamp(2.125rem,1.5rem+2.4vw,3.5rem)] leading-[1.08] tracking-[-0.02em]',
+      xl: 'font-serif font-medium text-[clamp(1.875rem,1.45rem+1.7vw,2.875rem)] leading-[1.12] tracking-[-0.016em]',
+      lg: 'font-serif font-medium text-[clamp(1.5rem,1.3rem+0.8vw,2rem)] leading-[1.2] tracking-[-0.01em]',
+      md: 'font-serif font-medium text-[1.375rem] leading-snug',
+      sm: 'font-sans font-semibold text-lg leading-snug',
+      xs: 'font-sans font-semibold text-base',
     },
     tone: {
-      default: 'text-neutral-900',
+      default: 'text-brand-900',
       inverse: 'text-white',
       inherit: '',
     },

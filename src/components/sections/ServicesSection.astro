@@ -1,97 +1,50 @@
 ---
-import Section from '../atoms/Section.astro';
-import Badge from '../atoms/Badge.astro';
+/**
+ * Section: all services with their explanation in view, so nobody has to open anything
+ * to see what a service means. Content: Diensten in Keystatic.
+ */
 import Heading from '../atoms/Heading.astro';
+import Section from '../atoms/Section.astro';
 import Text from '../atoms/Text.astro';
-import Card from '../molecules/Card.astro';
-import LabeledValue from '../molecules/LabeledValue.astro';
+import { buttonVariants } from '../atoms/Button.astro';
 import SectionHeader from '../molecules/SectionHeader.astro';
-
-interface ServiceItem {
-  title: string;
-  summary: string;
-  tag?: string;
-  deliverables?: string;
-}
+import { getServices } from '../../lib/keystatic';
 
 interface Props {
-  tagline?: string;
-  heading: string;
-  description?: string;
-  layout?: 'grid-3' | 'grid-2' | 'stacked';
-  items?: ServiceItem[];
+  heading?: string;
+  intro?: string;
 }
 
-const {
-  tagline = 'Core Capabilities',
-  heading = 'Services designed for scale and velocity',
-  description = 'From full-scale web product development to modular design systems, we build foundations that endure.',
-  layout = 'grid-3',
-  items = [
-    {
-      title: 'Digital Experience & Web Apps',
-      summary: 'High-speed websites and applications engineered with modern static, SSR, and edge architectures.',
-      tag: 'Engineering',
-      deliverables: 'Astro, React, TypeScript, Core Web Vitals 95+',
-    },
-    {
-      title: 'CMS & Content Modeling',
-      summary: 'Clean Keystatic setups that give editors complete creative control without developer friction.',
-      tag: 'CMS Architecture',
-      deliverables: 'Git-backed storage, structured blocks, visual admin',
-    },
-    {
-      title: 'AI Copilot Integration',
-      summary: 'Prompt-driven workflows that allow non-technical teams to reshape layouts and content dynamically.',
-      tag: 'Automation',
-      deliverables: 'Gemini 2.5 API, structured schemas, CLI copilot',
-    },
-  ],
-} = Astro.props;
+const { heading, intro } = Astro.props;
+const services = await getServices();
 ---
 
-<Section id="services" tone="muted">
-  <SectionHeader eyebrow={tagline} heading={heading} description={description} />
-
-  {layout === 'stacked' ? (
-    <Card padding="none" class="divide-y divide-neutral-200 overflow-hidden">
-      {items.map((item, idx) => (
-        <div class="p-6 sm:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 hover:bg-neutral-50/50 transition-colors">
-          <div class="md:max-w-md">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="text-xs font-mono font-bold text-neutral-400">0{idx + 1}</span>
-              {item.tag && <Badge>{item.tag}</Badge>}
-            </div>
-            <Heading as="h3" size="md" class="mb-2">{item.title}</Heading>
-            <Text size="sm">{item.summary}</Text>
-          </div>
-          {item.deliverables && (
-            <LabeledValue label="Deliverables" mono class="md:text-right border-t md:border-t-0 pt-4 md:pt-0 border-neutral-100">
-              {item.deliverables}
-            </LabeledValue>
-          )}
-        </div>
-      ))}
-    </Card>
-  ) : (
-    <div class:list={['grid grid-cols-1 gap-8', layout === 'grid-2' ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3']}>
-      {items.map((item, idx) => (
-        <Card interactive class="flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="text-xs font-mono font-bold text-neutral-400">0{idx + 1}</span>
-              {item.tag && <Badge>{item.tag}</Badge>}
-            </div>
-            <Heading as="h3" size="md" class="mb-3">{item.title}</Heading>
-            <Text size="sm" class="mb-6">{item.summary}</Text>
-          </div>
-          {item.deliverables && (
-            <LabeledValue label="Scope" mono class="pt-4 border-t border-neutral-100">
-              {item.deliverables}
-            </LabeledValue>
-          )}
-        </Card>
-      ))}
+<Section id="diensten">
+  <SectionHeader heading={heading} description={intro} class="mb-8 lg:mb-14" />
+  <div class="space-y-10 lg:space-y-16">
+    {services?.groups.map((group) => (
+      <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+        <Heading as="h3" size="lg" class="mb-3 self-start lg:sticky lg:top-28 lg:col-span-4 lg:mb-0 lg:pt-5">{group.title}</Heading>
+        <ul class="border-t border-neutral-300 lg:col-span-8">
+          {group.items.map((service) => (
+            <li class="group parcel-hover relative border-b border-neutral-300 py-4 sm:grid sm:grid-cols-[15rem_1fr] sm:gap-6 sm:px-3 lg:py-5">
+              <Heading as="h4" size="sm">
+                {/* The link covers the whole row, so the row is the tap target. */}
+                <a href={service.href} class="text-brand-700 underline decoration-brand-300 underline-offset-4 after:absolute after:inset-0 group-hover:decoration-brand-700">{service.title}</a>
+              </Heading>
+              <Text class="mt-1 sm:mt-0">{service.summary}</Text>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  {services && services.extra.length > 0 && (
+    <div class="mt-8 lg:ml-[33.333%] lg:pl-5">
+      <Text>{services.extraIntro}</Text>
+      <ul class="flex flex-wrap gap-x-6">
+        {services.extra.map((link) => <li><a href={link.href} class={buttonVariants({ variant: 'link' })}>{link.label}</a></li>)}
+      </ul>
     </div>
   )}
 </Section>
