@@ -1,11 +1,16 @@
 ---
 /** Atom: a short status label with a real meaning, such as "Verkocht onder voorbehoud". */
-import { cn } from '../../lib/cn';
+import { cn, cva, type VariantProps } from '../../lib/cn';
 
-interface Props {
+export const badgeVariants = cva('inline-flex items-center rounded-full px-3.5 py-1.5 text-sm leading-5 font-semibold text-brand-900', {
+  variants: { tone: { tint: 'bg-brand-100', white: 'bg-white' } },
+  defaultVariants: { tone: 'tint' },
+});
+
+interface Props extends VariantProps<typeof badgeVariants> {
   class?: string;
 }
-const { class: className } = Astro.props;
+const { tone, class: className } = Astro.props;
 ---
 
-<span class={cn('inline-flex items-center rounded-sm bg-brand-100 px-2.5 py-1 text-sm font-semibold text-brand-800', className)}><slot /></span>
+<span class={cn(badgeVariants({ tone }), className)}><slot /></span>

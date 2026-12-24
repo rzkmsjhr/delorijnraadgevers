@@ -1,49 +1,79 @@
 ---
 /**
  * Section: all services with their explanation in view, so nobody has to open anything
- * to see what a service means. Content: Diensten in Keystatic.
+ * to see what a service means. Each group is a card. From `lg` up the cards slide over
+ * each other while scrolling. Content: Diensten in Keystatic.
  */
-import Heading from '../atoms/Heading.astro';
+import watermark from '../../assets/icons/verkaveling.svg';
+import arrow from '../../assets/icons/arrow-up-right-24.svg';
+import Heading, { headingVariants } from '../atoms/Heading.astro';
+import Photo from '../atoms/Photo.astro';
 import Section from '../atoms/Section.astro';
 import Text from '../atoms/Text.astro';
-import { buttonVariants } from '../atoms/Button.astro';
-import SectionHeader from '../molecules/SectionHeader.astro';
+import { cn } from '../../lib/cn';
 import { getServices } from '../../lib/keystatic';
 
 interface Props {
+  label?: string;
   heading?: string;
   intro?: string;
 }
 
-const { heading, intro } = Astro.props;
+const { label, heading, intro } = Astro.props;
 const services = await getServices();
+const nights = ['bg-night-1', 'bg-night-2', 'bg-night-3'];
 ---
 
-<Section id="diensten">
-  <SectionHeader heading={heading} description={intro} class="mb-8 lg:mb-14" />
-  <div class="space-y-10 lg:space-y-16">
-    {services?.groups.map((group) => (
-      <div class="lg:grid lg:grid-cols-12 lg:gap-8">
-        <Heading as="h3" size="lg" class="mb-3 self-start lg:sticky lg:top-28 lg:col-span-4 lg:mb-0 lg:pt-5">{group.title}</Heading>
-        <ul class="border-t border-neutral-300 lg:col-span-8">
+<Section id="diensten" tone="inverse" class="relative overflow-clip">
+  <img src={watermark.src} alt="" width={watermark.width} height={watermark.height} class="pointer-events-none absolute -top-5 left-[47.2%] max-w-none" />
+
+  <div class="relative lg:flex">
+    {label && <Text size="lead" tone="inverse-muted" class="mb-2 shrink-0 lg:mb-0 lg:mt-4 lg:w-40 xl:w-56">{label}</Text>}
+    <div>
+      <div class="flex items-center gap-6">
+        {label && <span aria-hidden="true" class="hidden h-px w-24 shrink-0 bg-brand-300 lg:block"></span>}
+        {heading && <Heading size="2xl" tone="inverse">{heading}</Heading>}
+      </div>
+      {intro && <Text size="lead" tone="inverse-muted" class="mt-4 max-w-[37.5rem] lg:mt-6">{intro}</Text>}
+    </div>
+  </div>
+
+  <div class={cn('mt-10 grid gap-4 lg:auto-rows-fr lg:gap-38', label || intro ? 'lg:mt-28' : 'lg:mt-20')}>
+    {services?.groups.map((group, i) => (
+      <div class={cn('stack-card grid gap-6 rounded-3xl p-5 sm:p-8 lg:grid-cols-[15rem_1fr] lg:gap-7 lg:rounded-4xl lg:p-10 xl:grid-cols-[18.75rem_1fr] xl:p-13', nights[i % nights.length])}>
+        <div class="flex flex-col gap-5 lg:gap-6">
+          <Heading as="h3" size="lg" tone="inverse">{group.title}</Heading>
+          {group.photo?.src && (
+            <div class="relative h-44 sm:h-64 lg:h-auto lg:min-h-52 lg:grow">
+              <Photo src={group.photo.src} alt={group.photo.alt} radius="lg" widths={[400, 800, 1200]} sizes="(min-width: 1024px) 34rem, 100vw" class="absolute inset-0 size-full" />
+            </div>
+          )}
+        </div>
+        <ul class="@container -mx-3 self-center lg:mx-0">
           {group.items.map((service) => (
-            <li class="group parcel-hover relative border-b border-neutral-300 py-4 sm:grid sm:grid-cols-[15rem_1fr] sm:gap-6 sm:px-3 lg:py-5">
-              <Heading as="h4" size="sm">
-                {/* The link covers the whole row, so the row is the tap target. */}
-                <a href={service.href} class="text-brand-700 underline decoration-brand-300 underline-offset-4 after:absolute after:inset-0 group-hover:decoration-brand-700">{service.title}</a>
+            <li class="group relative grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-2 rounded-2xl px-3 py-5 transition-colors duration-250 ease-out hover:bg-white has-[:focus-visible]:bg-white lg:px-6 @2xl:grid-cols-[17.5rem_1fr_auto] @2xl:gap-x-6 @2xl:py-7">
+              <Heading as="h4" size="md" tone="inherit" class="text-white transition-colors duration-250 group-hover:text-brand-900 group-has-[:focus-visible]:text-brand-900">
+                {/* The link covers the whole row, so the row is the tap target and carries the focus ring. */}
+                <a href={service.href} class="after:absolute after:inset-0 after:rounded-2xl after:outline-offset-3 after:outline-white focus-visible:outline-0 focus-visible:after:outline-3">{service.title}</a>
               </Heading>
-              <Text class="mt-1 sm:mt-0">{service.summary}</Text>
+              <Text tone="inverse-muted" class="col-start-1 leading-6 transition-colors duration-250 group-hover:text-neutral-700 group-has-[:focus-visible]:text-neutral-700 @2xl:col-start-2">{service.summary}</Text>
+              <span aria-hidden="true" class="col-start-2 row-start-1 grid size-11 place-items-center rounded-full border border-brand-300 transition-colors duration-250 group-hover:border-action-600 group-hover:bg-action-600 group-has-[:focus-visible]:border-action-600 group-has-[:focus-visible]:bg-action-600 @2xl:col-start-3 @2xl:size-12">
+                <img src={arrow.src} alt="" width={arrow.width} height={arrow.height} />
+              </span>
             </li>
           ))}
         </ul>
       </div>
     ))}
   </div>
+
   {services && services.extra.length > 0 && (
-    <div class="mt-8 lg:ml-[33.333%] lg:pl-5">
-      <Text>{services.extraIntro}</Text>
-      <ul class="flex flex-wrap gap-x-6">
-        {services.extra.map((link) => <li><a href={link.href} class={buttonVariants({ variant: 'link' })}>{link.label}</a></li>)}
+    <div class="mt-10 border-t border-brand-500 pt-6 md:grid md:grid-cols-3 md:gap-x-6 lg:pt-10">
+      <Heading as="p" size="base" tone="inherit" class="py-2.5 text-brand-200">{services.extraIntro}</Heading>
+      <ul class="md:col-span-2 md:grid md:grid-cols-2 md:gap-x-6">
+        {services.extra.map((link) => (
+          <li><a href={link.href} class={cn(headingVariants({ size: 'base', tone: 'inverse' }), 'inline-flex min-h-11 items-center underline decoration-transparent underline-offset-[6px] transition-colors hover:decoration-current')}>{link.label}</a></li>
+        ))}
       </ul>
     </div>
   )}

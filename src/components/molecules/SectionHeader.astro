@@ -13,12 +13,12 @@ interface Props {
   class?: string;
 }
 
-const { heading, description, as = 'h2', size = 'xl', tone = 'default', class: className } = Astro.props;
+const { heading, description, as = 'h2', size = '2xl', tone = 'default', class: className } = Astro.props;
 ---
 
 {(heading || description) && (
   <div class={cn('max-w-2xl', className)}>
     {heading && <Heading as={as} size={size} tone={tone}>{heading}</Heading>}
-    {description && <Text tone={tone === 'inverse' ? 'inverse-muted' : 'muted'} class={cn('text-[1.0625rem]', heading && 'mt-4')}>{description}</Text>}
+    {description && <Text size="lg" tone={tone === 'inverse' ? 'inverse-muted' : 'default'} class={cn(heading && 'mt-4 lg:mt-6')}>{description}</Text>}
   </div>
 )}

@@ -2,8 +2,8 @@
 /**
  * Atom: body copy. Use it for every paragraph that isn't a heading.
  *
- * Sizes:  lead (intro under a section heading) · body · sm · xs
- * Tones:  muted (default) · default · subtle · inverse · inverse-muted
+ * Sizes:  lead (intro of a page or a dark section) · lg (intro and card text) · body · sm · xs
+ * Tones:  default (default) · muted · subtle · inverse · inverse-muted
  *
  * `as` takes any element (li, label, figcaption, time, dd, a…), with that element's
  * attributes typed and passed through: <Text as="time" datetime="2026-11-18" size="sm">
@@ -14,7 +14,8 @@ import { cn, cva, type VariantProps } from '../../lib/cn';
 export const textVariants = cva('', {
   variants: {
     size: {
-      lead: 'text-lg leading-relaxed sm:text-xl sm:leading-relaxed',
+      lead: 'text-lg leading-7 sm:text-xl sm:leading-[1.875rem]',
+      lg: 'text-[1.0625rem] leading-7 sm:text-lg sm:leading-7',
       body: 'text-base leading-relaxed',
       sm: 'text-sm leading-relaxed',
       xs: 'text-[0.8125rem] leading-relaxed',
@@ -27,7 +28,7 @@ export const textVariants = cva('', {
       'inverse-muted': 'text-brand-100',
     },
   },
-  defaultVariants: { size: 'body', tone: 'muted' },
+  defaultVariants: { size: 'body', tone: 'default' },
 });
 
 type Props<Tag extends HTMLTag = 'p'> = Omit<Polymorphic<{ as: Tag }>, 'size'> & VariantProps<typeof textVariants>;

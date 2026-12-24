@@ -1,6 +1,5 @@
 ---
 /** Section: open positions, each with a direct way to apply. Positions: Vacatures in Keystatic. */
-import Button from '../atoms/Button.astro';
 import Heading from '../atoms/Heading.astro';
 import Photo from '../atoms/Photo.astro';
 import Section from '../atoms/Section.astro';
@@ -25,26 +24,22 @@ const hasPhoto = !!photo?.src;
 ---
 
 <Section id="werken-bij">
-  <div class={cn('grid gap-8', hasPhoto && 'lg:grid-cols-12 lg:items-center')}>
-    {hasPhoto && (
-      <Photo src={photo!.src} alt={photo!.alt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40rem, 100vw" class="aspect-[4/3] w-full lg:col-span-6 lg:aspect-square" />
-    )}
-    <div class={hasPhoto ? 'lg:col-span-5 lg:col-start-8' : 'max-w-3xl'}>
-      <SectionHeader heading={heading} description={intro} />
-      {vacancies && vacancies.items.length > 0 ? (
-        <ul class="mt-6 border-t border-neutral-300">
-          {vacancies.items.map((job) => (
-            <li class="flex flex-wrap items-center justify-between gap-x-6 border-b border-neutral-300 py-3">
-              <Heading as="h3" size="md">{job}</Heading>
-              <a href={mailHref(email, `Sollicitatie ${job}`)} class={buttonVariants({ variant: 'link' })}>Solliciteer per mail<span class="sr-only"> op {job}</span></a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <Text class="mt-6">Er staan nu geen vacatures open. Een open sollicitatie is altijd welkom via {email}.</Text>
-      )}
-      {vacancies?.note && <Text class="mt-5">{vacancies.note}</Text>}
-      {link?.label && link.href && <Button href={link.href} variant="secondary" class="mt-6 whitespace-normal">{link.label}</Button>}
-    </div>
+  <div class={cn(hasPhoto && 'grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16 xl:grid-cols-[32.5rem_1fr] xl:gap-24')}>
+    <SectionHeader heading={heading} description={intro} />
+    {hasPhoto && <Photo src={photo!.src} alt={photo!.alt} radius="xl" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 44rem, 100vw" class="aspect-[3/2] w-full" />}
   </div>
+  {vacancies && vacancies.items.length > 0 ? (
+    <ul class="mt-8 lg:mt-12">
+      {vacancies.items.map((job) => (
+        <li class="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-neutral-300 py-5 lg:py-7">
+          <Heading as="h3" size="md">{job}</Heading>
+          <a href={mailHref(email, `Sollicitatie ${job}`)} class={buttonVariants({ variant: 'link' })}>Solliciteer per mail<span class="sr-only"> op {job}</span></a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <Text size="lg" class="mt-8">Er staan nu geen vacatures open. Een open sollicitatie is altijd welkom via {email}.</Text>
+  )}
+  {vacancies?.note && <Text size="lg" class="mt-4 max-w-[45rem] lg:mt-10">{vacancies.note}</Text>}
+  {link?.label && link.href && <a href={link.href} class={cn(buttonVariants({ variant: 'link' }), 'mt-4 text-left lg:mt-8')}>{link.label}</a>}
 </Section>

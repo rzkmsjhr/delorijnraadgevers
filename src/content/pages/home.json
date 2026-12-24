@@ -11,19 +11,34 @@
     {
       "discriminant": "hero",
       "value": {
-        "title": "Advies over grond en vastgoed, voor overheden, bedrijven en particulieren",
+        "title": "Advies over grond en vastgoed,\nvoor overheden, bedrijven\nen particulieren",
         "intro": "Onze rentmeesters, taxateurs, juristen en makelaars helpen u bij onder meer taxaties, grondaankoop, onteigening en juridische vragen. In de stad en in het buitengebied.",
         "ctaLabel": "Stel uw vraag",
         "ctaHref": "#contact",
-        "photo": {
-          "src": "src/assets/images/regio/natuurgebied.jpg",
-          "alt": "Herfstboom aan het water in een natuurgebied"
-        }
+        "photos": [
+          {
+            "src": "src/assets/images/regio/natuurgebied.jpg",
+            "alt": "Herfstboom aan het water in een natuurgebied"
+          },
+          {
+            "src": "src/assets/images/regio/zonnepark-snelweg.jpg",
+            "alt": "Zonnepark langs een snelweg, van bovenaf gezien"
+          },
+          {
+            "src": "src/assets/images/regio/woningbouw.jpg",
+            "alt": "Nieuwe woningen in aanbouw achter een bloemrijk veld"
+          },
+          {
+            "src": "src/assets/images/regio/waal-nijmegen.jpg",
+            "alt": "De Waal bij Nijmegen, van bovenaf gezien"
+          }
+        ]
       }
     },
     {
       "discriminant": "services",
       "value": {
+        "label": "Diensten",
         "heading": "Waar kunnen wij u bij helpen?",
         "intro": "Kies het onderwerp dat bij uw vraag past. Twijfelt u? Bel ons, dan zoeken we samen uit wie u het beste kan helpen."
       }
@@ -66,7 +81,7 @@
               }
             ],
             "photo": {
-              "src": "src/assets/images/regio/zonnepark.jpg",
+              "src": "src/assets/images/regio/zonnepark-snelweg.jpg",
               "alt": "Zonnepark langs een snelweg, van bovenaf gezien"
             }
           },
@@ -84,19 +99,34 @@
               }
             ],
             "photo": {
-              "src": "src/assets/images/regio/binnenstad.jpg",
-              "alt": "Daken van woningen in een binnenstad"
+              "src": "src/assets/images/regio/waal-nijmegen.jpg",
+              "alt": "De Waal bij Nijmegen, van bovenaf gezien"
             }
           }
         ]
       }
     },
     {
+      "discriminant": "listings",
+      "value": {
+        "heading": "Actueel aanbod",
+        "intro": "Landelijk vastgoed dat wij verkopen of zoeken voor onze opdrachtgevers."
+      }
+    },
+    {
       "discriminant": "about",
       "value": {
-        "since": "1938",
-        "heading": "Begonnen in het Land van Maas en Waal",
-        "body": "Ons kantoor begon met taxaties voor belastingdoeleinden en ruilverkaveling. Van een eenmanszaak groeide het uit tot een team van taxateurs, adviseurs, juristen, makelaars en gisspecialisten.\n\nWe behandelen niet alleen uw vraag, maar kijken ook of dit wel de juiste vraag is. Waar bent u nu echt mee geholpen? Eerlijk en kwalitatief goed advies is waar wij voor staan.\n\n[Lees meer over ons kantoor](/over-ons/)",
+        "since": "Sinds 1938 · Begonnen in het Land van Maas en Waal",
+        "heading": "Waar bent u nu echt mee geholpen?",
+        "body": "Ons kantoor begon met taxaties voor belastingdoeleinden en ruilverkaveling. Van een eenmanszaak groeide het uit tot een team van taxateurs, adviseurs, juristen, makelaars en gisspecialisten.\n\nWe behandelen niet alleen uw vraag, maar kijken ook of dit wel de juiste vraag is. Eerlijk en kwalitatief goed advies is waar wij voor staan.",
+        "link": {
+          "label": "Lees meer over ons kantoor",
+          "href": "/over-ons/"
+        },
+        "photo": {
+          "src": "src/assets/images/regio/natuurgebied.jpg",
+          "alt": ""
+        },
         "teamHeading": "Uw vraag komt bij een van deze 17 mensen terecht"
       }
     },
@@ -105,13 +135,6 @@
       "value": {
         "heading": "Gecertificeerd en aangesloten bij",
         "intro": "Onze deskundigen zijn gecertificeerd bij VastgoedCert en het NRVT, lid van NVR, NVM en RICS, en aangesloten bij Register DOBS en het LRGD."
-      }
-    },
-    {
-      "discriminant": "listings",
-      "value": {
-        "heading": "Actueel aanbod",
-        "intro": "Landelijk vastgoed dat wij verkopen of zoeken voor onze opdrachtgevers."
       }
     },
     {

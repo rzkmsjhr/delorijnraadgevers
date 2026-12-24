@@ -1,49 +1,65 @@
 ---
 /**
  * Atom: a button. Renders an <a> with `href`, otherwise a <button>.
- * Round ends are reserved for things you press; nothing else on the site is round.
  *
  * Variants:
- *  - primary    orange-red fill: the one main action of a section
- *  - secondary  blue outline, for light backgrounds
- *  - inverse    white outline, for dark backgrounds
- *  - link       underlined text, no box
+ *  - primary       orange-red fill: the one main action of a section
+ *  - secondary     blue outline, for light backgrounds
+ *  - link          text without a box, for light backgrounds
+ *  - link-inverse  the same for dark backgrounds
+ *
+ * `arrow` marks the way to the contact form (header, hero, submit). Nothing else gets one,
+ * so the arrow keeps meaning something. It is white, so it only works on `primary`.
  */
 import type { HTMLAttributes } from 'astro/types';
+import arrow20 from '../../assets/icons/arrow-up-right-20.svg';
+import arrow24 from '../../assets/icons/arrow-up-right-24.svg';
 import { cn, cva, type VariantProps } from '../../lib/cn';
 
 // Exported so it sits next to buttonVariants: Astro hoists exports out of the frontmatter.
-export const boxed: ('primary' | 'secondary' | 'inverse')[] = ['primary', 'secondary', 'inverse'];
+export const boxed: ('primary' | 'secondary')[] = ['primary', 'secondary'];
+export const textLink = 'min-h-11 font-semibold underline decoration-transparent underline-offset-4 hover:decoration-current';
 
 export const buttonVariants = cva('inline-flex items-center justify-center text-center transition-colors', {
   variants: {
     variant: {
       primary: 'text-white bg-action-600 hover:bg-action-700 active:bg-action-800 aria-disabled:bg-neutral-500',
       secondary: 'text-brand-700 bg-white border border-brand-600 hover:bg-brand-50 active:bg-brand-100',
-      inverse: 'text-white border border-white/70 hover:bg-white hover:text-brand-900 active:bg-brand-100',
-      link: 'min-h-11 font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700 active:text-brand-900',
+      link: `${textLink} text-brand-700 hover:text-brand-900`,
+      'link-inverse': `${textLink} text-white`,
     },
-    size: { sm: '', md: '' },
+    size: { sm: '', md: '', lg: '' },
+    arrow: { true: 'gap-2', false: '' },
     block: { true: 'w-full', false: '' },
   },
   // Size only applies to boxed buttons; a link keeps the surrounding text rhythm.
   compoundVariants: [
     { variant: boxed, class: 'rounded-full font-semibold whitespace-nowrap' },
-    { variant: boxed, size: 'sm', class: 'min-h-11 px-4 text-[0.9375rem]' },
-    { variant: boxed, size: 'md', class: 'min-h-13 px-7 text-base' },
+    { variant: boxed, size: 'sm', class: 'min-h-11 px-4 text-base' },
+    { variant: boxed, size: 'md', class: 'min-h-12 px-6 text-base' },
+    { variant: boxed, size: 'md', arrow: true, class: 'px-4' },
+    { variant: boxed, size: 'lg', class: 'min-h-15 px-6 text-lg' },
   ],
-  defaultVariants: { variant: 'primary', size: 'md', block: false },
+  defaultVariants: { variant: 'primary', size: 'md', arrow: false, block: false },
 });
 
 type Shared = VariantProps<typeof buttonVariants> & { class?: string };
 type Props = Shared &
   (({ href: string } & Omit<HTMLAttributes<'a'>, 'class'>) | ({ href?: undefined } & Omit<HTMLAttributes<'button'>, 'class'>));
 
-const { href, variant, size, block, type = 'button', class: className, ...rest } = Astro.props as Shared & {
+const { href, variant, size, arrow, block, type = 'button', class: className, ...rest } = Astro.props as Shared & {
   href?: string;
   type?: 'button' | 'submit';
 } & Record<string, unknown>;
-const classes = cn(buttonVariants({ variant, size, block }), className);
+const classes = cn(buttonVariants({ variant, size, arrow, block }), className);
+const icon = size === 'lg' ? arrow24 : arrow20;
+const Tag = href ? 'a' : 'button';
 ---
 
-{href ? <a href={href} class={classes} {...rest}><slot /></a> : <button type={type} class={classes} {...rest}><slot /></button>}
+<Tag href={href} type={href ? undefined : type} class={classes} {...rest}>
+  {arrow ? (
+    <><span data-label><slot /></span><img src={icon.src} alt="" width={icon.width} height={icon.height} /></>
+  ) : (
+    <slot />
+  )}
+</Tag>

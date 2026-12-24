@@ -110,11 +110,21 @@ export default config({
             hero: {
               label: 'Opening homepage',
               schema: fields.object({
-                title: fields.text({ label: 'Titel (H1)', validation: { isRequired: true } }),
+                title: fields.text({
+                  label: 'Titel (H1)',
+                  description: 'Een nieuwe regel hier is ook een nieuwe regel op een breed scherm.',
+                  multiline: true,
+                  validation: { isRequired: true },
+                }),
                 intro: fields.text({ label: 'Inleiding', multiline: true }),
                 ctaLabel: fields.text({ label: 'Tekst op de knop' }),
                 ctaHref: fields.text({ label: 'Link van de knop' }),
-                photo: photoField('Foto'),
+                photos: fields.array(photoField('Foto'), {
+                  label: 'Foto\u2019s',
+                  description: 'Precies vier. Ze komen in deze volgorde groot in beeld.',
+                  itemLabel: (props) => props.fields.alt.value || 'Foto',
+                  validation: { length: { min: 4, max: 4 } },
+                }),
               }),
             },
             pageHeader: {
@@ -132,6 +142,7 @@ export default config({
             services: {
               label: 'Diensten',
               schema: fields.object({
+                label: fields.text({ label: 'Woord naast de kop (optioneel)' }),
                 heading: fields.text({ label: 'Kop' }),
                 intro: fields.text({
                   label: 'Inleiding',
@@ -160,11 +171,13 @@ export default config({
               }),
             },
             about: {
-              label: 'Sinds 1938 en het team',
+              label: 'Over ons en het team',
               schema: fields.object({
-                since: fields.text({ label: 'Jaartal' }),
+                since: fields.text({ label: 'Regel boven de kop', description: 'Bijvoorbeeld sinds wanneer en waar.' }),
                 heading: fields.text({ label: 'Kop' }),
-                body: fields.text({ label: 'Tekst', description: markdownHint, multiline: true }),
+                body: fields.text({ label: 'Tekst', description: `Elke alinea wordt een kolom. ${markdownHint}`, multiline: true }),
+                link: fields.object(linkFields, { label: 'Link naar meer informatie' }),
+                photo: photoField('Foto op de achtergrond'),
                 teamHeading: fields.text({ label: 'Kop boven de teamfoto\u2019s' }),
               }),
             },
@@ -370,6 +383,20 @@ export default config({
           },
           { label: 'Header CTA Button' }
         ),
+        footerPhoto: fields.pathReference({
+          label: 'Voettekst: foto in de vorm van het logo',
+          description: 'Bijna vierkant, minstens 665 pixels breed.',
+          pattern: 'src/assets/images/{regio,kantoor}/*',
+        }),
+        footerPeople: fields.multiRelationship({
+          label: 'Voettekst: gezichten',
+          description: 'Een paar medewerkers met een foto.',
+          collection: 'team',
+        }),
+        footerHeading: fields.text({
+          label: 'Voettekst: zin boven de link naar het formulier',
+          description: 'Noemt deze zin een aantal medewerkers, pas het dan aan als het team verandert.',
+        }),
         footerNotice: fields.text({
           label: 'Footer Copyright & Notice',
           defaultValue: 'De Lorijn raadgevers',
@@ -384,6 +411,7 @@ export default config({
         groups: fields.array(
           fields.object({
             title: fields.text({ label: 'Groep' }),
+            photo: photoField('Foto'),
             items: fields.array(
               fields.object({
                 title: fields.text({ label: 'Dienst' }),

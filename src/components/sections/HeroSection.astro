@@ -1,53 +1,205 @@
 ---
 /**
- * Section: homepage opening. What De Lorijn does and for whom, with the two ways to
- * get in touch. From `lg` up the photo runs to the edge of the window behind a parcel cut.
- * On load the headline rises word by word while the photo opens along that cut.
+ * Section: homepage opening. What De Lorijn does and for whom, with one button to the form.
+ *
+ * On a wide screen it opens as centred text with four loose photos around it. The text
+ * then moves to the left while the photos come together as one large photo with three
+ * small ones, and each photo is the large one once (src/scripts/hero.ts). On phones and
+ * tablets the photos are below the text and start in that second arrangement.
  */
 import Button from '../atoms/Button.astro';
 import Container from '../atoms/Container.astro';
 import Heading from '../atoms/Heading.astro';
 import Photo from '../atoms/Photo.astro';
 import Text from '../atoms/Text.astro';
-import { telHref } from '../../lib/contact';
-import { getSiteSettings } from '../../lib/keystatic';
+import stopIcon from '../../assets/icons/stop-20.svg';
+import { findImage } from '../../lib/images';
 
 interface Props {
   title: string;
   intro?: string;
   ctaLabel?: string;
   ctaHref?: string;
-  photo?: { src: string | null; alt: string };
+  photos?: Array<{ src: string | null; alt: string }>;
 }
 
-const { title, intro, ctaLabel, ctaHref, photo } = Astro.props;
-const phone = (await getSiteSettings())?.contactPhone;
+const { title, intro, ctaLabel, ctaHref, photos = [] } = Astro.props;
+const shown = photos
+  .slice(0, 4)
+  .map((photo) => ({ ...photo, image: findImage(photo.src) }))
+  .filter(({ image }) => image);
 ---
 
-<section class="relative bg-white lg:flex lg:min-h-[min(46rem,calc(100svh-5rem))] lg:items-center">
-  <Container class="relative py-9 sm:py-14 lg:py-16">
-    <div class="lg:w-[53%] lg:pr-10">
-      <Heading as="h1" size="display" class="rise-words">
-        {title.split(' ').map((word) => <><span><span>{word}</span></span>{' '}</>)}
-      </Heading>
-      {intro && <Text size="lead" class="mt-5 max-w-xl lg:mt-7">{intro}</Text>}
-      <div class="mt-7 flex flex-wrap gap-3 lg:mt-9">
-        {ctaLabel && ctaHref && <Button href={ctaHref}>{ctaLabel}</Button>}
-        {phone && <Button href={telHref(phone)} variant="secondary">Bel {phone}</Button>}
-      </div>
-    </div>
+<section data-hero class="relative overflow-clip bg-brand-25">
+  <Container class="flex flex-col items-start pb-10 pt-9 sm:pt-14 lg:min-h-[46.75rem] lg:justify-center lg:py-10 opening:items-center opening:justify-start opening:pt-52 opening:text-center">
+    {/* z-10: the photos pass behind the text and the button. */}
+    {/* The line breaks from the CMS are for the centred opening. Elsewhere the text breaks where it needs to. */}
+    <Heading as="h1" size="2xl" data-hero-text class="relative z-10 max-w-[40rem] lg:w-[calc(50%-3rem)] lg:max-w-none lg:text-wrap lg:max-xl:text-[2.75rem] opening:w-auto opening:whitespace-pre-line">{title}</Heading>
+    {intro && <Text size="lead" data-hero-text class="relative z-10 mt-5 max-w-[34rem] lg:mt-6 lg:w-[calc(50%-3rem)] lg:max-w-none opening:mt-7 opening:w-[34rem] xl:opening:w-[42.5rem]">{intro}</Text>}
+    {ctaLabel && ctaHref && <Button href={ctaHref} size="lg" arrow data-hero-cta class="relative z-10 mt-8 opening:mt-10">{ctaLabel}</Button>}
   </Container>
-  {photo?.src && (
-    <div class="parcel-start land-open h-56 overflow-clip sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[47%]">
-      {/* Taller than its frame, so there is photo left to show while it drifts. */}
-      <Photo
-        src={photo.src}
-        alt={photo.alt}
-        priority
-        widths={[640, 960, 1280, 1600, 2300]}
-        sizes="(min-width: 1024px) 80vw, 100vw"
-        class="land-drift -mt-[5%] block h-[112%] w-full object-[78%_50%]"
-      />
+  {shown.length > 0 && (
+    <div class="mx-auto w-full max-w-[82rem] px-4 pb-14 sm:px-8 lg:contents">
+      <div data-hero-photos role="group" aria-label="Foto's van het werkgebied">
+        {/* Buttons without JavaScript would do nothing, so the script turns them on. */}
+        {shown.map(({ src, alt, image }, i) => (
+          <button type="button" disabled autocomplete="off" data-photo data-slot={i === 0 ? 'big' : i - 1} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span data-frame style={`--ratio:${image!.width / image!.height}`}>
+              <Photo src={src} alt={alt} priority={i === 0} eager widths={[480, 800, 1200, 1600]} sizes="(min-width: 1024px) 62rem, (min-width: 640px) 56rem, 40rem" />
+            </span>
+          </button>
+        ))}
+        <button type="button" data-hero-stop hidden class="size-11 place-items-center rounded-full bg-white grid hover:bg-brand-50 active:bg-brand-100">
+          <span class="sr-only">Fotowissel stoppen</span>
+          <img src={stopIcon.src} alt="" width={stopIcon.width} height={stopIcon.height} />
+        </button>
+      </div>
     </div>
   )}
 </section>
+
+<style>
+  /*
+   * One large photo with a row of three below it. From 64rem the frame is the whole section.
+   * Photos get their place with `translate`: moving them with left and top would count as
+   * layout shift (CLS) every time the photo changes.
+   */
+  [data-hero-photos] {
+    --gap: 0.75rem;
+    --big: 18rem;
+    --small: 4.75rem;
+    --x: 0cqw;
+    --y: 0rem;
+    --w: 100cqw;
+    --thumb: calc((var(--w) - 2 * var(--gap)) / 3);
+    container-type: inline-size;
+    position: relative;
+    height: calc(var(--big) + var(--gap) + var(--small));
+
+    @media (min-width: 40rem) {
+      --gap: 1rem;
+      --big: 28rem;
+      --small: 8rem;
+    }
+    @media (min-width: 64rem) {
+      --big: 33.5rem;
+      --small: 7.5rem;
+      --x: 50cqw;
+      --y: 2.5rem;
+      --w: calc(min(100cqw, 82rem) / 2 - 3rem);
+      position: absolute;
+      inset: 0;
+      height: auto;
+      pointer-events: none;
+    }
+  }
+
+  [data-photo],
+  [data-hero-stop] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: auto;
+  }
+
+  [data-photo] {
+    width: var(--thumb);
+    height: var(--small);
+    translate: calc(var(--x) + var(--column) * (var(--thumb) + var(--gap))) calc(var(--y) + var(--big) + var(--gap));
+    border-radius: 0.625rem;
+    touch-action: pan-y;
+
+    &[data-slot='0'] {
+      --column: 0;
+    }
+    &[data-slot='1'] {
+      --column: 1;
+    }
+    &[data-slot='2'] {
+      --column: 2;
+    }
+    &[data-slot='big'] {
+      width: var(--w);
+      height: var(--big);
+      translate: var(--x) var(--y);
+    }
+    &:disabled {
+      cursor: default;
+    }
+    &:not([data-slot='big'], :disabled):hover {
+      outline: 2px solid var(--color-brand-600);
+      outline-offset: 2px;
+    }
+    &:focus-visible {
+      outline: 3px solid var(--color-brand-600);
+      outline-offset: 3px;
+      z-index: 1;
+    }
+  }
+
+  /*
+   * The frame crops the photo. The photo itself always has its own proportions and just
+   * covers the frame, so the script can move from one crop to another without distorting it.
+   */
+  [data-frame] {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    container-type: size;
+
+    & :global(img) {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: max(100cqw, 100cqh * var(--ratio));
+      max-width: none;
+      height: auto;
+      aspect-ratio: var(--ratio);
+      translate: calc(50cqw - 50%) calc(50cqh - 50%);
+      user-select: none;
+    }
+  }
+  [data-moving] [data-frame] {
+    overflow: visible;
+  }
+
+  [data-hero-stop] {
+    translate: calc(var(--x) + var(--w) - 3.5rem) calc(var(--y) + var(--big) - 3.5rem);
+    z-index: 2;
+  }
+
+  /* The loose photos of the opening, sized with the window. Same condition as the `opening` variant. */
+  @media (min-width: 64rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-hero]:not([data-open]) [data-photo] {
+      height: auto;
+
+      &:nth-child(1) {
+        --size: clamp(8rem, 15.5cqw, 17rem);
+        width: var(--size);
+        aspect-ratio: 223 / 207;
+        translate: calc(96.6cqw - var(--size)) 3.125rem;
+      }
+      &:nth-child(2) {
+        --size: min(17.8cqw, 19rem);
+        width: var(--size);
+        aspect-ratio: 256 / 219;
+        translate: calc(95.7cqw - var(--size)) 30.2rem;
+      }
+      &:nth-child(3) {
+        width: min(13.9cqw, 15rem);
+        aspect-ratio: 1;
+        translate: 2.5cqw 2.9rem;
+      }
+      &:nth-child(4) {
+        width: min(12.6cqw, 14rem);
+        aspect-ratio: 181 / 224;
+        translate: 8.8cqw 27.35rem;
+      }
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/hero';
+</script>

@@ -16,7 +16,8 @@ function setup(form: HTMLFormElement) {
   const mailLink = byId('contact-mail') as HTMLAnchorElement;
   const sent = byId('contact-sent');
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const buttonText = button.textContent;
+  const buttonLabel = button.querySelector('[data-label]') ?? button;
+  const buttonText = buttonLabel.textContent;
   const fields = [...form.querySelectorAll<Field>('[data-error]')];
 
   // Our own messages replace the browser's, but only once this script runs.
@@ -60,7 +61,7 @@ function setup(form: HTMLFormElement) {
 
   function setBusy(busy: boolean) {
     button.setAttribute('aria-disabled', String(busy));
-    button.textContent = busy ? 'Bezig met versturen' : buttonText;
+    buttonLabel.textContent = busy ? 'Bezig met versturen' : buttonText;
     if (busy) status.textContent = 'Uw bericht wordt verstuurd.';
   }
 

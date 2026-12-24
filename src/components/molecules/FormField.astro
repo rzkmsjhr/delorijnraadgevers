@@ -4,6 +4,9 @@
  * `data-error` holds the id of the error text. src/scripts/contact-form.ts adds that id
  * to aria-describedby only while the field is invalid.
  */
+import chevron from '../../assets/icons/chevron-down-20.svg';
+import { cn } from '../../lib/cn';
+
 interface Props {
   id: string;
   name: string;
@@ -21,7 +24,7 @@ interface Props {
 const { id, name, label, type = 'text', required = false, hint, error, autocomplete, maxlength, options = [], class: className } = Astro.props;
 
 const control =
-  'block w-full rounded-sm border border-neutral-500 bg-white px-3.5 py-3 text-base text-neutral-900 hover:border-brand-600 aria-invalid:border-danger-700 aria-invalid:border-2';
+  'block w-full rounded-lg border border-neutral-400 bg-white px-3.5 py-3 text-base text-brand-900 transition-colors hover:border-brand-600 aria-invalid:border-danger-700 aria-invalid:border-2';
 const shared = {
   id,
   name,
@@ -34,17 +37,20 @@ const shared = {
 ---
 
 <div class={className}>
-  <label for={id} class="mb-1.5 block font-semibold text-neutral-900">
-    {label}{!required && <span class="font-normal text-neutral-500"> (niet verplicht)</span>}
+  <label for={id} class="mb-1.5 block text-brand-900">
+    {label}{!required && ' (niet verplicht)'}
   </label>
   {hint && <p id={`${id}-hint`} class="mb-1.5 text-sm text-neutral-600">{hint}</p>}
   {type === 'textarea' ? (
-    <textarea {...shared} rows="5" class={control}></textarea>
+    <textarea {...shared} rows="5" class={cn(control, 'min-h-34')}></textarea>
   ) : type === 'select' ? (
-    <select {...shared} class={control}>
-      <option value="">Kies een onderwerp</option>
-      {options.map((option) => <option value={option}>{option}</option>)}
-    </select>
+    <div class="relative">
+      <select {...shared} class={cn(control, 'appearance-none pr-11 has-[option[value=""]:checked]:text-neutral-500')}>
+        <option value="">Kies een onderwerp</option>
+        {options.map((option) => <option value={option}>{option}</option>)}
+      </select>
+      <img src={chevron.src} alt="" width={chevron.width} height={chevron.height} class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+    </div>
   ) : (
     <input {...shared} type={type} class={control} />
   )}

@@ -27,7 +27,8 @@
   --color-neutral-900: #17202a;
   --color-neutral-950: #0d141b;
 
-  /* Brand: the blue of the De Lorijn wordmark (600). Headings, links, dark sections. */
+  /* Brand: the blue of the De Lorijn wordmark (600). Headings, links, dark sections. 25 is the page background. */
+  --color-brand-25: #f7fafd;
   --color-brand-50: #f0f5fa;
   --color-brand-100: #dfeaf4;
   --color-brand-200: #bdd3e7;
@@ -40,13 +41,18 @@
   --color-brand-900: #0c2f53;
   --color-brand-950: #081f38;
 
+  /* Night: the three stacked service cards, each a step darker than the section behind them (brand-900). */
+  --color-night-1: #092542;
+  --color-night-2: #061a30;
+  --color-night-3: #101828;
+
   /*
    * Action: the orange-red of the logo, for buttons only. The logo colour itself
    * (#e7411e) reaches 4.06:1 under white text, so buttons use the shade just below it.
    */
   --color-action-500: #e7411e;
   --color-action-600: #d43a18;
-  --color-action-700: #b32f12;
+  --color-action-700: #ae2f12;
   --color-action-800: #8f260f;
 
   /* Status colors */
@@ -90,16 +96,32 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/*
+ * The homepage as it opens: centred text with loose photos around it. It only applies
+ * where src/scripts/hero.ts can move everything into place afterwards. Phones, visitors
+ * who asked for less motion and browsers without JavaScript get the end state at once.
+ */
+@custom-variant opening {
+  @media (min-width: 64rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-hero]:not([data-open]) & {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light;
-    /* Horizontal run of the slanted "parcel" edge used on photos (see DESIGN.md, Motif). */
-    --parcel: clamp(1.25rem, 5vw, 5rem);
+    /* Height of the sticky site header. Sticky content and anchors stop below it. */
+    --header-height: 4rem;
+    @media (min-width: 64rem) {
+      --header-height: 5.25rem;
+    }
     accent-color: var(--color-brand-600);
   }
 
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: var(--header-height);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -109,7 +131,7 @@
   }
 
   body {
-    @apply font-sans antialiased text-neutral-700 bg-white selection:bg-brand-600 selection:text-white;
+    @apply font-sans antialiased text-neutral-700 bg-brand-25 selection:bg-brand-600 selection:text-white;
   }
 
   h1,
@@ -150,22 +172,7 @@
 }
 
 /*
- * Parcel cuts: photos end in one slanted line, like the long plots between the dikes
- * in the Betuwe. Only photos and the space next to them use these.
- */
-@utility parcel-start {
-  clip-path: polygon(var(--parcel) 0, 100% 0, 100% 100%, 0 100%);
-}
-@utility parcel-end {
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--parcel)) 100%, 0 100%);
-}
-@utility parcel-both {
-  clip-path: polygon(var(--parcel) 0, 100% 0, calc(100% - var(--parcel)) 100%, 0 100%);
-}
-
-/*
- * Motion (DESIGN.md, Motion). Two gestures: land opens along the parcel line, and large
- * type rises from its baseline. Each effect is only declared for visitors who accept
+ * Motion (DESIGN.md, Motion). Each effect is only declared for visitors who accept
  * motion, and scroll effects only where the browser runs them natively. Everywhere else
  * the page is simply in its final state.
  * Scroll effects use separate animation-* properties: next to the `animation` shorthand,
@@ -183,17 +190,10 @@
 
 @keyframes open-from-right {
   from {
-    clip-path: polygon(100% 0, 100% 0, 100% 100%, calc(100% - var(--parcel)) 100%);
+    clip-path: inset(12% 0 12% 45% round 0.625rem);
   }
-}
-@keyframes open-from-left {
-  from {
-    clip-path: polygon(0 0, var(--parcel) 0, 0 100%, 0 100%);
-  }
-}
-@keyframes rise {
-  from {
-    translate: 0 var(--rise-from, 115%);
+  to {
+    clip-path: inset(0 round 0.625rem);
   }
 }
 @keyframes settle {
@@ -202,119 +202,32 @@
     translate: 0 1.5rem;
   }
 }
-@keyframes drift {
-  to {
-    translate: 0 10%;
-  }
-}
 
-/* Photo at the top of a page: opens once, when the page loads. */
+/* Photo at the top of a page: grows to its full size once, when the page loads, like the photos on the homepage. */
 @utility land-open {
   @media (prefers-reduced-motion: no-preference) {
-    animation: open-from-right 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: open-from-right 0.7s ease-in-out backwards;
   }
 }
 
-/* Photo further down: opens while it scrolls into view. Combine with parcel-end or parcel-both. */
-@utility land-open-scroll {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      animation-name: open-from-left;
-      animation-timing-function: ease-out;
-      animation-fill-mode: backwards;
-      animation-timeline: view();
-      animation-range: entry 15% cover 38%;
-    }
+/*
+ * Cards that slide over each other: each one sticks below the header until the next
+ * covers it. Only on windows tall enough to show a whole card, because the bottom of a
+ * taller card could not be reached. A covered card comes to the front when the keyboard
+ * focus moves into it.
+ */
+@utility stack-card {
+  position: relative;
+  @media (min-width: 64rem) and (min-height: 48rem) {
+    position: sticky;
+    top: calc(var(--header-height) + 1.75rem);
   }
-}
-
-/* Photo inside a clipped frame that moves slower than the page. */
-@utility land-drift {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-      animation-name: drift;
-      animation-timing-function: linear;
-      animation-fill-mode: forwards;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
+  @media (min-width: 80rem) and (min-height: 40rem) {
+    position: sticky;
+    top: calc(var(--header-height) + 1.75rem);
   }
-}
-
-/* Large type, one <span><span>word</span></span> per word. The outer span is the mask. */
-@utility rise-words {
-  & > span {
-    display: inline-block;
-    overflow: clip;
-    /* Room for descenders inside the mask, without changing the line height. */
-    padding-bottom: 0.2em;
-    margin-bottom: -0.2em;
-  }
-  & > span > span {
-    display: inline-block;
-    @media (prefers-reduced-motion: no-preference) {
-      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-      animation-delay: 0.36s;
-    }
-  }
-  & > span:nth-child(1) > span {
-    animation-delay: 0s;
-  }
-  & > span:nth-child(2) > span {
-    animation-delay: 0.045s;
-  }
-  & > span:nth-child(3) > span {
-    animation-delay: 0.09s;
-  }
-  & > span:nth-child(4) > span {
-    animation-delay: 0.135s;
-  }
-  & > span:nth-child(5) > span {
-    animation-delay: 0.18s;
-  }
-  & > span:nth-child(6) > span {
-    animation-delay: 0.225s;
-  }
-  & > span:nth-child(7) > span {
-    animation-delay: 0.27s;
-  }
-  & > span:nth-child(8) > span {
-    animation-delay: 0.315s;
-  }
-}
-
-/* The same rise for the digits of the founding year, tied to scrolling. */
-@utility rise-digits {
-  view-timeline: --digits;
-  /* The line box is shorter than the digits, so the masks need extra room and the digits a longer way to go. */
-  --rise-from: 160%;
-  white-space: nowrap;
-  & > span {
-    display: inline-block;
-    overflow: clip;
-    padding-block: 0.2em;
-    margin-block: -0.2em;
-  }
-  & > span > span {
-    display: inline-block;
-    @media (prefers-reduced-motion: no-preference) {
-      @supports ((animation-timeline: view()) and (animation-range: entry)) {
-        animation-name: rise;
-        animation-timing-function: ease-out;
-        animation-fill-mode: backwards;
-        animation-timeline: --digits;
-        animation-range: entry 20% cover 32%;
-      }
-    }
-  }
-  & > span:nth-child(2) > span {
-    animation-range: entry 35% cover 35%;
-  }
-  & > span:nth-child(3) > span {
-    animation-range: entry 50% cover 38%;
-  }
-  & > span:nth-child(4) > span {
-    animation-range: entry 65% cover 41%;
+  &:has(:focus-visible) {
+    z-index: 1;
   }
 }
 
@@ -348,47 +261,6 @@
   }
 }
 
-/* A row whose hover colour is drawn in along the parcel line. */
-@utility parcel-hover {
-  isolation: isolate;
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-color: var(--color-brand-50);
-    clip-path: polygon(0 0, 0 0, calc(-1 * var(--parcel)) 100%, 0 100%);
-    @media (prefers-reduced-motion: no-preference) {
-      transition: clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-  }
-  &:focus-within::before {
-    clip-path: polygon(0 0, calc(100% + var(--parcel)) 0, 100% 100%, 0 100%);
-  }
-  @media (hover: hover) {
-    &:hover::before {
-      clip-path: polygon(0 0, calc(100% + var(--parcel)) 0, 100% 100%, 0 100%);
-    }
-  }
-}
-
-/*
- * Client groups: pointing at a photo or the text below it gives that plot more room.
- * Photos carry data-plot-photo, texts data-plot-text, both with the same number.
- */
-@utility plots {
-  @media (hover: hover) and (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-    & [data-plot-photo] {
-      transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    &:has([data-plot-photo='1']:hover, [data-plot-text='1']:is(:hover, :focus-within)) [data-plot-photo='1'],
-    &:has([data-plot-photo='2']:hover, [data-plot-text='2']:is(:hover, :focus-within)) [data-plot-photo='2'],
-    &:has([data-plot-photo='3']:hover, [data-plot-text='3']:is(:hover, :focus-within)) [data-plot-photo='3'] {
-      flex-grow: 1.45;
-    }
-  }
-}
-
 /*
  * Long-form CMS text: @tailwindcss/typography's `prose`, plus
  * `prose-tokens`, which points its colors at our tokens instead of the plugin's
@@ -415,7 +287,7 @@
   --tw-prose-th-borders: var(--color-neutral-300);
   --tw-prose-td-borders: var(--color-neutral-200);
 
-  --tw-prose-invert-body: var(--color-neutral-300);
+  --tw-prose-invert-body: var(--color-white);
   --tw-prose-invert-headings: var(--color-white);
   --tw-prose-invert-lead: var(--color-neutral-400);
   --tw-prose-invert-links: var(--color-brand-300);

@@ -10,7 +10,6 @@ import Text from '../atoms/Text.astro';
 import Turnstile from '../atoms/Turnstile.astro';
 import ContactDetails from '../molecules/ContactDetails.astro';
 import FormField from '../molecules/FormField.astro';
-import SectionHeader from '../molecules/SectionHeader.astro';
 import { mailHref, telHref } from '../../lib/contact';
 import { getServices, getSiteSettings } from '../../lib/keystatic';
 
@@ -32,18 +31,20 @@ const subjects = [
 const inlineLink = 'font-semibold text-brand-700 underline underline-offset-4';
 ---
 
-<Section id="contact" tone="inverse">
-  <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
-    <div class="lg:col-span-5">
-      <SectionHeader heading={heading} description={intro} tone="inverse" class="mb-8 lg:mb-12" />
+{/* No extra room at the end: the form is on the right, and the footer photo is on the left. */}
+<Section id="contact" tone="inverse" spacing="snug" class="lg:last-of-type:pb-24">
+  <div class="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-12 xl:grid-cols-[30rem_1fr] xl:gap-24">
+    <div>
+      {heading && <Heading size="display" tone="inverse">{heading}</Heading>}
+      {intro && <Text size="lead" tone="inverse-muted" class="mb-8 mt-4 max-w-[30rem] lg:mt-8">{intro}</Text>}
       <ContactDetails />
     </div>
 
-    <div data-surface="light" class="-mx-4 bg-white px-4 py-8 text-neutral-700 sm:mx-0 sm:p-10 lg:col-span-6 lg:col-start-7">
+    <div data-surface="light" class="-mx-2 self-start rounded-2xl bg-white px-4 py-6 text-neutral-700 sm:mx-0 sm:rounded-3xl sm:p-10 xl:p-12">
       <noscript>
         <p class="mb-6">Voor dit formulier is JavaScript nodig. Mail ons op {email} of bel {phone}.</p>
       </noscript>
-      <form id="contact-form" action="/api/contact" method="post" data-email={email} class="grid gap-5 sm:grid-cols-2">
+      <form id="contact-form" action="/api/contact" method="post" data-email={email} class="grid gap-4 sm:grid-cols-2">
         <FormField id="contact-name" name="name" label="Naam" required autocomplete="name" maxlength={120} error="Vul uw naam in." class="sm:col-span-2" />
         <FormField id="contact-email" name="email" type="email" label="E-mailadres" required autocomplete="email" maxlength={200} error="Vul een e-mailadres in, bijvoorbeeld naam@voorbeeld.nl." />
         <FormField id="contact-phone" name="phone" type="tel" label="Telefoon" autocomplete="tel" maxlength={40} />
@@ -56,7 +57,7 @@ const inlineLink = 'font-semibold text-brand-700 underline underline-offset-4';
         </div>
         <Turnstile class="sm:col-span-2" />
         <div class="sm:col-span-2">
-          <Button type="submit" class="w-full sm:w-auto">Verstuur uw vraag</Button>
+          <Button type="submit" arrow class="w-full sm:w-auto">Verstuur uw vraag</Button>
           <Text size="sm" class="mt-4">
             Wij gebruiken uw gegevens om uw vraag te beantwoorden. Lees onze <a href="/privacyverklaring/" class={inlineLink}>privacyverklaring</a>.
           </Text>
@@ -66,7 +67,7 @@ const inlineLink = 'font-semibold text-brand-700 underline underline-offset-4';
       {/* The one live region of the form. Everything it says is also visible in the form itself. */}
       <p id="contact-status" role="status" class="sr-only"></p>
 
-      <div id="contact-failed" hidden class="mt-4 border border-danger-700 bg-danger-50 p-5">
+      <div id="contact-failed" hidden class="mt-4 rounded-lg border border-danger-700 bg-danger-50 p-5">
         <p class="font-semibold text-danger-800">Uw bericht is niet verstuurd</p>
         <p id="contact-failed-reason" class="mt-1"></p>
         <p class="mt-3">

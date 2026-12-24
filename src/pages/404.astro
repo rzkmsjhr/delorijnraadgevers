@@ -3,11 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import Button from '../components/atoms/Button.astro';
 import ServicesSection from '../components/sections/ServicesSection.astro';
 import PageHeaderSection from '../components/sections/PageHeaderSection.astro';
-import Container from '../components/atoms/Container.astro';
 ---
 
 <Layout title="Pagina niet gevonden | De Lorijn raadgevers" noindex>
-  <PageHeaderSection title="Deze pagina bestaat niet (meer)" intro="Misschien is de link verouderd. Hieronder vindt u al onze diensten, of ga naar de homepage." />
-  <Container class="pt-8"><Button href="/" variant="secondary">Naar de homepage</Button></Container>
+  <PageHeaderSection title="Deze pagina bestaat niet (meer)" intro="Misschien is de link verouderd. Hieronder vindt u al onze diensten, of ga naar de homepage.">
+    <Button href="/" variant="secondary">Naar de homepage</Button>
+  </PageHeaderSection>
   <ServicesSection heading="Onze diensten" />
 </Layout>

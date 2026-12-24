@@ -2,6 +2,10 @@
   "groups": [
     {
       "title": "Waarde, aankoop en bezit",
+      "photo": {
+        "src": "src/assets/images/regio/akker-ooijpolder.jpg",
+        "alt": "Akker in de Ooijpolder onder een blauwe lucht"
+      },
       "items": [
         {
           "title": "Taxaties",
@@ -22,6 +26,10 @@
     },
     {
       "title": "Grond voor nieuwe plannen",
+      "photo": {
+        "src": "src/assets/images/regio/woningbouw.jpg",
+        "alt": "Nieuwe woningen in aanbouw achter een bloemrijk veld"
+      },
       "items": [
         {
           "title": "Grondverwerving",
@@ -42,6 +50,10 @@
     },
     {
       "title": "Rechten en schade",
+      "photo": {
+        "src": "src/assets/images/regio/waal-nijmegen.jpg",
+        "alt": "De Waal bij Nijmegen, van bovenaf gezien"
+      },
       "items": [
         {
           "title": "Onteigening",

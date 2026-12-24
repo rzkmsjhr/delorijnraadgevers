@@ -3,38 +3,44 @@
  * Atom: the outer shell of every page section. It sets the background tone and the
  * vertical rhythm, and wraps its content in a Container (`width="bleed"` skips that).
  *
- * Tones:    default (white) · muted (brand-50) · inverse (brand-900, sets data-surface="dark")
- * Spacing:  none · md (text blocks) · lg (default) · xl (the sections that carry a page)
+ * Tones:    default (page background) · tint (brand-100) · inverse (brand-900, sets data-surface="dark")
+ * Spacing:  none · md (text blocks) · snug (team and contact) · lg (default)
+ *
+ * The photo in the footer reaches over the last section of a page, so that one gets more
+ * room at the bottom on wide screens. Other attributes are passed to the element.
+ *
+ * Two `default` sections in a row share a background, so the second one starts higher up.
  */
+import type { HTMLAttributes } from 'astro/types';
 import Container from './Container.astro';
 import { cn, cva, type VariantProps } from '../../lib/cn';
 
-export const sectionVariants = cva('', {
+export const sectionVariants = cva('lg:last-of-type:pb-60', {
   variants: {
     tone: {
-      default: 'bg-white',
-      muted: 'bg-brand-50',
+      default: 'bg-brand-25',
+      tint: 'bg-brand-100',
       inverse: 'bg-brand-900 text-white',
     },
     spacing: {
       none: '',
       md: 'py-8 lg:py-12',
-      lg: 'py-14 lg:py-24',
-      xl: 'py-16 lg:py-32',
+      snug: 'py-12 sm:py-16 lg:py-24',
+      lg: 'py-14 lg:py-30',
     },
   },
+  compoundVariants: [{ tone: 'default', spacing: 'lg', class: '[[data-tone=default]+&]:pt-2 lg:[[data-tone=default]+&]:pt-10' }],
   defaultVariants: { tone: 'default', spacing: 'lg' },
 });
 
-interface Props extends VariantProps<typeof sectionVariants> {
-  id?: string;
+interface Props extends Omit<HTMLAttributes<'section'>, 'class'>, VariantProps<typeof sectionVariants> {
   width?: 'prose' | 'wide' | 'page' | 'bleed';
   class?: string;
 }
 
-const { id, tone, spacing, width = 'page', class: className } = Astro.props;
+const { tone = 'default', spacing = 'lg', width = 'page', class: className, ...rest } = Astro.props;
 ---
 
-<section id={id} data-surface={tone === 'inverse' ? 'dark' : undefined} class={cn(sectionVariants({ tone, spacing }), className)}>
+<section {...rest} data-tone={tone} data-surface={tone === 'inverse' ? 'dark' : undefined} class={cn(sectionVariants({ tone, spacing }), className)}>
   {width === 'bleed' ? <slot /> : <Container width={width}><slot /></Container>}
 </section>

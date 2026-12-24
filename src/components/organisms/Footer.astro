@@ -1,48 +1,83 @@
 ---
-/** Organism: footer. White, so the logo keeps its own colours. */
-import { getNavigation, getServices, getSiteSettings } from '../../lib/keystatic';
+/**
+ * Organism: footer. A last way to the contact form, the menu, the office details and the
+ * legal links. The photo has the shape of the logo mark. From `lg` up it reaches over the
+ * edge of the section above, which leaves room for it (see Section).
+ */
+import { getNavigation, getSiteSettings, getTeam } from '../../lib/keystatic';
 import { mailHref, telHref } from '../../lib/contact';
+import Button from '../atoms/Button.astro';
 import Container from '../atoms/Container.astro';
 import Heading from '../atoms/Heading.astro';
-import Logo from '../atoms/Logo.astro';
+import Photo from '../atoms/Photo.astro';
 
-const [navigation, s, services] = await Promise.all([getNavigation(), getSiteSettings(), getServices()]);
-const serviceLinks = [...(services?.groups.flatMap((g) => g.items.map((i) => ({ label: i.title, href: i.href }))) ?? []), ...(services?.extra ?? [])];
-const link = 'inline-flex min-h-11 items-center underline decoration-transparent underline-offset-4 hover:decoration-current';
+const [navigation, s] = await Promise.all([getNavigation(), getSiteSettings()]);
+const team = await getTeam();
+const people = (navigation?.footerPeople ?? []).flatMap((slug) => team.find((member) => member.slug === slug && member.entry.photo) ?? []);
+const cta = navigation?.ctaButton;
+// The homepage has the contact form itself, so its link scrolls there.
+const formHref = (href: string) => (Astro.url.pathname === '/' && href === '/contact/' ? '#contact' : href);
+
+const link = 'inline-flex min-h-11 items-center underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current';
 ---
 
-<footer class="bg-white pb-8 pt-12 lg:pt-20">
+<footer data-surface="dark" class="overflow-x-clip bg-night-2 pb-6 pt-12 text-white lg:pb-7 lg:pt-20">
   <Container>
-    <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-4">
-        <a href="/" class="inline-block"><Logo class="w-44 sm:w-52" /></a>
-        <address class="mt-6 not-italic leading-relaxed">
-          {s?.street}<br />{s?.postalCode} {s?.location}
-        </address>
-        <p class="mt-1 flex flex-col items-start font-semibold text-brand-700">
-          {s && <a href={telHref(s.contactPhone)} class={link}>{s.contactPhone}</a>}
-          {s && <a href={mailHref(s.contactEmail)} class={link}>{s.contactEmail}</a>}
-        </p>
+    <div class="grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-center lg:grid-cols-[520fr_616fr] lg:items-stretch lg:gap-20">
+      <div class="relative">
+        <div class="mark aspect-[631/608] w-64 sm:w-72 md:w-full lg:absolute lg:bottom-0 lg:right-0 lg:w-[min(39.4375rem,calc(100%+(100vw-min(100vw,82rem))/2+3rem))]">
+          <Photo src={navigation?.footerPhoto} alt="" widths={[400, 665]} sizes="(min-width: 1024px) 40rem, 18rem" class="size-full" />
+        </div>
       </div>
-      <nav aria-label="Diensten" class="lg:col-span-6">
-        <Heading as="p" size="sm">Diensten</Heading>
-        <ul class="mt-1 columns-1 gap-8 min-[26rem]:columns-2">
-          {serviceLinks.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}
-        </ul>
-      </nav>
-      <nav aria-label="Voettekst" class="lg:col-span-2">
-        <Heading as="p" size="sm">De Lorijn</Heading>
-        <ul class="mt-1 columns-2 gap-8 lg:columns-1">
-          {navigation?.links.filter((l) => l.href !== '/diensten/').map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}
-        </ul>
-      </nav>
+      <div class="flex flex-col items-start">
+        {people.length > 0 && (
+          <ul class="mb-6 flex">
+            {people.map(({ entry }) => (
+              <li class="-mr-4 size-16 rounded-full bg-night-2 p-[3px]">
+                <Photo src={entry.photo} alt={entry.name} widths={[64, 128, 192]} sizes="4rem" class="size-full rounded-full" />
+              </li>
+            ))}
+          </ul>
+        )}
+        {navigation?.footerHeading && <Heading as="p" size="2xl" tone="inherit" class="text-balance text-brand-300 lg:text-wrap">{navigation.footerHeading}</Heading>}
+        {cta?.label && cta.href && (
+          <Heading as="a" href={formHref(cta.href)} size="2xl" tone="inverse" class="mt-6 border-b-2 border-white pb-2 transition-colors hover:border-brand-300 hover:text-brand-200">{cta.label}.</Heading>
+        )}
+      </div>
     </div>
-    <div class="mt-10 flex flex-wrap items-center gap-x-6 border-t border-neutral-300 pt-4 text-sm text-neutral-600">
-      <p class="py-2">© {new Date().getFullYear()} {navigation?.footerNotice}</p>
-      <p class="py-2">KvK {s?.kvk}</p>
-      <p class="py-2">BTW {s?.vat}</p>
-      <a href="/privacyverklaring/" class={link}>Privacyverklaring</a>
-      <a href="/cookiebeleid/" class={link}>Cookiebeleid</a>
+
+    <nav aria-label="Voettekst" class="mt-12 lg:mt-16">
+      <ul class="grid grid-cols-2 items-center gap-x-6 text-lg font-medium sm:grid-cols-3 lg:flex lg:justify-between">
+        {navigation?.links.map((item) => (
+          <li>
+            {item.href === '/contact/' ? <Button href={formHref(item.href)} size="sm" arrow>{item.label}</Button> : <a href={item.href} class={link}>{item.label}</a>}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="mt-10 flex flex-col items-start border-t border-brand-800 pt-4 text-brand-100 md:flex-row md:justify-between md:pt-5.5 lg:mt-16">
+      <address class="flex min-h-11 items-center not-italic">{s?.street}, {s?.postalCode} {s?.location}</address>
+      {s && <a href={telHref(s.contactPhone)} class={link}>{s.contactPhone}</a>}
+      {s && <a href={mailHref(s.contactEmail)} class={link}>{s.contactEmail}</a>}
+    </div>
+
+    <div class="mt-6 flex flex-col gap-x-6 text-sm text-brand-200 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>© {new Date().getFullYear()} {navigation?.footerNotice}</span>
+        <span>KvK {s?.kvk}</span>
+        <span>BTW {s?.vat}</span>
+      </p>
+      <p class="flex flex-wrap gap-x-4">
+        <a href="/privacyverklaring/" class={link}>Privacyverklaring</a>
+        <a href="/cookiebeleid/" class={link}>Cookiebeleid</a>
+      </p>
     </div>
   </Container>
 </footer>
+
+<style>
+  .mark {
+    mask: url('../../assets/icons/merkvorm.svg') center / 100% 100% no-repeat;
+  }
+</style>

@@ -1,5 +1,9 @@
 ---
-/** Section: title of every page except the homepage, with an optional photo and a link to the page above it. */
+/**
+ * Section: title of every page except the homepage. It uses the two halves of the
+ * homepage opening: the title on the left, the photo on the right. Without a photo the
+ * introduction takes the right half. The slot is for a button below the introduction.
+ */
 import Container from '../atoms/Container.astro';
 import Heading from '../atoms/Heading.astro';
 import Photo from '../atoms/Photo.astro';
@@ -18,26 +22,32 @@ const { title, intro, parent, photo } = Astro.props;
 const hasPhoto = !!photo?.src;
 ---
 
-<section class={cn('relative bg-brand-50', hasPhoto && 'lg:flex lg:min-h-[27rem] lg:items-center')}>
-  <Container class="relative py-9 sm:py-12 lg:py-16">
-    <div class={hasPhoto ? 'lg:w-[56%] lg:pr-10' : 'max-w-3xl'}>
+<section data-tone="default" class="bg-brand-25">
+  <Container class={cn('grid gap-x-12 pb-10 pt-6 sm:pt-10 lg:grid-cols-[1fr_50%]', hasPhoto ? 'gap-y-8 lg:items-center lg:py-10' : 'gap-y-4 lg:items-end lg:pb-20 lg:pt-24')}>
+    <div>
       {parent?.label && parent.href && (
-        <nav aria-label="Kruimelpad" class="mb-1">
+        <nav aria-label="Kruimelpad" class="mb-1 lg:mb-3">
           <a href={parent.href} class={buttonVariants({ variant: 'link' })}>{parent.label}</a>
         </nav>
       )}
-      <Heading as="h1" size="2xl">{title}</Heading>
-      {intro && <Text size="lead" class="mt-4 max-w-2xl">{intro}</Text>}
+      <Heading as="h1" size="2xl" class="lg:max-xl:text-[2.75rem]">{title}</Heading>
+      {hasPhoto && intro && <Text size="lead" class="mt-5 max-w-[34rem] lg:mt-6">{intro}</Text>}
     </div>
+    {hasPhoto ? (
+      <Photo
+        src={photo!.src}
+        alt={photo!.alt}
+        radius="sm"
+        priority
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1024px) 38rem, 100vw"
+        class="land-open aspect-[3/2] w-full sm:aspect-[2/1] lg:aspect-auto lg:h-120"
+      />
+    ) : (
+      <div class="flex flex-col items-start gap-6">
+        {intro && <Text size="lead" class="max-w-[34rem]">{intro}</Text>}
+        <slot />
+      </div>
+    )}
   </Container>
-  {hasPhoto && (
-    <Photo
-      src={photo!.src}
-      alt={photo!.alt}
-      priority
-      widths={[640, 960, 1280, 1920]}
-      sizes="(min-width: 1024px) 45vw, 100vw"
-      class="parcel-start land-open block h-48 w-full sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[42%]"
-    />
-  )}
 </section>

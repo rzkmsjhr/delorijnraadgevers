@@ -29,5 +29,12 @@
     "label": "Stel uw vraag",
     "href": "/contact/"
   },
+  "footerPhoto": "src/assets/images/regio/boerderij-dijk.jpg",
+  "footerPeople": [
+    "jolande-de-vries",
+    "harmen-bijsterbosch",
+    "lisa-van-dulmen"
+  ],
+  "footerHeading": "Uw vraag komt bij een van deze 17 mensen terecht",
   "footerNotice": "De Lorijn raadgevers. Alle rechten voorbehouden."
 }

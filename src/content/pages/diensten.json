@@ -26,6 +26,7 @@
     {
       "discriminant": "services",
       "value": {
+        "label": "",
         "heading": "Kies uw onderwerp",
         "intro": ""
       }

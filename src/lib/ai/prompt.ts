@@ -45,19 +45,20 @@ A LINK is { "label": string, "href": string }.
 Text fields marked (markdown) support paragraphs, "- " lists, [links](/pad/) and "### " subheadings.
 
 1. hero (homepage only, holds the H1):
-   { "title": string, "intro": string, "ctaLabel": string, "ctaHref": string, "photo": PHOTO }
+   { "title": string, "intro": string, "ctaLabel": string, "ctaHref": string, "photos": PHOTO[] }
+   // "\\n" in the title starts a new line on wide screens. "photos" holds exactly four, in the order in which each becomes the large one.
 
 2. pageHeader (first section of every other page, holds the H1):
    { "title": string, "intro": string, "parent": LINK, "photo": PHOTO }
 
-3. services (lists every service; the services themselves are managed in settings, not here):
-   { "heading": string, "intro": string }
+3. services (lists every service; the services themselves are managed in settings, not here). "label" is one word beside the heading, may be empty:
+   { "label": string, "heading": string, "intro": string }
 
 4. clientGroups:
    { "heading": string, "intro": string, "items": [ { "title": string, "text": string, "links": LINK[], "photo": PHOTO } ] }
 
-5. about (founding year and team portraits):
-   { "since": string, "heading": string, "body": string (markdown), "teamHeading": string }
+5. about (history over a background photo, then the team portraits). "since" is the line above the heading. Each paragraph of "body" becomes a column, so keep it at two:
+   { "since": string, "heading": string, "body": string (markdown), "link": LINK, "photo": PHOTO, "teamHeading": string }
 
 6. certifications (logos are managed in settings):
    { "heading": string, "intro": string }

@@ -21,21 +21,21 @@ const { name, formalName, phone, email, linkedin, photo } = member.entry;
 const firstName = name.split(' ')[0];
 const initials = name.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
 const full = layout === 'full';
-const frame = cn('aspect-square w-24 shrink-0 bg-neutral-100', full && 'sm:w-full');
-const link = 'inline-flex min-h-11 items-center underline decoration-brand-200 underline-offset-4 hover:decoration-brand-700';
+const frame = cn('aspect-[184/216] w-24 shrink-0 self-start rounded-[0.625rem] bg-white', full && 'sm:w-full sm:rounded-2xl');
+const link = 'inline-flex min-h-11 items-center underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700';
 ---
 
-<article id={member.slug} class={cn('flex gap-4', full && 'sm:flex-col sm:gap-4')}>
+<article id={member.slug} class={cn('flex scroll-mt-6 gap-4', full && 'sm:flex-col sm:gap-4')}>
   {photo ? (
     <Photo src={photo} alt={`Portret van ${name}`} widths={[200, 400, 600]} sizes={full ? '(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 6rem' : '6rem'} class={frame} />
   ) : (
-    <div class={cn(frame, 'grid place-items-center bg-brand-100')} aria-hidden="true">
+    <div class={cn(frame, 'grid place-items-center')} aria-hidden="true">
       <Heading as="span" size="lg" class="text-brand-700">{initials}</Heading>
     </div>
   )}
   <div class="min-w-0">
     <Heading as="h3" size="sm">{name}</Heading>
-    <Text size="sm" tone="subtle">{formalName}</Text>
+    <Text size="sm" tone="muted">{formalName}</Text>
     <div class="mt-1 flex flex-col items-start text-[0.9375rem] font-medium text-brand-700">
       {phone && <a href={telHref(phone)} class={link}>{phone}</a>}
       {email && <a href={mailHref(email)} class={cn(link, '[overflow-wrap:anywhere]')}>{email}</a>}
